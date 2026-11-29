@@ -45,6 +45,25 @@ def test_destination_must_be_a_whole_word(client):
     assert "destinationName" in result["missingFields"]
 
 
+@pytest.mark.parametrize(
+    "text,destination,interests",
+    [
+        ("ke Bali 2 hari kuliner makan malam", "Bali", ["food"]),
+        ("ke Alam Sutera 2 hari", "Alam Sutera", []),
+        ("ke Pantai Indah Kapuk 2 hari", "Pantai Indah Kapuk", []),
+        ("ke Bali 2 hari wisata alam", "Bali", ["nature"]),
+    ],
+)
+def test_destination_and_ordinary_words_do_not_invent_interests(
+    client, text, destination, interests
+):
+    response = client.post("/api/v1/requests/parse", json={"text": text})
+    assert response.status_code == 200
+    draft = response.json()["draft"]
+    assert draft["destinationName"] == destination
+    assert draft["interests"] == interests
+
+
 def test_supported_brief_preserves_review_fields(client):
     result = client.post(
         "/api/v1/requests/parse",

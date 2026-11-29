@@ -15,8 +15,10 @@ def parse_brief(text: str):
         r"pasangan|teman|\d+\s*hari)|[,.;]|$)",
         q,
     )
+    destination_span = None
     if destination:
         fields["destinationName"] = destination[1].strip().title()
+        destination_span = destination.span(1)
     else:
         known = re.search(
             r"\b(yogyakarta|jogja|yogya|banyuwangi|bali|bandung|jakarta|"
@@ -26,6 +28,12 @@ def parse_brief(text: str):
         )
         if known:
             fields["destinationName"] = known[1].title()
+            destination_span = known.span(1)
+    interest_text = (
+        q[: destination_span[0]] + " " + q[destination_span[1] :]
+        if destination_span
+        else q
+    )
     if fields.get("destinationName", "").casefold() in {"yogyakarta", "jogja", "yogya"}:
         fields["destinationId"] = "yogyakarta"
         fields["destinationName"] = "Yogyakarta"
@@ -115,7 +123,7 @@ def parse_brief(text: str):
                 ("petualangan", "attraction"),
                 ("city light", "attraction"),
             ]
-            if word in q
+            if re.search(r"\b" + re.escape(word) + r"\b", interest_text)
         )
     )
     for pattern, objective in [
@@ -123,7 +131,7 @@ def parse_brief(text: str):
         (r"\b(?:hemat|murah|terjangkau|affordable)\b", "budget"),
         (r"\b(?:seimbang|balance)\b", "balanced"),
     ]:
-        if re.search(pattern, q):
+        if re.search(pattern, interest_text):
             fields["objective"] = objective
             break
     fields["periodPreferences"] = []
@@ -132,7 +140,7 @@ def parse_brief(text: str):
         ("siang", "afternoon"),
         ("sore", "evening"),
     ]:
-        m = re.search(token + r"(.*?)(?=pagi|siang|sore|malam|[,.;]|$)", q)
+        m = re.search(token + r"(.*?)(?=pagi|siang|sore|malam|[,.;]|$)", interest_text)
         if m:
             cats = [
                 cat
