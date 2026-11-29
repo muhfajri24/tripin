@@ -1,5 +1,13 @@
 # Katalog nasional untuk perencana TRIPIN
 
+## Status backlog dan push — 29 November 2026
+
+Sumber status tugas adalah [GitHub Issues](https://github.com/muhfajri24/tripin/issues) dan [Project tim](https://github.com/users/muhfajri24/projects/1). Pada pemeriksaan 29 November, `dev` lokal dan `origin/dev` sama di `2e8086a` (selisih commit `0/0`, working tree bersih sebelum pembaruan dokumen ini). [CI untuk SHA itu](https://github.com/muhfajri24/tripin/actions/runs/46209300966) sukses. Perbaikan hotel dan gulir HP sudah di-push pada `ce6d98a`; perbaikan format wajib CI pada `2e8086a`. Pembersihan satu container tunnel Docker hanya perubahan proses lokal, sehingga tidak memiliki commit untuk di-push.
+
+**Masih terbuka: 41 issue** (26 P0, 12 P1, 3 P2); 19 ditugaskan ke Fajri, 13 ke Shakira, 9 ke Tianisa. `OPEN` tidak selalu berarti implementasi belum dimulai: beberapa item sudah punya bukti teknis, tetapi masih menunggu review manusia atau acceptance. Jangan menyamakan CI hijau dengan rilis siap.
+
+Urutan triage P0 berikutnya: [#49](https://github.com/muhfajri24/tripin/issues/49) keamanan Google Places/metadata, [#44](https://github.com/muhfajri24/tripin/issues/44) audit akses data privat, [#14](https://github.com/muhfajri24/tripin/issues/14) integrasi live dan fail-closed, [#27](https://github.com/muhfajri24/tripin/issues/27) target HTTPS, [#35](https://github.com/muhfajri24/tripin/issues/35) verifikasi jam dan data demo, lalu [#30](https://github.com/muhfajri24/tripin/issues/30), [#31](https://github.com/muhfajri24/tripin/issues/31), dan [#36](https://github.com/muhfajri24/tripin/issues/36) acceptance QA. [#26](https://github.com/muhfajri24/tripin/issues/26) sudah memiliki CI hijau, tetapi tetap terbuka untuk review sesuai Definition of Done. [#34](https://github.com/muhfajri24/tripin/issues/34) dan [#38](https://github.com/muhfajri24/tripin/issues/38) adalah keputusan freeze dan promosi rilis setelah gate relevan lulus. Item P2 [#39](https://github.com/muhfajri24/tripin/issues/39), [#40](https://github.com/muhfajri24/tripin/issues/40), dan [#41](https://github.com/muhfajri24/tripin/issues/41) tetap setelah MVP.
+
 ## Evaluasi HP 29 November 2026
 
 Hotel yang tidak muncul pada daftar awal kini dicari menurut nama di OpenStreetMap. Nama yang sedikit berbeda dapat dicocokkan, tetapi pengguna tetap memilih hasil dengan koordinat yang diketahui. Jika hotel berada jauh dari pusat provinsi, seperti Royal Krakatau Hotel di Cilegon saat tujuan Banten, katalog wisata dan rute dipusatkan ulang di sekitar hotel. Hotel tetap hanya titik awal dan akhir, bukan kunjungan wisata. Hasil pencarian dibatasi pada penginapan di Indonesia yang alamatnya sesuai area tujuan; data live tetap bergantung pada ketersediaan OpenStreetMap.
