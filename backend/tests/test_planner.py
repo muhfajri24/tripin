@@ -108,7 +108,9 @@ def test_dashboard_brief_with_comma_keeps_city_and_days(city):
     parsed = parse_brief(f"saya mau ke {city}, 2 hari")
     assert parsed["draft"]["destinationName"] == city
     assert parsed["draft"]["days"] == 2
-    assert {"interests", "companionId", "budgetAmountIdr"}.issubset(parsed["missingFields"])
+    assert {"interests", "companionId", "budgetAmountIdr"}.issubset(
+        parsed["missingFields"]
+    )
 
 
 def test_dashboard_brief_keeps_all_supplied_preferences():
@@ -143,7 +145,9 @@ def test_alternative_plan_respects_recent_exclusions_and_requested_category():
 
 def test_budget_mode_can_schedule_more_affordable_stops_than_nearest_mode():
     repo = Repo()
-    nearby = request().model_copy(update={"interests": ["culture"], "objective": "travel_time"})
+    nearby = request().model_copy(
+        update={"interests": ["culture"], "objective": "travel_time"}
+    )
     affordable = nearby.model_copy(update={"objective": "budget"})
     near_trip, near_errors = generate(nearby, repo)
     budget_trip, budget_errors = generate(affordable, repo)

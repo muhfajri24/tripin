@@ -625,7 +625,12 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
             )
         if req.objective == "travel_time":
             return (direct.estimatedDurationMin, -relevance, p.id)
-        return (-relevance, price is None, direct.estimatedDurationMin + (price or 0) / 10000, p.id)
+        return (
+            -relevance,
+            price is None,
+            direct.estimatedDurationMin + (price or 0) / 10000,
+            p.id,
+        )
 
     invalid_prices = []
     valid_candidates = []
@@ -666,7 +671,9 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
         best = None
         reason = "Tidak ada penyisipan feasible"
         for i in range(req.days):
-            if len(orders[i]) + len(frozen.get(i, [])) >= (6 if req.objective == "budget" else 4):
+            if len(orders[i]) + len(frozen.get(i, [])) >= (
+                6 if req.objective == "budget" else 4
+            ):
                 continue
             for position in range(len(orders[i]) + 1):
                 trial = [list(x) for x in orders]
@@ -699,9 +706,22 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
                     if req.objective == "travel_time":
                         metric = (-fit, travel_minutes, len(orders[i]), i, position)
                     elif req.objective == "budget":
-                        metric = (-fit, cost, len(orders[i]), travel_minutes, i, position)
+                        metric = (
+                            -fit,
+                            cost,
+                            len(orders[i]),
+                            travel_minutes,
+                            i,
+                            position,
+                        )
                     else:
-                        metric = (-fit, len(orders[i]), travel_minutes + cost / 10000, i, position)
+                        metric = (
+                            -fit,
+                            len(orders[i]),
+                            travel_minutes + cost / 10000,
+                            i,
+                            position,
+                        )
                     if best is None or metric < best[0]:
                         best = (metric, trial, value)
                 except Conflict as exc:

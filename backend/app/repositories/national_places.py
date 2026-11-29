@@ -366,8 +366,9 @@ class NationalPlaceRepository:
             if destination_id == "yogyakarta"
             else self._cache.get(destination_id, (0, []))[1]
         )
-        if any(p.id == place_id and p.kind == "lodging" for p in cached) or \
-                place_id in self._extra_lodgings.get(destination_id, {}):
+        if any(
+            p.id == place_id and p.kind == "lodging" for p in cached
+        ) or place_id in self._extra_lodgings.get(destination_id, {}):
             return
         match = OSM_PLACE.fullmatch(place_id)
         if not match:
@@ -416,9 +417,11 @@ class NationalPlaceRepository:
             if destination_id == "yogyakarta"
             else self._cache.get(destination_id, (0, []))[1]
         )
-        known = [p.model_copy(deep=True) for p in
-            [*cached, *self._extra_lodgings.get(destination_id, {}).values()]
-            if p.kind == "lodging" and query.casefold() in p.name.casefold()]
+        known = [
+            p.model_copy(deep=True)
+            for p in [*cached, *self._extra_lodgings.get(destination_id, {}).values()]
+            if p.kind == "lodging" and query.casefold() in p.name.casefold()
+        ]
         with self._lock:
             if key in self._lodging_search_cache:
                 return [
@@ -432,7 +435,11 @@ class NationalPlaceRepository:
             # Nominatim can find a named hotel outside the 30 km city-center
             # radius (e.g. a hotel in Cilegon when the user enters Banten).
             # Only accept hotel entities whose address matches the chosen area.
-            variants = list(dict.fromkeys([query, re.sub(r"^(?:the|hotel)\s+", "", query, flags=re.I)]))
+            variants = list(
+                dict.fromkeys(
+                    [query, re.sub(r"^(?:the|hotel)\s+", "", query, flags=re.I)]
+                )
+            )
             wanted = {
                 token.replace("royale", "royal")
                 for token in re.findall(r"[a-z0-9]+", query.casefold())
@@ -447,19 +454,32 @@ class NationalPlaceRepository:
                         time.sleep(remaining)
                     self._last_geocode = time.monotonic()
                     self._check_live_budget()
-                    params = urlencode({"q": variant, "countrycodes": "id", "format": "jsonv2", "addressdetails": 1, "limit": 5})
+                    params = urlencode(
+                        {
+                            "q": variant,
+                            "countrycodes": "id",
+                            "format": "jsonv2",
+                            "addressdetails": 1,
+                            "limit": 5,
+                        }
+                    )
                     matches = _json_request(f"{NOMINATIM}?{params}")
                 except NationalCatalogError:
                     continue
                 for item in matches if isinstance(matches, list) else []:
-                    if (item.get("category") != "tourism"
-                        or item.get("type") not in {"hotel", "guest_house", "hostel", "motel"}
+                    if (
+                        item.get("category") != "tourism"
+                        or item.get("type")
+                        not in {"hotel", "guest_house", "hostel", "motel"}
                         or item.get("address", {}).get("country_code") != "id"
-                        or not isinstance(item.get("osm_id"), int)):
+                        or not isinstance(item.get("osm_id"), int)
+                    ):
                         continue
                     actual = {
                         token.replace("royale", "royal")
-                        for token in re.findall(r"[a-z0-9]+", (item.get("name") or "").casefold())
+                        for token in re.findall(
+                            r"[a-z0-9]+", (item.get("name") or "").casefold()
+                        )
                     }
                     if not wanted.issubset(actual):
                         continue
@@ -472,11 +492,22 @@ class NationalPlaceRepository:
                     nearby = scope(Coordinates.model_validate(center), destination_id)
                     if not nearby and not in_area:
                         continue
-                    target_id = destination_id if nearby else f"osm-{round(center['lat'] * 100000)}_{round(center['lng'] * 100000)}"
-                    element = {"type": item.get("osm_type"), "id": item["osm_id"],
-                        "lat": center["lat"], "lon": center["lng"],
-                        "tags": {"name": item.get("name"), "tourism": item["type"],
-                            "addr:full": item.get("display_name")}}
+                    target_id = (
+                        destination_id
+                        if nearby
+                        else f"osm-{round(center['lat'] * 100000)}_{round(center['lng'] * 100000)}"
+                    )
+                    element = {
+                        "type": item.get("osm_type"),
+                        "id": item["osm_id"],
+                        "lat": center["lat"],
+                        "lon": center["lng"],
+                        "tags": {
+                            "name": item.get("name"),
+                            "tourism": item["type"],
+                            "addr:full": item.get("display_name"),
+                        },
+                    }
                     place = _convert(element, target_id)
                     if place:
                         found[place.id] = place
@@ -487,7 +518,9 @@ class NationalPlaceRepository:
                     return [p.model_copy(deep=True) for p in result]
             # Limit by name and distance on the provider side. Escape user input
             # before embedding it in the Overpass regular expression.
-            pattern = json.dumps(re.escape(variants[-1]).replace(r"\ ", " "), ensure_ascii=False)
+            pattern = json.dumps(
+                re.escape(variants[-1]).replace(r"\ ", " "), ensure_ascii=False
+            )
             osm_query = (
                 "[out:json][timeout:18];"
                 f"nwr(around:30000,{lat:.5f},{lng:.5f})[name~{pattern},i]"

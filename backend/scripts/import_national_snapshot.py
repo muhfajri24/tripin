@@ -38,19 +38,26 @@ def main():
         raise ValueError("Snapshot needs at least one attraction")
     snapshot = json.loads(TARGET.read_text(encoding="utf-8"))
     snapshot["destinations"] = [
-        item for item in snapshot["destinations"]
+        item
+        for item in snapshot["destinations"]
         if item["name"].casefold() != args.city.casefold()
     ]
-    snapshot["destinations"].append({
-        "name": args.city,
-        "destinationId": destination_id,
-        "center": {"lat": args.lat, "lng": args.lng},
-        "places": [p.model_dump(mode="json") for p in by_id.values()],
-    })
+    snapshot["destinations"].append(
+        {
+            "name": args.city,
+            "destinationId": destination_id,
+            "center": {"lat": args.lat, "lng": args.lng},
+            "places": [p.model_dump(mode="json") for p in by_id.values()],
+        }
+    )
     snapshot["collectedAt"] = datetime.now(timezone.utc).isoformat()
-    TARGET.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"{args.city}: {len(by_id)} places, "
-          f"{sum(p.kind == 'lodging' for p in by_id.values())} hotels")
+    TARGET.write_text(
+        json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(
+        f"{args.city}: {len(by_id)} places, "
+        f"{sum(p.kind == 'lodging' for p in by_id.values())} hotels"
+    )
 
 
 if __name__ == "__main__":
