@@ -12,6 +12,7 @@ const trip = JSON.parse(fs.readFileSync('contracts/fixtures/valid/itinerary-snap
   });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const errors = [];
+  let blockedTiles = 0;
   page.on('pageerror', (error) => errors.push(String(error)));
   const report = { base, viewport: '390x844', steps: [], pageErrors: errors };
   async function step(name, fn) {
@@ -22,7 +23,10 @@ const trip = JSON.parse(fs.readFileSync('contracts/fixtures/valid/itinerary-snap
     await page.addInitScript((value) => {
       localStorage.setItem('tripin_guest_itineraries_v1', JSON.stringify({ version: 1, trips: [value] }));
     }, trip);
-    await page.route('**/tile.openstreetmap.org/**', (route) => route.abort());
+    await page.route(/https:\/\/[a-z]\.tile\.openstreetmap\.org\//, (route) => {
+      blockedTiles += 1;
+      return route.abort();
+    });
     await step('saved result renders stop marker and an ordered route link', async () => {
       await page.goto(`${base}/itinerary/${trip.id}`);
       await page.locator('.leaflet-marker-icon').first().waitFor();
@@ -35,6 +39,8 @@ const trip = JSON.parse(fs.readFileSync('contracts/fixtures/valid/itinerary-snap
       report.routeUrl = href;
     });
     await step('tile outage stays visible without crashing the itinerary', async () => {
+      await page.waitForFunction(() => document.querySelectorAll('.leaflet-tile').length > 0);
+      assert(blockedTiles > 0, 'Tile outage was not injected');
       await page.getByText('Peta dasar belum dapat dimuat. Jadwal dan koordinat tetap tersedia.').waitFor();
       assert(await page.getByText('Jadwal Hari 1').count() > 0);
     });

@@ -1,5 +1,15 @@
 # Katalog nasional untuk perencana TRIPIN
 
+## Cross-check terbaru — 29 November 2026
+
+Project saat audit ini berisi **23 Done, 9 In Progress, 5 Review, dan 8 Blocked**. Issue #14 dipindah dari Blocked ke Review setelah pembacaan Supabase live (9 baris), checksum local/live yang cocok, HTTP list/filter/detail, rencana 1/2/3 hari, replan closure, tes fail-closed, dan CI `ef7ec3c` lulus. Bukti HTTP ada di `qa/release/live-http-recheck-2026-11-29.json`. Ini belum menjadi sign-off browser pada release candidate akhir atau verifikasi jam/harga tempat.
+
+Issue #29 juga siap Review: uji browser terbaru pada 1440×960 melewati dashboard → request canonical → simpan/buka ulang → editor closure dan delay tanpa page error (`qa/release/desktop-current-browser.json`). Uji mobile 390×844 melewati brief lengkap/parsial, alternatif dan pilihan hotel (`qa/release/dashboard-brief-browser.json`). Uji peta/editor melewati marker, URL urutan rute, tile outage yang benar-benar disuntikkan, dan navigasi editor (`qa/release/map-editor-browser.json`). Ini pengujian lokal satu origin; handoff Google Maps di HP fisik tetap #30 dan acceptance final tetap #36.
+
+Review #6 masih memerlukan persetujuan contoh payload dari FE dan DE; #33 masih memerlukan audit sumber dan data operasional tiap tempat oleh owner data; #44 masih memerlukan tinjauan manusia atas dampak migration terhadap klien prototipe lain. Karena itu ketiganya tetap Review. Blocked yang tersisa: #10 (dua attraction bersumber), #27 (target HTTPS tetap), #30 (uji HP fisik dan Maps), #34 (freeze kandidat setelah QA), #35 (konfirmasi jam/tanggal), #36 (acceptance akhir), #37 (rehearsal), dan #38 (review promosi `dev` ke `main`). Bukti otomatis tidak menggantikan cek sumber, perangkat, atau persetujuan tim.
+
+Mesin rekomendasi sekarang memberi versi katalog nasional per isi area, sehingga perubahan kandidat membatalkan replan dari snapshot lama. Mode Hemat menyatakan batasnya ketika harga belum diketahui. Ini penyempurnaan aturan dan evaluasi, bukan pelatihan model AI. Dataset OSM nasional masih belum memiliki harga atau jam terverifikasi; klaim murah absolut atau jadwal operasional pasti belum layak.
+
 ## Audit Project dan Discovery — 29 November 2026
 
 GitHub Project berisi 16 item **Review** pada awal audit ini; #46 dan #49 kemudian naik ke Review, sehingga jumlahnya 18. Seluruh komentar pada 16 issue Review awal masih berasal dari akun Fajri; Definition of Done tim meminta review manusia Shakira atau Tianisa ketika Fajri penulis perubahan, dan beberapa issue masih mempunyai acceptance teknis yang terbuka. Karena itu Review tidak dipindah massal ke Done. Bukti CI hanya memvalidasi gate kode.
