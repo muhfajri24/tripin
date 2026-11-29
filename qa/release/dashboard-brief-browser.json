@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:8037",
+  "base": "http://127.0.0.1:8020",
   "viewport": "390x844",
   "steps": [
     {
@@ -12,6 +12,10 @@
     },
     {
       "name": "incomplete brief opens only missing questions",
+      "status": "passed"
+    },
+    {
+      "name": "mobile hotel candidates show evidence and can be selected",
       "status": "passed"
     }
   ],

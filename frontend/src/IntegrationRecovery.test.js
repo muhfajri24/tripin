@@ -92,7 +92,9 @@ test('city, category, companion and exact budget reach review without a free-tex
 test('hotel from live search unlocks a two day trip', async () => {
   const catalog = cityCatalog('Surabaya');
   const hotel = {...fixture().places[0], id:'osm-node-99', name:'Hotel Baru Surabaya',
-    destinationId:catalog.destinationId, kind:'lodging', categories:['lodging'], coordinates:catalog.center};
+    destinationId:catalog.destinationId, kind:'lodging', categories:['lodging'], coordinates:catalog.center,
+    identityEvidence:{status:'checked',sourceRef:'https://example.org/hotel',checkedAt:'2026-11-29T00:00:00+07:00'},
+    prices:[{amountIdr:null,basis:'room_night'}]};
   global.fetch = jest.fn(async (url) => url.includes('/lodgings?') ? response({places:[hotel]})
     : url.includes('/destinations/lookup') ? response(catalog) : response({places:fixture().places}));
   await render(<Create />);
@@ -102,6 +104,9 @@ test('hotel from live search unlocks a two day trip', async () => {
   expect(button('Susun sekarang').disabled).toBe(true);
   await act(async () => Simulate.change(container.querySelector('[aria-label="Cari nama hotel"]'), {target:{value:'Hotel Baru'}}));
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 550)); });
+  expect(container.textContent).toContain('Titik peta');
+  expect(container.textContent).toContain('Tarif kamar belum diketahui');
+  expect(container.querySelector('a[href="https://example.org/hotel"]')).not.toBeNull();
   await act(async () => Simulate.click(button('Hotel Baru Surabaya')));
   expect(container.textContent).toContain('Hotel dipilih: Hotel Baru Surabaya');
   expect(button('Susun sekarang').disabled).toBe(false);

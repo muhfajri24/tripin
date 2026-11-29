@@ -1,0 +1,20 @@
+{
+  "base": "http://127.0.0.1:8020",
+  "viewport": "390x844",
+  "steps": [
+    {
+      "name": "saved result renders stop marker and an ordered route link",
+      "status": "passed"
+    },
+    {
+      "name": "tile outage stays visible without crashing the itinerary",
+      "status": "passed"
+    },
+    {
+      "name": "result to editor and back keeps map lifecycle clean",
+      "status": "passed"
+    }
+  ],
+  "pageErrors": [],
+  "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.8%2C110.36&destination=-7.8%2C110.36&travelmode=driving&waypoints=-7.8%2C110.36"
+}

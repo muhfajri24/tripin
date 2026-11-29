@@ -187,10 +187,14 @@ def test_unknown_price_not_free():
     repo = Repo()
     repo.items[0].prices[0].amountIdr = None
     req = request()
+    req.objective = "budget"
     req.costAssumptions.foodPersonIdr = None
     req.mustVisitPlaceIds = ["place-0"]
     p, _ = generate(req, repo)
     assert p.totals.unknownCostItems == 1 and p.feasibility == "undetermined"
+    assert any(
+        "belum dapat dipastikan paling murah" in note for note in p.uncertainties
+    )
     req.allowUnverifiedData = False
     assert generate(req, repo)[0] is None
 

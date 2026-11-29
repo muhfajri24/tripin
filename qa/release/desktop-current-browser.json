@@ -1,0 +1,23 @@
+{
+  "base": "http://127.0.0.1:8020",
+  "viewport": "1440x960",
+  "steps": [
+    {
+      "name": "dashboard brief sends canonical plan",
+      "status": "passed"
+    },
+    {
+      "name": "save and reload retain the exact itinerary",
+      "status": "passed"
+    },
+    {
+      "name": "editor closure calls backend and saves revision",
+      "status": "passed"
+    },
+    {
+      "name": "delay returns a backend revision or explicit conflict",
+      "status": "passed"
+    }
+  ],
+  "pageErrors": []
+}
