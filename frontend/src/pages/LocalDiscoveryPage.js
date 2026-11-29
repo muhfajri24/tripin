@@ -535,10 +535,10 @@ export default function LocalDiscoveryPage() {
             </div>
 
             {/* Kolom Pencarian Besar dengan Debounce 150ms */}
-            <div className="flex items-center gap-3 px-4 py-3.5 bg-[#FBF5E9] rounded-2xl shadow-lg border-2 border-transparent focus-within:border-[#2EC4B6] transition-all">
+            <div className="relative flex items-center bg-[#FBF5E9] rounded-2xl shadow-lg border-2 border-transparent focus-within:border-[#2EC4B6] transition-all">
               <Search
                 size={20}
-                className="text-[#0B3B45] flex-shrink-0"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#0B3B45] pointer-events-none flex-shrink-0"
               />
               <input
                 type="text"
@@ -546,14 +546,14 @@ export default function LocalDiscoveryPage() {
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Cari nama tempat, kota, atau jenis..."
                 aria-label="Cari nama tempat, kota, atau kategori"
-                className="w-full bg-transparent text-[#0A1A1C] placeholder:text-[#0B3B45]/50 font-semibold text-sm sm:text-base border-0 outline-none focus:outline-none focus:ring-0 p-0"
+                className="w-full !bg-transparent text-[#0A1A1C] placeholder:text-[#0B3B45]/60 font-semibold text-sm sm:text-base !border-0 !outline-none !shadow-none pl-12 pr-11 py-3.5"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={() => setSearchInput("")}
                   aria-label="Hapus teks pencarian"
-                  className="p-1 text-[#0B3B45]/70 hover:text-[#0B3B45] flex-shrink-0"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-[#0B3B45]/70 hover:text-[#0B3B45] rounded-full hover:bg-black/5"
                 >
                   <X size={16} />
                 </button>

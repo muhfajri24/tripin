@@ -9,7 +9,12 @@ import {
   Sunset,
   Clock,
   Calendar,
+  Building2,
+  AlertCircle,
+  CheckCircle2,
+  MapPin,
 } from "lucide-react";
+import { rupiah } from "./GuestUI";
 
 export const today = () =>
   new Intl.DateTimeFormat("en-CA", {
@@ -299,10 +304,19 @@ export default function PreferenceForm({ value: f, onChange, places }) {
   const [activeTab, setActiveTab] = useState("waktu");
   const set = (key, value) => onChange({ ...f, [key]: value });
 
-  // Filter tempat berdasarkan daerah aktif di katalog (Yogyakarta)
-  const regionPlaces = places.filter(
-    (p) => !p.destinationId || p.destinationId === "yogyakarta",
+  // Filter tempat berdasarkan daerah aktif di katalog
+  const safePlaces = Array.isArray(places) ? places : [];
+  const activeDest = f.destinationId || "yogyakarta";
+  const regionPlaces = safePlaces.filter(
+    (p) => !p.destinationId || p.destinationId === activeDest,
   );
+  const routablePlaces = regionPlaces.filter(
+    (p) => p.kind !== "lodging" && p.coordinates && p.coordinates.lat != null && p.coordinates.lng != null,
+  );
+  const unroutablePlaces = regionPlaces.filter(
+    (p) => p.kind !== "lodging" && (!p.coordinates || p.coordinates.lat == null || p.coordinates.lng == null),
+  );
+  const selectedLodging = regionPlaces.find((p) => p.id === f.lodging && p.kind === "lodging");
 
   const toggleMustVisit = (id) => {
     const exists = f.mustVisit.includes(id);
@@ -461,9 +475,14 @@ export default function PreferenceForm({ value: f, onChange, places }) {
               <div className="space-y-5">
                 {Number(f.days) > 1 && (
                   <div className="space-y-3">
-                    <span className="text-sm font-bold text-charcoal block">
-                      Penginapan ({Number(f.days) - 1} malam · pilih sendiri, tanpa pemesanan otomatis)
-                    </span>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-sm font-bold text-charcoal block">
+                        Penginapan ({f.rooms} kamar, {Number(f.days) - 1} malam · asumsi pengguna, tanpa pemesanan/booking)
+                      </span>
+                      <span className="text-xs text-charcoal-lighter">
+                        Hotel berfungsi sebagai titik awal dan akhir rute harian (anchor). Bukan reservasi atau booking otomatis.
+                      </span>
+                    </div>
                     <div className="grid sm:grid-cols-3 gap-3">
                       <label className="space-y-1 block">
                         <span className="text-sm font-semibold text-charcoal block">
@@ -472,6 +491,7 @@ export default function PreferenceForm({ value: f, onChange, places }) {
                         <select
                           value={f.lodging}
                           onChange={(e) => set("lodging", e.target.value)}
+                          aria-label="Pilih penginapan untuk titik rute harian"
                           className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold text-charcoal outline-none focus:border-teal"
                         >
                           <option value="">Pilih penginapan (opsional)</option>
@@ -494,6 +514,7 @@ export default function PreferenceForm({ value: f, onChange, places }) {
                           required
                           value={f.rooms}
                           onChange={(e) => set("rooms", e.target.value)}
+                          aria-label="Jumlah kamar penginapan"
                           className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm font-bold text-charcoal outline-none focus:border-teal"
                         />
                       </label>
@@ -503,6 +524,28 @@ export default function PreferenceForm({ value: f, onChange, places }) {
                         onChange={(v) => set("checkIn", v)}
                       />
                     </div>
+
+                    {selectedLodging && (
+                      <div className="p-3 bg-sky/40 border border-teal/20 rounded-xl text-xs space-y-1">
+                        <div className="font-bold text-teal flex items-center justify-between">
+                          <span className="flex items-center gap-1.5">
+                            <Building2 size={14} className="text-teal" />
+                            {selectedLodging.name}
+                          </span>
+                          {selectedLodging.coordinates && (
+                            <span className="font-mono text-[11px] text-charcoal-lighter">
+                              {selectedLodging.coordinates.lat.toFixed(4)}, {selectedLodging.coordinates.lng.toFixed(4)}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-charcoal-lighter">
+                          {selectedLodging.address || "Alamat rinci dalam verifikasi katalog"}
+                        </p>
+                        <p className="text-teal font-medium">
+                          Titik rute kedatangan: {f.rooms} kamar, {Number(f.days) - 1} malam (asumsi pengguna, tanpa pemesanan/booking).
+                        </p>
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -610,30 +653,105 @@ export default function PreferenceForm({ value: f, onChange, places }) {
 
             {activeTab === "wajib" && (
               <div className="space-y-4">
-                <span className="text-sm font-bold text-charcoal block">
-                  Tempat yang wajib dikunjungi ({f.mustVisit.length} dipilih)
-                </span>
-                <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto">
-                  {regionPlaces
-                    .filter((p) => p.kind !== "lodging" && p.coordinates)
-                    .map((p) => {
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                  <span className="text-sm font-bold text-charcoal block">
+                    Tempat yang wajib dikunjungi ({f.mustVisit.length} dipilih)
+                  </span>
+                  <span className="text-xs text-charcoal-lighter">
+                    Kandidat dengan koordinat siap dirutekan
+                  </span>
+                </div>
+
+                {/* Kandidat Tempat Siap Rute */}
+                <div className="space-y-2">
+                  <span className="text-xs font-semibold text-charcoal block">
+                    Kandidat siap rute ({routablePlaces.length} tempat):
+                  </span>
+                  <div className="grid sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto p-1 border border-gray-100 rounded-xl">
+                    {routablePlaces.map((p) => {
                       const picked = f.mustVisit.includes(p.id);
+                      const price = p.prices?.find((item) => item.amountIdr != null);
+                      const priceText = price ? rupiah(price.amountIdr) : "Harga belum diketahui";
+                      const hoursText =
+                        p.openingWindows === null
+                          ? "Jam belum diverifikasi"
+                          : p.openingWindows?.length > 0
+                            ? "Jam bersumber"
+                            : "Tidak ada jam reguler";
+
                       return (
                         <button
                           key={p.id}
                           type="button"
+                          role="checkbox"
+                          aria-checked={picked}
+                          aria-label={`Pilih ${p.name} sebagai tempat wajib`}
                           onClick={() => toggleMustVisit(p.id)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                          className={`p-2.5 rounded-xl text-left border transition-all flex flex-col justify-between gap-1.5 ${
                             picked
-                              ? "bg-teal text-white border-teal"
-                              : "bg-gray-50 text-charcoal-lighter border-gray-200 hover:text-charcoal"
+                              ? "bg-teal/5 border-teal text-teal shadow-xs"
+                              : "bg-white border-gray-200 text-charcoal hover:border-gray-300"
                           }`}
                         >
-                          {p.name}
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="text-xs font-bold leading-snug">{p.name}</span>
+                            <span
+                              className={`w-4 h-4 rounded flex items-center justify-center flex-shrink-0 text-[10px] font-bold border ${
+                                picked
+                                  ? "bg-teal text-white border-teal"
+                                  : "bg-white border-gray-300"
+                              }`}
+                            >
+                              {picked && "✓"}
+                            </span>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-charcoal-lighter">
+                            <span className="bg-gray-100 px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold">
+                              {p.kind}
+                            </span>
+                            <span>{priceText}</span>
+                            <span>·</span>
+                            <span>{hoursText}</span>
+                            {p.identityEvidence?.status === "checked" && (
+                              <span className="text-teal font-medium flex items-center gap-0.5">
+                                <CheckCircle2 size={10} />
+                                Terverifikasi
+                              </span>
+                            )}
+                          </div>
                         </button>
                       );
                     })}
+                  </div>
                 </div>
+
+                {/* Tempat Tanpa Koordinat (Unroutable) */}
+                {unroutablePlaces.length > 0 && (
+                  <div className="space-y-2 pt-2 border-t border-gray-100">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-amber-800">
+                      <AlertCircle size={14} className="text-amber-600 flex-shrink-0" />
+                      <span>Belum dapat dirutekan ({unroutablePlaces.length} tempat tanpa koordinat):</span>
+                    </div>
+                    <p className="text-[11px] text-charcoal-lighter">
+                      Tempat berikut belum memiliki koordinat resmi di katalog, sehingga belum siap dimasukkan ke rute otomatis.
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {unroutablePlaces.map((p) => (
+                        <div
+                          key={p.id}
+                          aria-disabled="true"
+                          title={`${p.name}: Belum ada koordinat – belum dapat dirutekan`}
+                          className="px-2.5 py-1 rounded-lg text-xs bg-gray-100 text-charcoal-lighter border border-dashed border-gray-300 flex items-center gap-1.5 select-none"
+                        >
+                          <span>{p.name}</span>
+                          <span className="text-[10px] bg-amber-100 text-amber-800 px-1 rounded font-medium">
+                            Tanpa koordinat
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <details className="text-sm text-charcoal-lighter pt-2 border-t border-gray-100">
                   <summary className="cursor-pointer font-semibold">

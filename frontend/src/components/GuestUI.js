@@ -26,25 +26,29 @@ export function Notice({ children, error = false }) {
   ) : null;
 }
 export function PlaceDetails({ place }) {
+  const price = place.prices?.find((item) => item.amountIdr != null) || place.prices?.[0];
+  const durationStatus = place.durationEvidence?.status || "estimasi";
+  const sourceRef = place.identityEvidence?.sourceRef;
+
   return (
     <div className="text-sm space-y-1 text-charcoal-lighter">
       <p>{place.address || "Alamat rinci belum tersedia"}</p>
       <p>
-        Harga: {rupiah(place.prices[0]?.amountIdr)} · Jam:{" "}
+        Harga: {rupiah(price?.amountIdr)} · Jam:{" "}
         {place.openingWindows === null
           ? "Belum diverifikasi"
-          : place.openingWindows.length
+          : place.openingWindows?.length
             ? "Lihat rentang hari pada sumber"
             : "Tidak ada jam reguler"}
       </p>
       <p>
-        Durasi: {place.visitDurationMin} menit ({place.durationEvidence.status})
+        Durasi: {place.visitDurationMin || 60} menit ({durationStatus})
         · Koordinat: {place.coordinates ? "bersumber" : "belum tersedia"}
       </p>
-      {place.identityEvidence.sourceRef?.startsWith("https://") && (
+      {sourceRef?.startsWith("https://") && (
         <a
           className="underline text-teal"
-          href={place.identityEvidence.sourceRef}
+          href={sourceRef}
           target="_blank"
           rel="noreferrer"
         >

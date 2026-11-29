@@ -132,6 +132,19 @@ test("canonical fixture round-trips through review with group total intact", () 
   expect(normalized.dayWindows).toEqual(r.dayWindows);
 });
 
+test("PreferenceForm lodging assumption maintains room and night counts without booking claim", () => {
+  const f = {
+    ...initialForm(),
+    days: 4,
+    rooms: 3,
+    lodging: "yog-phoenix",
+  };
+  const req = toRequest(f);
+  expect(req.lodging.rooms).toBe(3);
+  expect(req.lodging.nights).toBe(3);
+  expect(req.lodging.placeId).toBe("yog-phoenix");
+});
+
 test("national itinerary keeps city name and can be saved locally", () => {
   const trip = fixture();
   trip.request.destinationId = "osm--692185_10760708";
