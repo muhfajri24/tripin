@@ -1,0 +1,19 @@
+{
+  "base": "https://performed-looked-moreover-roommates.trycloudflare.com",
+  "area": "Banten",
+  "viewport": "390x844",
+  "steps": [
+    {
+      "name": "open planner",
+      "status": "passed"
+    },
+    {
+      "name": "resolve Banten and choose hotel",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /Budaya & Sejarah/ })\u001b[22m\n"
+    }
+  ],
+  "pageErrors": [],
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /Budaya & Sejarah/ })\u001b[22m\n",
+  "visibleText": "Fase tulis permintaan perjalanan\n\nMulai dari tujuan perjalananmu\n\nMau liburan ke mana?\nKota atau daerah tujuan di Indonesia\nMencari tempat...\n\nSetelah tujuan dipilih, Tripin menyesuaikan tempat wisata dan hotel di area itu."
+}
