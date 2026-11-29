@@ -5,6 +5,7 @@ hotel rates remain unknown unless the user supplies cost estimates.
 """
 
 import json
+import hashlib
 import re
 import time
 from pathlib import Path
@@ -32,6 +33,20 @@ class NationalCatalogError(RuntimeError):
 
 class DestinationNotFound(NationalCatalogError):
     pass
+
+
+def snapshot_version(entry):
+    """Stable content version for one area, independent of place ordering."""
+    payload = {
+        "destinationId": entry["destinationId"],
+        "name": entry["name"],
+        "center": entry["center"],
+        "places": sorted(entry["places"], key=lambda place: place["id"]),
+    }
+    canonical = json.dumps(
+        payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    )
+    return "osm_snapshot_" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
 
 
 def _json_request(url, data=None, timeout=12):
@@ -194,6 +209,7 @@ class NationalPlaceRepository:
         self._live_calls = []
         self._seed_names = {}
         self._seed_ids = set()
+        self._seed_versions = {}
         self._extra_lodgings = {}
         self._lodging_search_cache = {}
         seed_path = (
@@ -206,6 +222,7 @@ class NationalPlaceRepository:
                 places = [Place.model_validate(p) for p in entry["places"]]
                 self._cache[destination_id] = (float("inf"), places)
                 self._seed_ids.add(destination_id)
+                self._seed_versions[destination_id] = snapshot_version(entry)
                 self._seed_names[entry["name"].casefold()] = {
                     "destinationId": destination_id,
                     "name": entry["name"],
@@ -217,8 +234,8 @@ class NationalPlaceRepository:
         return (
             self.base.version
             if destination_id == "yogyakarta"
-            else "osm_snapshot_20261127"
-            if destination_id in self._seed_ids
+            else self._seed_versions[destination_id]
+            if destination_id in self._seed_versions
             else "osm_user_query_v1"
         )
 

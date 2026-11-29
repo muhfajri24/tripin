@@ -374,6 +374,11 @@ def schedule(
         uncertainties.append(
             f"{unknown} komponen biaya belum diketahui; total bukan biaya lengkap"
         )
+        if req.objective == "budget":
+            uncertainties.append(
+                "Mode Hemat hanya membandingkan biaya yang diketahui atau estimasi pengguna; "
+                "tempat dengan harga belum diketahui belum dapat dipastikan paling murah"
+            )
     uncertainties.append(
         "Jarak garis lurus dan waktu driving heuristic, bukan rute jalan atau lalu lintas aktual"
     )
