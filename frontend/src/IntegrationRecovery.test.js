@@ -118,9 +118,39 @@ test('unmatched hotel text still offers area hotels', async () => {
   await reachReview();
   await act(async () => Simulate.click(container.querySelector('[aria-label="Tambah durasi"]')));
   await act(async () => Simulate.change(container.querySelector('[aria-label="Cari nama hotel"]'), {target:{value:'hotel surabaya jaya'}}));
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 550)); });
   expect(container.textContent).toContain('Nama itu belum cocok');
   await act(async () => Simulate.click(button('Hotel Tunjungan')));
   expect(button('Susun sekarang').disabled).toBe(false);
+});
+
+test('hotel elsewhere in a province recenters the catalog and unlocks planning', async () => {
+  const catalog = cityCatalog('Banten');
+  const targetId = 'osm--600428_10604461';
+  const hotel = {...fixture().places[0], id:'osm-way-374196623', name:'Royal Krakatau Hotel',
+    destinationId:targetId, kind:'lodging', categories:['lodging'], coordinates:{lat:-6.00428,lng:106.04461}};
+  const nearby = {...fixture().places[0], id:'cilegon-museum', kind:'attraction',
+    destinationId:targetId, coordinates:{lat:-6.01,lng:106.05}};
+  global.fetch = jest.fn(async (url) => url.includes('/lodgings?') ? response({places:[hotel]})
+    : url.includes('/destinations/lookup') ? response(catalog)
+    : url.includes(`/places?destinationId=${targetId}`) ? response({places:[nearby]})
+    : response({places:fixture().places}));
+  await render(<Create />);
+  await chooseCity('Banten');
+  await reachReview();
+  await act(async () => Simulate.click(container.querySelector('[aria-label="Tambah durasi"]')));
+  await act(async () => Simulate.change(container.querySelector('[aria-label="Cari nama hotel"]'), {target:{value:'the royal krakatau hotel'}}));
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 550)); });
+  expect(container.textContent).toContain('Royal Krakatau Hotel');
+  await act(async () => Simulate.click(button('Royal Krakatau Hotel')));
+  expect(container.textContent).toContain('Rute difokuskan di sekitar hotel');
+  expect(button('Susun sekarang').disabled).toBe(false);
+  expect(global.fetch.mock.calls.some(([url]) => url.includes(`/places?destinationId=${targetId}`))).toBe(true);
+  await act(async () => Simulate.click(button('Susun sekarang')));
+  const request = JSON.parse(global.fetch.mock.calls.find(([url]) => url.includes('/itineraries/plan'))[1].body).request;
+  expect(request.destinationId).toBe(targetId);
+  expect(request.lodging.placeId).toBe(hotel.id);
+  expect(request.arrivalAnchor).toEqual(hotel.coordinates);
 });
 
 test('dashboard brief asks only for budget when other fields are present', async () => {

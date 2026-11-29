@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:8020",
-  "area": "Surabaya",
+  "base": "https://performed-looked-moreover-roommates.trycloudflare.com",
+  "area": "Banten",
   "viewport": "390x844",
   "steps": [
     {
@@ -8,7 +8,11 @@
       "status": "passed"
     },
     {
-      "name": "resolve Surabaya and choose hotel",
+      "name": "resolve Banten and choose hotel",
+      "status": "passed"
+    },
+    {
+      "name": "mobile touch swipe scrolls the review page",
       "status": "passed"
     },
     {
@@ -20,5 +24,11 @@
       "status": "passed"
     }
   ],
-  "pageErrors": []
+  "pageErrors": [],
+  "hotelResponses": [
+    {
+      "status": 200,
+      "url": "https://performed-looked-moreover-roommates.trycloudflare.com/api/v1/destinations/osm--644538_10613756/lodgings?q=the%20royal%20krakatau%20hotel&area=Banten"
+    }
+  ]
 }

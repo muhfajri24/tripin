@@ -1,5 +1,13 @@
 # Katalog nasional untuk perencana TRIPIN
 
+## Evaluasi HP 29 November 2026
+
+Hotel yang tidak muncul pada daftar awal kini dicari menurut nama di OpenStreetMap. Nama yang sedikit berbeda dapat dicocokkan, tetapi pengguna tetap memilih hasil dengan koordinat yang diketahui. Jika hotel berada jauh dari pusat provinsi, seperti Royal Krakatau Hotel di Cilegon saat tujuan Banten, katalog wisata dan rute dipusatkan ulang di sekitar hotel. Hotel tetap hanya titik awal dan akhir, bukan kunjungan wisata. Hasil pencarian dibatasi pada penginapan di Indonesia yang alamatnya sesuai area tujuan; data live tetap bergantung pada ketersediaan OpenStreetMap.
+
+Panel perencanaan pada HP dapat digulir dengan sentuhan. Daftar pilihan hotel mengikuti gulir halaman agar gerakan sentuh tidak terperangkap dalam daftar kecil. Server demo `qa/serve-demo.cjs` menyajikan build frontend dan API lewat satu origin pada port 8020; jalankan backend pada 8011 sebelum server demo. Hindari menjalankan server frontend lain pada port yang sama.
+
+**Bukti:** Uji browser 390×844 untuk Banten lulus pencarian nama `the royal krakatau hotel`, pemilihan `Royal Krakatau Hotel`, pemusatan ulang katalog, gulir sentuh, pembuatan itinerary, serta simpan dan muat ulang (`qa/release/national-browser.json`). Data hotel tersebut ditemukan di OpenStreetMap sebagai objek `way/374196623`. Jam buka, harga, dan waktu lalu lintas yang belum bersumber tetap ditandai sebagai perkiraan atau belum tersedia.
+
 ## Evaluasi HP 28 November 2026
 
 Dashboard versi terbaru tetap menjadi satu titik masuk. Kolom brief HP diberi label dan bidang teks penuh agar tidak tampak seperti dua kolom pencarian. Brief yang berisi kalimat lengkap dipisahkan menjadi nama daerah sebelum lookup; kasus Purwakarta, Surabaya, dan Purwokerto dengan koma diuji. Parameter yang belum disebut tetap ditanyakan pada wizard.

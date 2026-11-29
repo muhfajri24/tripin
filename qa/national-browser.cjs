@@ -15,6 +15,11 @@ const output = 'qa/release/national-browser.json';
   const page = await context.newPage();
   const report = { base, area, viewport: '390x844', steps: [], pageErrors: [] };
   page.on('pageerror', (error) => report.pageErrors.push(String(error)));
+  page.on('response', (res) => {
+    if (res.url().includes('/lodgings?')) {
+      (report.hotelResponses ||= []).push({ status: res.status(), url: res.url() });
+    }
+  });
   async function step(name, action) {
     try {
       await action();
@@ -44,12 +49,32 @@ const output = 'qa/release/national-browser.json';
         await page.getByRole('searchbox', { name: 'Cari nama hotel' }).fill('hotel surabaya jaya');
         await page.getByText(/Nama itu belum cocok/).waitFor();
       }
-      const hotel = page.locator('[aria-label="Pilihan hotel"] button').first();
+      if (area === 'Banten') {
+        await page.getByRole('searchbox', { name: 'Cari nama hotel' }).fill('the royal krakatau hotel');
+        await page.getByRole('button', { name: 'Royal Krakatau Hotel' }).waitFor({ timeout: 12000 });
+      }
+      const hotel = area === 'Banten'
+        ? page.getByRole('button', { name: 'Royal Krakatau Hotel' })
+        : page.locator('[aria-label="Pilihan hotel"] button').first();
       await hotel.click();
       await page.getByText(/Hotel dipilih:/).waitFor();
+      if (area === 'Banten') await page.getByText(/Rute difokuskan di sekitar hotel/).waitFor();
       await page.getByText('Lengkapi perkiraan harga lainnya').click();
       await page.getByLabel('Kamar per malam (Rp)').fill('200000');
       assert.strictEqual(await page.getByRole('button', { name: 'Susun sekarang' }).isEnabled(), true);
+    });
+    await step('mobile touch swipe scrolls the review page', async () => {
+      const scrollContainer = page.locator('main').first();
+      await scrollContainer.evaluate((element) => { element.scrollTop = 0; });
+      const client = await page.context().newCDPSession(page);
+      await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 220, y: 700 }] });
+      for (let y = 650; y >= 250; y -= 50) {
+        await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 220, y }] });
+        await page.waitForTimeout(16);
+      }
+      await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.waitForTimeout(250);
+      assert(await scrollContainer.evaluate((element) => element.scrollTop > 80));
     });
     let trip;
     await step('plan with national ID and hotel anchor', async () => {
@@ -60,6 +85,7 @@ const output = 'qa/release/national-browser.json';
       assert(trip.request.destinationId.startsWith('osm-'));
       assert.strictEqual(trip.request.destinationName, area);
       assert.strictEqual(trip.request.lodging.placeId.startsWith('osm-'), true);
+      if (area === 'Banten') assert.strictEqual(trip.request.lodging.placeId, 'osm-way-374196623');
       assert.strictEqual(trip.days[0].startAnchor.lat, trip.days[0].endAnchor.lat);
       await page.getByText(new RegExp(`Perjalanan 2 hari di ${area}`)).waitFor();
       await page.getByText(/Berangkat \d{2}\.\d{2}/).first().waitFor();
@@ -74,6 +100,7 @@ const output = 'qa/release/national-browser.json';
     });
   } catch (error) {
     report.error = error.message;
+    report.visibleText = (await page.locator('body').innerText().catch(() => '')).slice(-1800);
     await page.screenshot({ path: 'qa/release/national-browser-failure.png', fullPage: true }).catch(() => {});
   }
   fs.writeFileSync(output, JSON.stringify(report, null, 2));

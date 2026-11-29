@@ -83,9 +83,10 @@ def search_destination_lodgings(
     destination_id: str,
     request: Request,
     q: str = Query(min_length=3, max_length=80),
+    area: str = Query("", max_length=100),
 ):
     repo = request.app.state.places
-    data = repo.search_lodging(destination_id, q)
+    data = repo.search_lodging(destination_id, q, area)
     return PlacesResponse(
         places=data,
         datasetVersion=repo.version_for(destination_id),

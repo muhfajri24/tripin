@@ -32,4 +32,6 @@ backend-serve.err
 backend-serve.out
 frontend-dev.err
 frontend-dev.log
+demo-serve.err
+demo-serve.out
 qa/release/*-failure.png

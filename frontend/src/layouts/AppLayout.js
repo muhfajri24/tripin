@@ -17,7 +17,7 @@ function AppLayout() {
   }, [location.pathname]);
 
   return (
-    <div className="flex h-screen bg-cream overflow-hidden">
+    <div className="flex h-[100dvh] min-h-0 bg-cream overflow-hidden">
       {/* Mobile overlay */}
       {mobileSidebarOpen && (
         <div
@@ -35,12 +35,12 @@ function AppLayout() {
       />
 
       {/* Main content viewport */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
         <Navbar
           onMenuToggle={() => setMobileSidebarOpen(!mobileSidebarOpen)}
           sidebarCollapsed={sidebarCollapsed}
         />
-        <main ref={mainRef} className="flex-1 overflow-y-auto">
+        <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain" style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-y' }}>
           <div
             className={
               location.pathname === "/create"

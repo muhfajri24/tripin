@@ -184,6 +184,32 @@ def test_named_hotel_search_extends_catalog_for_planner(monkeypatch):
     )
 
 
+def test_province_hotel_search_accepts_name_variant_and_recenters(monkeypatch):
+    def source(url, data=None, timeout=12):
+        if "nominatim" in url:
+            if "royal+krakatau+hotel" in url.casefold():
+                return [{"osm_type": "way", "osm_id": 374196623,
+                    "lat": "-6.0042771", "lon": "106.0446090",
+                    "category": "tourism", "type": "hotel",
+                    "name": "Royal Krakatau Hotel",
+                    "display_name": "Royal Krakatau Hotel, Cilegon, Banten, Indonesia",
+                    "address": {"city": "Cilegon", "state": "Banten", "country_code": "id"}}]
+            return []
+        return {"elements": [{"type": "node", "id": 1, "lat": -6.44,
+            "lon": 106.14, "tags": {"name": "Museum Banten", "tourism": "museum"}}]}
+
+    monkeypatch.setattr(national_places, "_json_request", source)
+    repo = national_places.NationalPlaceRepository(LocalPlaceRepository(), use_seed=False)
+    destination_id = "osm--644538_10613756"
+    matches = repo.search_lodging(destination_id, "the royal krakatau hotel", "Banten")
+    assert len(matches) == 1
+    assert matches[0].name == "Royal Krakatau Hotel"
+    assert matches[0].destinationId != destination_id
+    assert matches[0].destinationId.startswith("osm-")
+    assert repo.get_place(matches[0].id) is not None
+    assert repo.search_lodging(destination_id, "the royal krakatau hotel", "Jawa Barat") == []
+
+
 def test_national_nature_and_history_tags_become_attractions():
     destination_id = "osm--840950_11518890"
     for tags, category in [

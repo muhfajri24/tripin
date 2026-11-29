@@ -12,15 +12,15 @@ from threading import Lock
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from app.models import Place
+from app.models import Coordinates, Place
 from app.domain.planner import scope
 
 USER_AGENT = "TripinTravelPlanner/1.0 (https://github.com/muhfajri24/tripin)"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
 OVERPASS = (
-    "https://overpass-api.de/api/interpreter",
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
+    "https://overpass-api.de/api/interpreter",
 )
 DESTINATION = re.compile(r"^osm-(-?\d+)_(-?\d+)$")
 OSM_PLACE = re.compile(r"^osm-(node|way|relation)-(\d{1,15})$")
@@ -361,7 +361,13 @@ class NationalPlaceRepository:
 
     def ensure_lodging(self, destination_id, place_id):
         """Resolve a selected OSM hotel on a different worker or after restart."""
-        if any(p.id == place_id for p in self.list_lodging(destination_id)):
+        cached = (
+            self.base.list_lodging(destination_id)
+            if destination_id == "yogyakarta"
+            else self._cache.get(destination_id, (0, []))[1]
+        )
+        if any(p.id == place_id and p.kind == "lodging" for p in cached) or \
+                place_id in self._extra_lodgings.get(destination_id, {}):
             return
         match = OSM_PLACE.fullmatch(place_id)
         if not match:
@@ -397,19 +403,22 @@ class NationalPlaceRepository:
                     )
                     return
 
-    def search_lodging(self, destination_id, query):
+    def search_lodging(self, destination_id, query, area=""):
         """Search a named hotel in the planning area, then retain it for planning."""
         query = query.strip()
         if len(query) < 3 or len(query) > 80:
             raise NationalCatalogError("Ketik sedikitnya 3 huruf nama hotel.")
         if destination_id != "yogyakarta":
             _destination_center(destination_id)
-        key = (destination_id, query.casefold())
-        known = [
-            p
-            for p in self.list_places(destination_id, kind="lodging")
-            if query.casefold() in p.name.casefold()
-        ]
+        key = (destination_id, query.casefold(), area.casefold())
+        cached = (
+            self.base.list_places(destination_id, kind="lodging")
+            if destination_id == "yogyakarta"
+            else self._cache.get(destination_id, (0, []))[1]
+        )
+        known = [p.model_copy(deep=True) for p in
+            [*cached, *self._extra_lodgings.get(destination_id, {}).values()]
+            if p.kind == "lodging" and query.casefold() in p.name.casefold()]
         with self._lock:
             if key in self._lodging_search_cache:
                 return [
@@ -419,11 +428,66 @@ class NationalPlaceRepository:
                 lat, lng = -7.7956, 110.3695
             else:
                 lat, lng = _destination_center(destination_id)
+            found = {p.id: p for p in known}
+            # Nominatim can find a named hotel outside the 30 km city-center
+            # radius (e.g. a hotel in Cilegon when the user enters Banten).
+            # Only accept hotel entities whose address matches the chosen area.
+            variants = list(dict.fromkeys([query, re.sub(r"^(?:the|hotel)\s+", "", query, flags=re.I)]))
+            wanted = {
+                token.replace("royale", "royal")
+                for token in re.findall(r"[a-z0-9]+", query.casefold())
+                if token not in {"the", "hotel", "penginapan", "di"}
+            }
+            for variant in variants[:2]:
+                if not wanted:
+                    break
+                try:
+                    remaining = 1.0 - (time.monotonic() - self._last_geocode)
+                    if remaining > 0:
+                        time.sleep(remaining)
+                    self._last_geocode = time.monotonic()
+                    self._check_live_budget()
+                    params = urlencode({"q": variant, "countrycodes": "id", "format": "jsonv2", "addressdetails": 1, "limit": 5})
+                    matches = _json_request(f"{NOMINATIM}?{params}")
+                except NationalCatalogError:
+                    continue
+                for item in matches if isinstance(matches, list) else []:
+                    if (item.get("category") != "tourism"
+                        or item.get("type") not in {"hotel", "guest_house", "hostel", "motel"}
+                        or item.get("address", {}).get("country_code") != "id"
+                        or not isinstance(item.get("osm_id"), int)):
+                        continue
+                    actual = {
+                        token.replace("royale", "royal")
+                        for token in re.findall(r"[a-z0-9]+", (item.get("name") or "").casefold())
+                    }
+                    if not wanted.issubset(actual):
+                        continue
+                    in_area = area and any(
+                        area.casefold() in str(value).casefold()
+                        for field, value in item["address"].items()
+                        if field not in {"country", "country_code", "postcode"}
+                    )
+                    center = {"lat": float(item["lat"]), "lng": float(item["lon"])}
+                    nearby = scope(Coordinates.model_validate(center), destination_id)
+                    if not nearby and not in_area:
+                        continue
+                    target_id = destination_id if nearby else f"osm-{round(center['lat'] * 100000)}_{round(center['lng'] * 100000)}"
+                    element = {"type": item.get("osm_type"), "id": item["osm_id"],
+                        "lat": center["lat"], "lon": center["lng"],
+                        "tags": {"name": item.get("name"), "tourism": item["type"],
+                            "addr:full": item.get("display_name")}}
+                    place = _convert(element, target_id)
+                    if place:
+                        found[place.id] = place
+                        self._extra_lodgings.setdefault(target_id, {})[place.id] = place
+                if found:
+                    result = list(found.values())
+                    self._lodging_search_cache[key] = result
+                    return [p.model_copy(deep=True) for p in result]
             # Limit by name and distance on the provider side. Escape user input
             # before embedding it in the Overpass regular expression.
-            pattern = json.dumps(
-                re.escape(query).replace(r"\ ", " "), ensure_ascii=False
-            )
+            pattern = json.dumps(re.escape(variants[-1]).replace(r"\ ", " "), ensure_ascii=False)
             osm_query = (
                 "[out:json][timeout:18];"
                 f"nwr(around:30000,{lat:.5f},{lng:.5f})[name~{pattern},i]"
@@ -445,7 +509,6 @@ class NationalPlaceRepository:
                 raise last_error
             if not isinstance(data, dict) or not isinstance(data.get("elements"), list):
                 raise NationalCatalogError("Respons pencarian hotel tidak valid.")
-            found = {p.id: p for p in known}
             extras = self._extra_lodgings.setdefault(destination_id, {})
             for element in data["elements"]:
                 place = _convert(element, destination_id)

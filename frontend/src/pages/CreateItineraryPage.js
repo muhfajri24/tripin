@@ -746,6 +746,9 @@ export default function CreateItineraryPage() {
   const [hotelQuery, setHotelQuery] = useState("");
   const [hotelResults, setHotelResults] = useState([]);
   const [hotelSearching, setHotelSearching] = useState(false);
+  const [hotelSelecting, setHotelSelecting] = useState(false);
+  const [hotelSearchedQuery, setHotelSearchedQuery] = useState("");
+  const [hotelRecentered, setHotelRecentered] = useState(false);
   const [hotelSearchError, setHotelSearchError] = useState("");
 
   // Chat-style clarification bubble state when required fields are missing after prompt parse
@@ -777,7 +780,8 @@ export default function CreateItineraryPage() {
   const matchingHotels = lodgingPlaces.filter((p) =>
     p.name.toLowerCase().includes(hotelQuery.trim().toLowerCase()) || p.id === form.lodging,
   );
-  const suggestedHotels = matchingHotels.length || hotelResults.length
+  const suggestedHotels = matchingHotels.length || hotelResults.length ||
+    (hotelQuery.trim().length >= 3 && hotelSearchedQuery !== hotelQuery.trim())
     ? [] : lodgingPlaces.slice(0, 12);
 
   useEffect(() => {
@@ -787,26 +791,59 @@ export default function CreateItineraryPage() {
       setHotelSearching(false);
       setHotelResults([]);
       setHotelSearchError("");
+      setHotelSearchedQuery("");
       return;
     }
     const controller = new AbortController();
     const timer = setTimeout(() => {
       setHotelSearching(true);
       setHotelSearchError("");
-      api(`/destinations/${encodeURIComponent(form.destinationId || "yogyakarta")}/lodgings?q=${encodeURIComponent(query)}`,
+      api(`/destinations/${encodeURIComponent(form.destinationId || "yogyakarta")}/lodgings?q=${encodeURIComponent(query)}&area=${encodeURIComponent(destinationName)}`,
         undefined, controller.signal)
         .then((result) => {
-          if (!controller.signal.aborted) setHotelResults(result.places || []);
+          if (!controller.signal.aborted) setHotelResults((result.places || []).filter((place) =>
+            place.kind === "lodging" && place.coordinates?.lat != null && place.coordinates?.lng != null));
         })
         .catch((err) => {
           if (!controller.signal.aborted) setHotelSearchError(err.message);
         })
         .finally(() => {
-          if (!controller.signal.aborted) setHotelSearching(false);
+          if (!controller.signal.aborted) {
+            setHotelSearching(false);
+            setHotelSearchedQuery(query);
+          }
         });
     }, 450);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [hotelQuery, form.days, form.destinationId, destinationResolved, clarify, selectedHotel?.name]);
+  }, [hotelQuery, form.days, form.destinationId, destinationResolved, clarify, selectedHotel?.name, destinationName]);
+
+  async function selectHotel(place) {
+    setHotelSearchError("");
+    if (place.destinationId !== form.destinationId) {
+      setHotelSelecting(true);
+      try {
+        const result = await api(`/places?destinationId=${encodeURIComponent(place.destinationId)}`);
+        if (!result.places?.some((item) => item.kind !== "lodging")) {
+          throw new Error("Belum ada tempat wisata yang cukup di sekitar hotel ini.");
+        }
+        setPlaces([...result.places.filter((item) => item.id !== place.id), place]);
+        setHotelRecentered(true);
+      } catch (err) {
+        setHotelSearchError(err.message || "Area sekitar hotel belum dapat dimuat.");
+        setHotelSelecting(false);
+        return;
+      }
+      setHotelSelecting(false);
+    } else {
+      setPlaces((current) => current.some((item) => item.id === place.id) ? current : [...current, place]);
+      setHotelRecentered(false);
+    }
+    setHotelQuery(place.name);
+    setHotelResults([]);
+    setForm((current) => ({ ...current, destinationId: place.destinationId, lodging: place.id,
+      lat: place.coordinates.lat, lng: place.coordinates.lng,
+      endLat: place.coordinates.lat, endLng: place.coordinates.lng }));
+  }
 
   // Persist active result in sessionStorage so navigating away and returning keeps it
   useEffect(() => {
@@ -1789,28 +1826,23 @@ export default function CreateItineraryPage() {
                         <input type="search" value={hotelQuery} onChange={(e) => {
                           setHotelQuery(e.target.value);
                           setHotelResults([]);
+                          setHotelSearchedQuery("");
                           if (selectedHotel && e.target.value !== selectedHotel.name) {
                             setForm((f) => ({ ...f, lodging: "" }));
                           }
                         }}
                           placeholder="Cari nama hotel" aria-label="Cari nama hotel"
                           className="w-full rounded-xl bg-[#FBF5E9] text-[#0A1A1C] px-3 py-2 text-sm" />
-                        <p className="text-xs text-[#FBF5E9]/75">Ketik nama, lalu pilih hotel dari hasil di bawah. Pencarian mencakup area hingga 30 km.</p>
-                        {suggestedHotels.length > 0 && hotelQuery.trim() &&
+                        <p className="text-xs text-[#FBF5E9]/75">Ketik nama, lalu pilih hotel dari hasil pencarian. Untuk provinsi yang luas, rute dapat difokuskan di sekitar hotel.</p>
+                        {suggestedHotels.length > 0 && hotelQuery.trim().length >= 3 && hotelSearchedQuery === hotelQuery.trim() &&
                           <p className="text-xs text-[#FBF5E9]/85">Nama itu belum cocok. Pilih salah satu hotel yang tersedia di {destinationName}:</p>}
-                        <div className="max-h-56 overflow-y-auto flex flex-wrap gap-2" aria-label="Pilihan hotel">
+                        <div className="flex flex-wrap gap-2" aria-label="Pilihan hotel">
                           {Array.from(new Map([...matchingHotels, ...hotelResults, ...suggestedHotels].map((p) => [p.id, p])).values()).slice(0, 20).map((p) => (
                             <button
                               key={p.id}
                               type="button"
-                              onClick={() => {
-                                setPlaces((current) => current.some((item) => item.id === p.id) ? current : [...current, p]);
-                                setHotelQuery(p.name);
-                                setHotelResults([]);
-                                setForm((f) => ({ ...f, lodging: p.id,
-                                  lat: p.coordinates.lat, lng: p.coordinates.lng,
-                                  endLat: p.coordinates.lat, endLng: p.coordinates.lng }));
-                              }}
+                              onClick={() => selectHotel(p)}
+                              disabled={hotelSelecting}
                               aria-pressed={form.lodging === p.id}
                               className={`px-3.5 py-2 rounded-full text-xs font-bold min-h-[40px] ${
                                 form.lodging === p.id
@@ -1823,6 +1855,8 @@ export default function CreateItineraryPage() {
                           ))}
                         </div>
                         {selectedHotel && <p className="text-xs font-bold text-[#F4A261]" role="status">Hotel dipilih: {selectedHotel.name}. Kamu bisa melanjutkan.</p>}
+                        {hotelRecentered && selectedHotel && <p className="text-xs text-[#FBF5E9]/85">Rute difokuskan di sekitar hotel ini agar tempat yang disarankan terjangkau dari titik awal.</p>}
+                        {hotelSelecting && <p className="text-xs text-[#FBF5E9]/75" role="status">Memuat tempat di sekitar hotel...</p>}
                         {hotelSearching && <p className="text-xs text-[#FBF5E9]/75" role="status">Mencari hotel di area tujuan...</p>}
                         {hotelSearchError && <p className="text-xs text-[#FBF5E9]/75" role="alert">{hotelSearchError}</p>}
                         {!hotelSearching && hotelQuery.trim().length >= 3 && !matchingHotels.length && !hotelResults.length && !suggestedHotels.length && !hotelSearchError && <p className="text-xs text-[#FBF5E9]/75">Belum ada hotel yang cocok. Coba nama lain atau daerah terdekat.</p>}
