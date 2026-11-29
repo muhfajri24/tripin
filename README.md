@@ -1,50 +1,45 @@
-﻿# TRIPIN — Guest adaptive travel planner
+# TRIPIN
 
-Guest-access MVP for Yogyakarta, 1–3 days, driving. No account, email, booking, paid AI,
-Google Places or Google Routes key is required. Estimates and unknown metadata are explicit.
+TRIPIN membantu pengguna menyusun rencana perjalanan dengan tujuan, minat, durasi, rombongan, dan budget. Itinerary menampilkan urutan tempat, estimasi waktu serta biaya, peta, dan pilihan untuk mengubah rencana.
 
-## Run locally
+> **Status branch:** `main` masih berisi baseline pilot Yogyakarta. Fitur terbaru dan katalog nasional sedang dikerjakan di [`dev`](https://github.com/muhfajri24/tripin/tree/dev); keberadaannya di `dev` bukan berarti sudah dirilis di `main`.
 
-Two terminals from repository root:
+## Progres terbaru
+
+Versi `dev` menerima brief dari dashboard, menanyakan parameter yang belum lengkap, mencari kota dan hotel di Indonesia, lalu menyusun rundown dengan pilihan Terdekat, Hemat, atau Seimbang. Hotel dipakai sebagai titik awal dan akhir rute. Hasil dapat disimpan pada browser, dibuatkan alternatif, dan dihitung ulang setelah perubahan atau penutupan tempat. Harga, jam, dan cakupan tempat nasional yang belum terverifikasi tetap ditandai sebagai keterbatasan.
+
+- [README versi terbaru di `dev`](https://github.com/muhfajri24/tripin/blob/dev/README.md) — fitur aktif, cara menjalankan, sumber data, dan batas produk.
+- [Laporan progres kelompok](https://github.com/muhfajri24/tripin/blob/dev/report.MD) — kronologi 24–29 November 2026, hasil QA, status backlog, dan tugas tiap peran.
+- [GitHub Project](https://github.com/users/muhfajri24/projects/1) — sumber status issue terkini.
+
+## Baseline yang tersedia di `main`
+
+Branch ini menyediakan planner tamu untuk pilot Yogyakarta, 1–3 hari, dengan moda berkendara. Alurnya: brief bahasa Indonesia → review yang dapat dikoreksi → kandidat tempat → penjadwalan dan ledger biaya → peta → edit atau replan keterlambatan/penutupan → simpan pada browser yang sama. Tautan Google Maps membuka urutan rute; TRIPIN tidak memberikan navigasi langsung. Tidak diperlukan akun, booking, atau layanan AI berbayar.
+
+### Menjalankan secara lokal
+
+Persyaratan: Python 3.11+, Node.js, dan npm. Jalankan dari root repo dalam dua terminal PowerShell.
+
+**Terminal backend:**
 
 ```powershell
-# Frontend
-cd frontend
-npm ci
-npm start
-```
-
-```powershell
-# Backend (Python 3.11+)
 python -m venv backend/.venv
 backend/.venv/Scripts/python -m pip install -r backend/requirements-dev.txt
 cd backend
 .venv/Scripts/python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8011
 ```
 
-Frontend: http://localhost:3000. API health: http://127.0.0.1:8011/api/v1/health.
-API docs: http://127.0.0.1:8011/docs. CRA development proxy forwards `/api/v1` to port 8011.
-If that port is occupied by an older backend, stop/restart your own backend or use another
-port and set `REACT_APP_API_URL` in `frontend/.env.local`, plus explicit backend CORS origins.
-Do not stop unrelated processes.
-
-## Supported workflow
-
-Brief -> deterministic Indonesian parser -> editable review -> backend candidate repository
--> bounded constraint-aware planning -> schedule/ledger/map -> edit or delay/closure replan
--> local save/delete -> Google Maps sequential route segments.
-
-Navigation: Home, Plan a Trip, My Trips, Explore Yogyakarta. Legacy dashboard/settings/saved
-URLs redirect to guest pages. Prototype data files are retained for reference but are not
-imported by the active guest workflow. Existing fictional demo itineraries are not migrated.
-
-## Tests
+**Terminal frontend:**
 
 ```powershell
 cd frontend
-npm test -- --runInBand
-npm run build
+npm ci
+npm start
 ```
+
+Buka `http://localhost:3000`. API health ada di `http://127.0.0.1:8011/api/v1/health`, dan dokumentasi API di `http://127.0.0.1:8011/docs`. Proxy development frontend meneruskan `/api/v1` ke port 8011.
+
+### Pengujian baseline
 
 ```powershell
 cd backend
@@ -52,27 +47,29 @@ cd backend
 .venv/Scripts/python -m scripts.export_schemas
 ```
 
-## Repository
+```powershell
+cd frontend
+npm test -- --runInBand
+npm run build
+```
 
-- `frontend/`: existing React identity/layout/Leaflet, guest pages and local persistence.
-- `backend/`: FastAPI, canonical contracts, parser, repository, planner/replanner, tests.
-- `contracts/`: exported schemas, API envelopes, canonical valid/invalid fixtures.
-- `docs/`: product/audit history and current implementation notes.
+## Batas baseline `main`
 
-## Important limits
+- Katalog pilot berisi sembilan kandidat; tidak semuanya memiliki koordinat, jam, atau harga yang lengkap. Data yang tidak diketahui tidak dianggap nol atau selalu buka.
+- Waktu perjalanan memakai jarak garis lurus dan heuristik, bukan rute jalan atau lalu lintas langsung. Hasil pencarian terbatas tidak menjamin urutan global terbaik.
+- Estimasi pengguna bukan kutipan tarif. Biaya makan hanya meliputi food stop yang dipilih; hotel tidak mencakup jaminan kamar atau booking.
+- Penyimpanan trip berlaku pada browser yang sama, tanpa akun atau backup cloud.
+- Integrasi Supabase read-only dan katalog nasional yang diuji kemudian ada di `dev`, belum pada baseline `main` ini.
 
-Nine pilot candidates; not all are routable. One versioned local catalog is active.
-Unknown hours/prices are not free or always-open. Permit unverified data explicitly to
-receive a conditional plan; disable it to reject incomplete candidates. Route distance is
-straight-line Haversine with a documented duration heuristic, not actual road routing/traffic.
-Costs include selected food stops only, not every possible meal. User estimates are not quotes.
-No global optimum or proof of infeasibility is claimed when bounded search fails.
+Rincian kode baseline: [backend](backend/README.md), [kontrak dan data](backend/app/data/README.md), serta [catatan implementasi](docs/MVP_IMPLEMENTATION.md).
 
-Supabase is owned by another teammate and remains pending finalized schema/approval.
-See [integration boundary](docs/SUPABASE_INTEGRATION.md), [backend](backend/README.md),
-[data provenance](backend/app/data/README.md), and [current MVP details](docs/MVP_IMPLEMENTATION.md).
+## Struktur repo dan rilis
 
-## Collaboration
+| Direktori | Isi |
+| --- | --- |
+| `frontend/` | React, halaman tamu, peta, dan penyimpanan browser. |
+| `backend/` | FastAPI, parser, repository tempat, planner/replanner, dan tes. |
+| `contracts/` | Schema API dan fixture canonical. |
+| `docs/` | Audit produk, arsitektur, dan catatan implementasi. |
 
-Only `dev` and `main`: develop/integrate/test on `dev`; promote reviewed, verified changes
-to `main`. No force-push or automatic release merge. Database changes require teammate approval.
+Tim mengintegrasikan pekerjaan di `dev`. Promosi aplikasi ke `main` memerlukan QA dan review PR; pembaruan README ini tidak mempromosikan kode aplikasi dari `dev`.
