@@ -235,10 +235,14 @@ export default function TripView({
     [trip.days],
   );
 
-  const eligible = trip.places.filter((p) => p.isLocalBusiness === true);
+  const eligible = trip.places.filter((p) =>
+    p.isLocalBusiness === true && p.localBusinessEvidence?.status === "checked",
+  );
   const localItems = trip.ledger.filter((x) =>
     eligible.some((p) => p.id === x.placeId),
   );
+  const knownLocalItems = localItems.filter((item) => item.totalIdr != null);
+  const unknownLocalItems = localItems.length - knownLocalItems.length;
 
   // Count-up stats
   const countedCost = Math.round(
@@ -656,7 +660,7 @@ export default function TripView({
                           <div className="flex flex-wrap gap-1.5">
                             {showUmkm && (
                               <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
-                                <Store size={11} /> UMKM
+                                <Store size={11} /> Usaha lokal
                               </span>
                             )}
                             {showHiddenGem && (
@@ -946,7 +950,7 @@ export default function TripView({
         </section>
       )}
 
-      {/* 6. Dampak Lokal: HANYA tampil jika jumlah UMKM > 0 */}
+      {/* 6. Dampak Lokal: hanya tampil jika klasifikasi usaha lokal bersumber */}
       {eligible.length > 0 && (
         <section className="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-gray-100 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -955,20 +959,22 @@ export default function TripView({
             </div>
             <div>
               <h2 className="font-bold text-charcoal text-base">
-                Dampak ke usaha lokal
+                Usaha lokal dalam rencana
               </h2>
               <p className="text-sm text-charcoal-lighter">
-                {eligible.length} UMKM lokal masuk dalam rencanamu
+                {eligible.length} usaha lokal masuk dalam rencanamu
               </p>
             </div>
           </div>
 
           <div className="text-right">
             <p className="text-xs text-charcoal-lighter">
-              Perkiraan belanja lokal (estimasi)
+              {unknownLocalItems > 0 ? "Biaya tercatat (belum lengkap)" : "Biaya tercatat dalam rencana"}
             </p>
             <p className="text-lg font-black text-emerald-700">
-              {rupiah(localItems.reduce((s, x) => s + (x.totalIdr || 0), 0))}
+              {knownLocalItems.length > 0
+                ? rupiah(knownLocalItems.reduce((sum, item) => sum + item.totalIdr, 0))
+                : "Belum diketahui"}
             </p>
           </div>
         </section>

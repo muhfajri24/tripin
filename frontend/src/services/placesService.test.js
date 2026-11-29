@@ -13,7 +13,7 @@ test('demo search uses the backend and keeps missing metadata unknown', async ()
   expect(api).toHaveBeenCalledWith('/demo/places?limit=100');
   expect(place).toMatchObject({ sourceLabel: 'Sampel demo Jabodetabek',
     priceLabel: null, openHour: null, rating: null, reviews: null,
-    isVerified: false, isUMKM: false, isHiddenGem: false });
+    isVerified: false, isLocalBusiness: false, isHiddenGem: false });
 });
 
 test('planning catalog identity does not imply verified hours or free entry', () => {
@@ -22,6 +22,24 @@ test('planning catalog identity does not imply verified hours or free entry', ()
   expect(place).toMatchObject({ priceLabel: null, openHour: null, isVerified: false });
   expect(mapDemoPlace({ id: 'free', name: 'Taman', kind: 'attraction', metro_area: 'Jakarta',
     ticket_price_idr: 0 }).priceLabel).toBe('Gratis');
+});
+
+test('planning catalog exposes only sourced local-business and price claims', () => {
+  const raw = { id: 'food-1', name: 'Warung', kind: 'food',
+    destinationId: 'yogyakarta', isLocalBusiness: true,
+    localBusinessEvidence: { status: 'unverified' },
+    identityEvidence: { status: 'checked', sourceRef: 'https://example.org/place', checkedAt: '2026-11-28T10:00:00+07:00' },
+    prices: [{ amountIdr: 25000, evidence: { status: 'estimated' } }],
+  };
+  const place = mapPlanningPlace(raw);
+  expect(place).toMatchObject({ isLocalBusiness: false, isVerified: true,
+    sourceUrl: 'https://example.org/place', checkedOn: '2026-11-28T10:00:00+07:00',
+    priceLabel: 'Perkiraan Rp25.000' });
+  expect(mapPlanningPlace({ ...raw, localBusinessEvidence: { status: 'checked' } }).isLocalBusiness).toBe(true);
+  expect(mapPlanningPlace({ ...raw, isLocalBusiness: false,
+    localBusinessEvidence: { status: 'checked' } }).isLocalBusiness).toBe(false);
+  expect(mapPlanningPlace({ ...raw, isLocalBusiness: null,
+    localBusinessEvidence: { status: 'unverified' } }).isLocalBusiness).toBe(false);
 });
 
 test('provider failure propagates instead of silently returning mock places', async () => {

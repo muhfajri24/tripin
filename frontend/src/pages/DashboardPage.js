@@ -909,7 +909,7 @@ export default function DashboardPage() {
   }, []);
 
   const forceEmpty = searchParams.get('empty') === '1';
-  const isDemo = !forceEmpty && userTrips.length === 0;
+  const isDemo = searchParams.get('demo') === '1' && !forceEmpty && userTrips.length === 0;
   const activeTrips = useMemo(
     () => (forceEmpty ? [] : isDemo ? buildDemoItineraries() : userTrips),
     [forceEmpty, isDemo, userTrips]

@@ -1,0 +1,246 @@
+{
+  "base": "http://127.0.0.1:8037",
+  "routes": [
+    {
+      "device": "desktop",
+      "route": "/",
+      "status": 200,
+      "url": "http://127.0.0.1:8037/",
+      "title": "TRIPIN — Smart AI Travel Experience Nusantara",
+      "audit": {
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "scrollHeight": 4535,
+        "buttonsWithoutName": 0,
+        "fieldsWithoutName": 0,
+        "headings": [
+          "Rencanakan perjalanan. Hidupkan ekonomi lokal."
+        ],
+        "alerts": [],
+        "scrollReached": 3572
+      },
+      "keyboard": {
+        "tag": "A",
+        "name": "Beranda TRIPIN"
+      },
+      "screenshot": "desktop-home.png",
+      "pageErrors": []
+    },
+    {
+      "device": "desktop",
+      "route": "/create",
+      "status": 200,
+      "url": "http://127.0.0.1:8037/create",
+      "title": "TRIPIN — Smart AI Travel Experience Nusantara",
+      "audit": {
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "scrollHeight": 960,
+        "buttonsWithoutName": 0,
+        "fieldsWithoutName": 0,
+        "headings": [
+          "Mau liburan ke mana?"
+        ],
+        "alerts": []
+      },
+      "keyboard": {
+        "tag": "INPUT",
+        "name": null
+      },
+      "screenshot": "desktop-create.png",
+      "pageErrors": []
+    },
+    {
+      "device": "desktop",
+      "route": "/my-itineraries",
+      "status": 200,
+      "url": "http://127.0.0.1:8037/my-itineraries",
+      "title": "TRIPIN — Smart AI Travel Experience Nusantara",
+      "audit": {
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "scrollHeight": 960,
+        "buttonsWithoutName": 0,
+        "fieldsWithoutName": 0,
+        "headings": [
+          "Rencana Perjalanan"
+        ],
+        "alerts": []
+      },
+      "keyboard": {
+        "tag": "BUTTON",
+        "name": "Kembali ke Beranda"
+      },
+      "pageErrors": []
+    },
+    {
+      "device": "desktop",
+      "route": "/discovery",
+      "status": 200,
+      "url": "http://127.0.0.1:8037/discovery",
+      "title": "TRIPIN — Smart AI Travel Experience Nusantara",
+      "audit": {
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "scrollHeight": 960,
+        "buttonsWithoutName": 0,
+        "fieldsWithoutName": 0,
+        "headings": [
+          "Jelajahi Indonesia"
+        ],
+        "alerts": []
+      },
+      "keyboard": {
+        "tag": "BUTTON",
+        "name": "Kembali ke Beranda"
+      },
+      "screenshot": "desktop-discovery.png",
+      "pageErrors": []
+    },
+    {
+      "device": "desktop",
+      "route": "/dashboard",
+      "status": 200,
+      "url": "http://127.0.0.1:8037/dashboard",
+      "title": "TRIPIN — Smart AI Travel Experience Nusantara",
+      "audit": {
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "scrollHeight": 960,
+        "buttonsWithoutName": 0,
+        "fieldsWithoutName": 0,
+        "headings": [
+          "Dashboard"
+        ],
+        "alerts": [],
+        "emptyState": true
+      },
+      "keyboard": {
+        "tag": "BUTTON",
+        "name": "Kembali ke Beranda"
+      },
+      "pageErrors": []
+    },
+    {
+      "device": "mobile",
+      "route": "/",
+      "status": 200,
+      "url": "http://127.0.0.1:8037/",
+      "title": "TRIPIN — Smart AI Travel Experience Nusantara",
+      "audit": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scrollHeight": 5597,
+        "buttonsWithoutName": 0,
+        "fieldsWithoutName": 0,
+        "headings": [
+          "Rencanakan perjalanan. Hidupkan ekonomi lokal."
+        ],
+        "alerts": [],
+        "scrollReached": 4753
+      },
+      "keyboard": {
+        "tag": "A",
+        "name": "Beranda TRIPIN"
+      },
+      "screenshot": "mobile-home.png",
+      "pageErrors": []
+    },
+    {
+      "device": "mobile",
+      "route": "/create",
+      "status": 200,
+      "url": "http://127.0.0.1:8037/create",
+      "title": "TRIPIN — Smart AI Travel Experience Nusantara",
+      "audit": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scrollHeight": 844,
+        "buttonsWithoutName": 0,
+        "fieldsWithoutName": 0,
+        "headings": [
+          "Mau liburan ke mana?"
+        ],
+        "alerts": []
+      },
+      "keyboard": {
+        "tag": "INPUT",
+        "name": null
+      },
+      "screenshot": "mobile-create.png",
+      "pageErrors": []
+    },
+    {
+      "device": "mobile",
+      "route": "/my-itineraries",
+      "status": 200,
+      "url": "http://127.0.0.1:8037/my-itineraries",
+      "title": "TRIPIN — Smart AI Travel Experience Nusantara",
+      "audit": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scrollHeight": 844,
+        "buttonsWithoutName": 0,
+        "fieldsWithoutName": 0,
+        "headings": [
+          "Rencana Perjalanan"
+        ],
+        "alerts": []
+      },
+      "keyboard": {
+        "tag": "BUTTON",
+        "name": "Buka menu"
+      },
+      "pageErrors": []
+    },
+    {
+      "device": "mobile",
+      "route": "/discovery",
+      "status": 200,
+      "url": "http://127.0.0.1:8037/discovery",
+      "title": "TRIPIN — Smart AI Travel Experience Nusantara",
+      "audit": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scrollHeight": 844,
+        "buttonsWithoutName": 0,
+        "fieldsWithoutName": 0,
+        "headings": [
+          "Jelajahi Indonesia"
+        ],
+        "alerts": []
+      },
+      "keyboard": {
+        "tag": "BUTTON",
+        "name": "Buka menu"
+      },
+      "screenshot": "mobile-discovery.png",
+      "pageErrors": []
+    },
+    {
+      "device": "mobile",
+      "route": "/dashboard",
+      "status": 200,
+      "url": "http://127.0.0.1:8037/dashboard",
+      "title": "TRIPIN — Smart AI Travel Experience Nusantara",
+      "audit": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "scrollHeight": 844,
+        "buttonsWithoutName": 0,
+        "fieldsWithoutName": 0,
+        "headings": [
+          "Dashboard"
+        ],
+        "alerts": [],
+        "emptyState": true
+      },
+      "keyboard": {
+        "tag": "BUTTON",
+        "name": "Buka menu"
+      },
+      "pageErrors": []
+    }
+  ],
+  "generatedAt": "2026-11-29T03:58:03.090Z"
+}

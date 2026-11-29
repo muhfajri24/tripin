@@ -11,7 +11,6 @@ import Flip from 'gsap/dist/Flip';
 import {
   ArrowRight,
   Search,
-  Store,
   Sparkles,
   Clock,
   MapPin,
@@ -217,9 +216,7 @@ const exploreCatalogMap = new Map([
       region: d.region,
       image: exploreHdImages[d.id] || fallbackHeroByRegion[d.region],
       fallbackImage: fallbackHeroByRegion[d.region] || '/images/hero/hero-bromo.jpg',
-      isUMKM: false,
-      isHiddenGem: Boolean(d.isHiddenGem),
-      isExample: false,
+      isExample: true,
     },
   ]),
   ...mockLocalBusinesses.map((b) => [
@@ -230,9 +227,7 @@ const exploreCatalogMap = new Map([
       region: b.region,
       image: exploreHdImages[b.id] || fallbackHeroByRegion[b.region],
       fallbackImage: fallbackHeroByRegion[b.region] || '/images/hero/hero-malioboro.jpg',
-      isUMKM: Boolean(b.isUMKM),
-      isHiddenGem: Boolean(b.isHiddenGem),
-      isExample: false,
+      isExample: true,
     },
   ]),
   ...exploreExtraPlaces.map((ex) => [
@@ -328,12 +323,11 @@ const exploreIslandDefs = [
 
 const exploreRegions = exploreIslandDefs.map((island) => {
   const places = island.placeIds.map((id) => exploreCatalogMap.get(id)).filter(Boolean);
-  const umkmCount = mockLocalBusinesses.filter((b) => b.region === island.id).length;
 
   return {
     ...island,
     places: places.slice(0, 5),
-    umkmCount,
+    sampleCount: island.placeIds.length,
   };
 });
 
@@ -1394,16 +1388,17 @@ export default function LandingPage() {
         <div className="absolute inset-0 bg-[#0a1615]/85 backdrop-blur-md border-b border-white/[0.08]" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           {/* Logo */}
-          <button
-            onClick={() => navigate('/')}
-            className="group flex items-center gap-2 cursor-pointer focus:outline-none"
+          <Link
+            to="/"
+            aria-label="Beranda TRIPIN"
+            className="group flex items-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2EC4B6]"
           >
             <img
               src={logoFull}
               alt="TRIPIN"
               className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
-          </button>
+          </Link>
 
           {/* Dashboard Nav Action */}
           <button
@@ -1449,7 +1444,7 @@ export default function LandingPage() {
               </h1>
 
               <p className="text-[#FBF5E9]/80 text-base sm:text-lg leading-relaxed max-w-xl font-medium">
-                Rute AI cerdas ke seluruh Indonesia, hemat waktu sambil mendukung UMKM lokal.
+                Susun rencana perjalanan di Indonesia berdasarkan tujuan, minat, jarak, dan budgetmu.
               </p>
 
               {/* Single Input & Single Hero CTA */}
@@ -1655,6 +1650,7 @@ export default function LandingPage() {
                 <h2 className="font-display text-2xl lg:text-3xl font-extrabold text-[#FBF5E9] tracking-tight">
                   Dari Ide ke Rute Terukur
                 </h2>
+                <p className="mt-2 text-xs text-[#FBF5E9]/70">Contoh alur dan biaya ilustratif; rute serta tarif kunjungan belum diverifikasi.</p>
               </div>
 
               <div className="flex items-center gap-2 text-xs font-bold">
@@ -1851,6 +1847,7 @@ export default function LandingPage() {
             <h2 className="font-display text-2xl font-extrabold text-[#FBF5E9] tracking-tight">
               Dari Ide ke Rute Terukur
             </h2>
+            <p className="mt-2 text-xs text-[#FBF5E9]/70">Contoh alur dan biaya ilustratif; rute serta tarif kunjungan belum diverifikasi.</p>
           </div>
 
           {/* Mobile Step 1: Ceritakan */}
@@ -1961,7 +1958,7 @@ export default function LandingPage() {
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#FBF5E9] tracking-tight">
               Pilih Gaya Perjalananmu
             </h2>
-            <p className="mt-3 text-sm text-[#FBF5E9]/75">Ilustrasi cara kerja mode di Yogyakarta. Hasil perjalananmu dihitung dari tujuan, kategori, dan budget yang kamu isi di atas.</p>
+            <p className="mt-3 text-sm text-[#FBF5E9]/75">Ilustrasi cara kerja mode di Yogyakarta. Angka biaya dan waktu di bawah adalah contoh, bukan tarif atau waktu tempuh terverifikasi. Hasil perjalananmu dihitung dari data dan budget yang kamu isi.</p>
           </div>
 
           <div className="bg-gradient-to-b from-[#0a2325]/95 to-[#081a1b]/95 border border-[#2EC4B6]/20 rounded-3xl p-5 sm:p-8 shadow-2xl">
@@ -2007,7 +2004,7 @@ export default function LandingPage() {
             {/* 3 Count-Up Metrics */}
             <div className="grid grid-cols-3 gap-3 pb-6 mb-6 border-b border-white/10 text-center">
               <div className="bg-[#081b1c]/80 rounded-2xl p-3 sm:p-4 border border-white/[0.08]">
-                <span className="text-[11px] text-[#FBF5E9]/65 block mb-1">Biaya estimasi</span>
+                <span className="text-[11px] text-[#FBF5E9]/65 block mb-1">Contoh biaya</span>
                 <span
                   ref={modeCostRef}
                   className="font-display text-base sm:text-xl font-extrabold text-[#F4A261]"
@@ -2016,7 +2013,7 @@ export default function LandingPage() {
                 </span>
               </div>
               <div className="bg-[#081b1c]/80 rounded-2xl p-3 sm:p-4 border border-white/[0.08]">
-                <span className="text-[11px] text-[#FBF5E9]/65 block mb-1">Total waktu</span>
+                <span className="text-[11px] text-[#FBF5E9]/65 block mb-1">Contoh waktu</span>
                 <span
                   ref={modeHoursRef}
                   className="font-display text-base sm:text-xl font-extrabold text-[#FBF5E9]"
@@ -2083,7 +2080,7 @@ export default function LandingPage() {
 
             <p className="text-xs sm:text-sm text-[#FBF5E9]/70">
               Pulau aktif: <strong className="text-[#2EC4B6]">{activeExploreIsland.name}</strong> ·{' '}
-              <span>{activeExploreIsland.umkmCount} UMKM (contoh)</span>
+              <span>{activeExploreIsland.sampleCount} kartu ilustrasi, bukan katalog terverifikasi</span>
             </p>
           </div>
 
@@ -2106,7 +2103,7 @@ export default function LandingPage() {
                     {tooltipExploreIsland.name}
                   </p>
                   <p className="text-[11px] text-[#2EC4B6] mt-0.5">
-                    {tooltipExploreIsland.umkmCount} UMKM (contoh) · Klik untuk lihat
+                    {tooltipExploreIsland.sampleCount} kartu ilustrasi · Klik untuk lihat
                   </p>
                 </>
               )}
@@ -2138,7 +2135,7 @@ export default function LandingPage() {
                     role="button"
                     tabIndex={0}
                     aria-pressed={isSelected}
-                    aria-label={`${island.name} (${island.umkmCount} UMKM contoh)`}
+                    aria-label={`${island.name} (${island.sampleCount} kartu ilustrasi)`}
                     onClick={() => setSelectedIsland(island.id)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
@@ -2220,20 +2217,8 @@ export default function LandingPage() {
                 />
 
                 <div className={`relative z-10 ${isLarge ? 'p-6 sm:p-8' : 'p-4 sm:p-5'}`}>
-                  {(item.isUMKM || item.isHiddenGem || item.isExample) && (
+                  {item.isExample && (
                     <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                      {item.isUMKM && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2EC4B6]/20 text-[#2EC4B6] border border-[#2EC4B6]/40 backdrop-blur-sm">
-                          <Store size={10} />
-                          UMKM
-                        </span>
-                      )}
-                      {item.isHiddenGem && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F4A261]/20 text-[#F4A261] border border-[#F4A261]/40 backdrop-blur-sm">
-                          <Sparkles size={10} />
-                          Hidden Gem
-                        </span>
-                      )}
                       {item.isExample && (
                         <span className="inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-[#FBF5E9]/85 border border-white/20 backdrop-blur-sm">
                           Contoh
@@ -2333,7 +2318,7 @@ export default function LandingPage() {
           />
 
           <p className="text-[#FBF5E9]/50 text-center md:text-right">
-            Mendukung SDG 8 (Pertumbuhan Ekonomi Berkelanjutan) dan SDG 12 (Konsumsi & Produksi Bertanggung Jawab).
+            Dirancang untuk membantu pilihan wisata lokal. Dampak ekonomi belum diukur.
           </p>
         </div>
       </footer>

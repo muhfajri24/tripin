@@ -142,7 +142,7 @@ const CATEGORY_ITEMS = [
   { id: "craft", label: "Kerajinan", icon: Palette, accent: "#C8553D" },
   { id: "nature", label: "Alam", icon: Trees, accent: "#5E8C61" },
   { id: "heritage", label: "Sejarah & Budaya", icon: Landmark, accent: "#C9A227" },
-  { id: "lodging", label: "Penginapan lokal", icon: Bed, accent: "#2EC4B6" },
+  { id: "lodging", label: "Penginapan", icon: Bed, accent: "#2EC4B6" },
 ];
 const DEMO_ADMIN_AREAS = [
   'Jakarta Pusat', 'Jakarta Utara', 'Jakarta Barat', 'Jakarta Selatan', 'Jakarta Timur',
@@ -269,7 +269,7 @@ export default function LocalDiscoveryPage() {
   const [demoArea, setDemoArea] = useState("all");
   const [demoAdminArea, setDemoAdminArea] = useState("all");
   const [category, setCategory] = useState("all");
-  const [onlyUMKM, setOnlyUMKM] = useState(false);
+  const [onlyLocalBusiness, setOnlyLocalBusiness] = useState(false);
   const [onlyHiddenGem, setOnlyHiddenGem] = useState(false);
 
   const [rawItems, setRawItems] = useState([]);
@@ -370,8 +370,8 @@ export default function LocalDiscoveryPage() {
           return false;
       }
 
-      // 3. Toggle Hanya UMKM
-      if (onlyUMKM && !item.isUMKM) {
+      // 3. Show only sourced local businesses.
+      if (onlyLocalBusiness && !item.isLocalBusiness) {
         return false;
       }
 
@@ -404,7 +404,7 @@ export default function LocalDiscoveryPage() {
 
       return true;
     });
-  }, [rawItems, region, category, onlyUMKM, onlyHiddenGem, activeQuery, catalogSource, demoArea, demoAdminArea]);
+  }, [rawItems, region, category, onlyLocalBusiness, onlyHiddenGem, activeQuery, catalogSource, demoArea, demoAdminArea]);
 
   // Simpan / hapus dari Saved Places
   const toggleSave = (id, name) => {
@@ -431,7 +431,7 @@ export default function LocalDiscoveryPage() {
     setDemoArea("all");
     setDemoAdminArea("all");
     setCategory("all");
-    setOnlyUMKM(false);
+    setOnlyLocalBusiness(false);
     setOnlyHiddenGem(false);
     setSearchInput("");
     setActiveQuery("");
@@ -443,7 +443,7 @@ export default function LocalDiscoveryPage() {
     demoArea !== "all" ||
     demoAdminArea !== "all" ||
     category !== "all" ||
-    onlyUMKM ||
+    onlyLocalBusiness ||
     onlyHiddenGem ||
     Boolean(activeQuery);
 
@@ -813,23 +813,23 @@ export default function LocalDiscoveryPage() {
             })}
           </div>
 
-          {/* Dua Toggle Terpisah: Hanya UMKM & Hidden Gem */}
+          {/* Two evidence-based discovery filters. */}
           <div className="flex items-center gap-3">
-            {/* Toggle UMKM */}
+            {/* Sourced local-business filter */}
             <button
               type="button"
               role="switch"
-              aria-checked={onlyUMKM}
-              onClick={() => setOnlyUMKM((v) => !v)}
+              aria-checked={onlyLocalBusiness}
+              onClick={() => setOnlyLocalBusiness((v) => !v)}
               className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all min-h-[40px] ${
-                onlyUMKM
+                onlyLocalBusiness
                   ? "bg-[#0B4F5C] text-white border-[#0B4F5C] shadow-sm"
                   : "bg-white text-[#0B3B45] border-gray-200 hover:border-gray-300"
               }`}
             >
-              <Store size={14} className={onlyUMKM ? "text-[#2EC4B6]" : "text-[#0B4F5C]"} />
+              <Store size={14} className={onlyLocalBusiness ? "text-[#2EC4B6]" : "text-[#0B4F5C]"} />
               <div className="text-left leading-tight">
-                <span>Hanya UMKM lokal</span>
+                <span>Hanya usaha lokal bersumber</span>
               </div>
             </button>
 
@@ -949,6 +949,11 @@ export default function LocalDiscoveryPage() {
                   {/* Header Kartu: Badges (Kiri) & Tombol Simpan Hati (Kanan) */}
                   <div className="relative z-10 p-4 sm:p-5 flex items-start justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
+                      {item.isLocalBusiness && (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-[#2EC4B6] text-[#0A1A1C] px-2.5 py-0.5 rounded-full shadow-sm">
+                          <Store size={11} /> Usaha lokal
+                        </span>
+                      )}
 
                       {/* Badge Hidden Gem HANYA jika data menandainya */}
                       {item.isHiddenGem && (
@@ -960,11 +965,11 @@ export default function LocalDiscoveryPage() {
                       {/* Ikon Centang Kecil jika Data Terverifikasi */}
                       {item.isVerified && (
                         <span
-                          title="Data terverifikasi"
+                          title="Identitas tempat memiliki sumber dan tanggal pengecekan"
                           className="inline-flex items-center gap-1 text-[10px] font-bold bg-[#2EC4B6] text-[#0A1A1C] px-2.5 py-0.5 rounded-full shadow-sm"
                         >
                           <CheckCircle2 size={11} strokeWidth={2.5} />
-                          <span>Terverifikasi</span>
+                          <span>Identitas dicek</span>
                         </span>
                       )}
                     </div>
@@ -1225,7 +1230,7 @@ export default function LocalDiscoveryPage() {
                         {selectedPlace.province ? `, ${selectedPlace.province}` : ""}
                       </p>
                       <p className="text-xs text-[#0B3B45]/75">
-                        {selectedPlace.area || selectedPlace.address || "Area lokal terkurasi TRIPIN"}
+                        {selectedPlace.area || selectedPlace.address || "Alamat belum tersedia"}
                       </p>
                     </div>
                   </div>
