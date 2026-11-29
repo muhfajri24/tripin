@@ -4,6 +4,7 @@ import argparse
 import os
 from pathlib import Path
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND_BUILD = ROOT / "frontend" / "build"
@@ -56,6 +57,7 @@ def main(argv=None):
     os.environ["TRPIN_SERVE_FRONTEND"] = "true"
     os.environ["TRPIN_PLACE_SOURCE"] = args.source
     print(f"Local demo: http://127.0.0.1:{args.port} (HTTP loopback, not public HTTPS)")
+    sys.path.insert(0, str(ROOT / "backend"))
     import uvicorn
 
     uvicorn.run("app.main:app", host="127.0.0.1", port=args.port, proxy_headers=False)
