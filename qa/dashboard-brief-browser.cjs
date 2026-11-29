@@ -62,6 +62,19 @@ const output = 'qa/release/dashboard-brief-browser.json';
       await page.getByRole('button', { name: 'Lanjut', exact: true }).click();
       await page.getByText('Menginap di hotel mana?').waitFor();
     });
+    await step('mobile hotel candidates show evidence and can be selected', async () => {
+      await page.getByRole('searchbox', { name: 'Cari nama hotel' }).fill('Hotel');
+      const candidates = page.getByRole('group', { name: 'Pilihan hotel' });
+      await candidates.getByText('Titik peta', { exact: false }).first().waitFor();
+      assert(await candidates.getByText('Tarif kamar belum diketahui', { exact: false }).count() > 0);
+      assert(await candidates.getByText('konfirmasi ke hotel', { exact: false }).count() > 0);
+      await candidates.getByRole('button').first().scrollIntoViewIfNeeded();
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: 'qa/release/hotel-candidates-mobile.png' });
+      await candidates.getByRole('button').first().click();
+      await page.getByText('Hotel dipilih:', { exact: false }).waitFor();
+      assert(await page.getByRole('button', { name: 'Susun sekarang' }).isEnabled());
+    });
   } catch (error) {
     report.error = error.message;
     await page.screenshot({ path: 'qa/release/dashboard-brief-browser-failure.png', fullPage: true }).catch(() => {});

@@ -1836,23 +1836,46 @@ export default function CreateItineraryPage() {
                         <p className="text-xs text-[#FBF5E9]/75">Ketik nama, lalu pilih hotel dari hasil pencarian. Untuk provinsi yang luas, rute dapat difokuskan di sekitar hotel.</p>
                         {suggestedHotels.length > 0 && hotelQuery.trim().length >= 3 && hotelSearchedQuery === hotelQuery.trim() &&
                           <p className="text-xs text-[#FBF5E9]/85">Nama itu belum cocok. Pilih salah satu hotel yang tersedia di {destinationName}:</p>}
-                        <div className="flex flex-wrap gap-2" aria-label="Pilihan hotel">
-                          {Array.from(new Map([...matchingHotels, ...hotelResults, ...suggestedHotels].map((p) => [p.id, p])).values()).slice(0, 20).map((p) => (
-                            <button
-                              key={p.id}
-                              type="button"
-                              onClick={() => selectHotel(p)}
-                              disabled={hotelSelecting}
-                              aria-pressed={form.lodging === p.id}
-                              className={`px-3.5 py-2 rounded-full text-xs font-bold min-h-[40px] ${
-                                form.lodging === p.id
-                                  ? "bg-[#F4A261] text-[#0B3B45]"
-                                  : "bg-white/10 text-[#FBF5E9] hover:bg-white/20"
-                              }`}
-                            >
-                              {p.name}
-                            </button>
-                          ))}
+                        <div className="flex flex-wrap gap-2" role="group" aria-label="Pilihan hotel">
+                          {Array.from(new Map([...matchingHotels, ...hotelResults, ...suggestedHotels].map((p) => [p.id, p])).values()).slice(0, 20).map((p) => {
+                            const roomPrice = p.prices?.find((price) => price.basis === "room_night" && price.amountIdr != null);
+                            const sourceRef = /^https?:\/\//i.test(p.identityEvidence?.sourceRef || "")
+                              ? p.identityEvidence.sourceRef : null;
+                            return (
+                              <div key={p.id} className="w-full sm:w-[calc(50%-0.25rem)] rounded-2xl border border-white/20 bg-white/5 p-3 space-y-2">
+                              <button
+                                type="button"
+                                onClick={() => selectHotel(p)}
+                                disabled={hotelSelecting}
+                                aria-pressed={form.lodging === p.id}
+                                className={`w-full text-left px-3.5 py-2 rounded-xl text-sm font-bold min-h-[40px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] ${
+                                  form.lodging === p.id
+                                    ? "bg-[#F4A261] text-[#0B3B45]"
+                                    : "bg-white/10 text-[#FBF5E9] hover:bg-white/20"
+                                }`}
+                              >
+                                {p.name}
+                              </button>
+                              <p className="text-xs text-[#FBF5E9]/75">{p.address || "Alamat belum diketahui"}</p>
+                              <p className="text-xs text-[#FBF5E9]/75">
+                                {p.coordinates?.lat != null && p.coordinates?.lng != null
+                                  ? `Titik peta ${p.coordinates.lat.toFixed(4)}, ${p.coordinates.lng.toFixed(4)}`
+                                  : "Titik peta belum diketahui"}
+                                {" · "}
+                                {roomPrice
+                                  ? `${roomPrice.evidence?.status === "checked" ? "Harga tercatat" : "Estimasi katalog"}: ${rupiah(roomPrice.amountIdr)} per kamar per malam`
+                                  : "Tarif kamar belum diketahui"}
+                              </p>
+                              <p className="text-xs text-[#FBF5E9]/75">Jam check-in/out dan ketersediaan kamar: konfirmasi ke hotel.</p>
+                              {sourceRef && (
+                                <a href={sourceRef} target="_blank" rel="noopener noreferrer"
+                                  className="inline-block text-xs font-bold text-[#2EC4B6] underline focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]">
+                                  {p.identityEvidence.status === "checked" ? "Sumber identitas" : "Lihat sumber tempat"}
+                                </a>
+                              )}
+                              </div>
+                            );
+                          })}
                         </div>
                         {selectedHotel && <p className="text-xs font-bold text-[#F4A261]" role="status">Hotel dipilih: {selectedHotel.name}. Kamu bisa melanjutkan.</p>}
                         {hotelRecentered && selectedHotel && <p className="text-xs text-[#FBF5E9]/85">Rute difokuskan di sekitar hotel ini agar tempat yang disarankan terjangkau dari titik awal.</p>}
