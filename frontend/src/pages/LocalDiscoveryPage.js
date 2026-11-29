@@ -23,7 +23,7 @@ import {
   Store,
   ArrowRight,
 } from "lucide-react";
-import { searchPlacesAcrossIndonesia } from "../services/placesService";
+import { mapPlanningPlace, searchPlacesAcrossIndonesia } from "../services/placesService";
 import { listPlaces } from "../services/plannerApi";
 import PlaceImage from "../components/PlaceImage";
 import { toast } from "../motion/Toast";
@@ -137,11 +137,17 @@ const ISLAND_REGIONS = [
 // Kategori Jenis Tempat dengan ikon unik & warna aksen tersendiri
 const CATEGORY_ITEMS = [
   { id: "all", label: "Semua", icon: Compass, accent: "#0B4F5C" },
+  { id: "attraction", label: "Wisata", icon: Compass, accent: "#0B4F5C" },
   { id: "culinary", label: "Kuliner", icon: Utensils, accent: "#F4A261" },
   { id: "craft", label: "Kerajinan", icon: Palette, accent: "#C8553D" },
   { id: "nature", label: "Alam", icon: Trees, accent: "#5E8C61" },
   { id: "heritage", label: "Sejarah & Budaya", icon: Landmark, accent: "#C9A227" },
   { id: "lodging", label: "Penginapan lokal", icon: Bed, accent: "#2EC4B6" },
+];
+const DEMO_ADMIN_AREAS = [
+  'Jakarta Pusat', 'Jakarta Utara', 'Jakarta Barat', 'Jakarta Selatan', 'Jakarta Timur',
+  'Kepulauan Seribu', 'Kota Bogor', 'Kabupaten Bogor', 'Kota Depok', 'Kota Tangerang',
+  'Kabupaten Tangerang', 'Tangerang Selatan', 'Kota Bekasi', 'Kabupaten Bekasi',
 ];
 
 const SAVED_STORAGE_KEY = "tripin_saved_place_ids";
@@ -259,11 +265,15 @@ export default function LocalDiscoveryPage() {
   const [activeQuery, setActiveQuery] = useState(urlQ);
 
   const [region, setRegion] = useState("all");
+  const [catalogSource, setCatalogSource] = useState("planning");
+  const [demoArea, setDemoArea] = useState("all");
+  const [demoAdminArea, setDemoAdminArea] = useState("all");
   const [category, setCategory] = useState("all");
   const [onlyUMKM, setOnlyUMKM] = useState(false);
   const [onlyHiddenGem, setOnlyHiddenGem] = useState(false);
 
   const [rawItems, setRawItems] = useState([]);
+  const catalogRequestId = useRef(0);
   const [busy, setBusy] = useState(true);
   const [errorMsg, setErrorMsg] = useState("");
   const [visibleLimit, setVisibleLimit] = useState(24);
@@ -291,44 +301,29 @@ export default function LocalDiscoveryPage() {
     return () => clearTimeout(handler);
   }, [searchInput, setParams]);
 
-  // Load data tempat dari backend dan curated nationwide catalog
+  // Keep the planning catalog and the separate demo sample distinct.
   const loadData = useCallback(() => {
+    const requestId = ++catalogRequestId.current;
     setBusy(true);
     setErrorMsg("");
+    setRawItems([]);
 
-    const catalogPromise = searchPlacesAcrossIndonesia({
-      query: "",
-      category: "all",
-      region: "all",
-    });
-    const serverPromise = listPlaces().catch(() => ({ places: [] }));
-
-    Promise.all([catalogPromise, serverPromise])
-      .then(([curatedList, serverData]) => {
-        const verifiedIds = new Set(
-          (serverData?.places || []).map((p) => p.id),
-        );
-
-        // Gabungkan dan beri tanda verifikasi server jika cocok
-        const unified = (curatedList || []).map((item) => {
-          const isVerifiedServer =
-            verifiedIds.has(item.id) ||
-            Boolean(item.coordinates || (item.lat && item.lng));
-          return {
-            ...item,
-            isVerified: isVerifiedServer,
-          };
-        });
-
-        setRawItems(unified);
+    const sourceRequest = catalogSource === "demo"
+      ? searchPlacesAcrossIndonesia()
+      : listPlaces().then((result) => (result.places || []).map(mapPlanningPlace));
+    sourceRequest
+      .then((items) => {
+        if (requestId === catalogRequestId.current) setRawItems(items);
       })
       .catch(() => {
-        setErrorMsg("Katalog sedang beristirahat sebentar");
+        if (requestId !== catalogRequestId.current) return;
+        setRawItems([]);
+        setErrorMsg("Katalog belum dapat dihubungi. Coba lagi.");
       })
       .finally(() => {
-        setBusy(false);
+        if (requestId === catalogRequestId.current) setBusy(false);
       });
-  }, []);
+  }, [catalogSource]);
 
   useEffect(() => {
     loadData();
@@ -348,6 +343,8 @@ export default function LocalDiscoveryPage() {
     const qLower = activeQuery.toLowerCase();
 
     return rawItems.filter((item) => {
+      if (catalogSource === "demo" && demoArea !== "all" && item.city !== demoArea) return false;
+      if (catalogSource === "demo" && demoAdminArea !== "all" && item.area !== demoAdminArea) return false;
       // 1. Filter Wilayah
       if (region !== "all" && item.region !== region) {
         return false;
@@ -355,6 +352,7 @@ export default function LocalDiscoveryPage() {
 
       // 2. Filter Kategori Jenis
       if (category !== "all") {
+        if (category === "attraction" && item.kind !== "attraction") return false;
         if (category === "culinary" && item.category !== "Culinary") return false;
         if (category === "craft" && item.category !== "Craft") return false;
         if (
@@ -406,7 +404,7 @@ export default function LocalDiscoveryPage() {
 
       return true;
     });
-  }, [rawItems, region, category, onlyUMKM, onlyHiddenGem, activeQuery]);
+  }, [rawItems, region, category, onlyUMKM, onlyHiddenGem, activeQuery, catalogSource, demoArea, demoAdminArea]);
 
   // Simpan / hapus dari Saved Places
   const toggleSave = (id, name) => {
@@ -430,6 +428,8 @@ export default function LocalDiscoveryPage() {
 
   const handleResetFilters = () => {
     setRegion("all");
+    setDemoArea("all");
+    setDemoAdminArea("all");
     setCategory("all");
     setOnlyUMKM(false);
     setOnlyHiddenGem(false);
@@ -440,6 +440,8 @@ export default function LocalDiscoveryPage() {
 
   const hasActiveFilters =
     region !== "all" ||
+    demoArea !== "all" ||
+    demoAdminArea !== "all" ||
     category !== "all" ||
     onlyUMKM ||
     onlyHiddenGem ||
@@ -528,8 +530,7 @@ export default function LocalDiscoveryPage() {
                 Jelajahi Indonesia
               </h1>
               <p className="text-sm sm:text-base text-[#FBF5E9]/80 leading-relaxed max-w-md">
-                Temukan pesona autentik dan karya perajin lokal di enam penjuru
-                Nusantara.
+                Jelajahi tempat yang tersedia di katalog perencana dan sampel demo.
               </p>
             </div>
 
@@ -735,6 +736,34 @@ export default function LocalDiscoveryPage() {
         </div>
       </section>
 
+      <section aria-label="Sumber katalog" className="rounded-2xl bg-white border border-gray-200 p-4 space-y-3">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Pilih sumber katalog">
+          <button type="button" role="tab" aria-selected={catalogSource === "planning"}
+            onClick={() => { setCatalogSource("planning"); setRegion("all"); setCategory("all"); setDemoArea("all"); setDemoAdminArea("all"); }}
+            className={`rounded-xl px-4 py-2 font-bold text-sm ${catalogSource === "planning" ? "bg-[#0B4F5C] text-white" : "bg-gray-100"}`}>
+            Katalog perencana Yogyakarta
+          </button>
+          <button type="button" role="tab" aria-selected={catalogSource === "demo"}
+            onClick={() => { setCatalogSource("demo"); setRegion("all"); setCategory("all"); setDemoArea("all"); setDemoAdminArea("all"); }}
+            className={`rounded-xl px-4 py-2 font-bold text-sm ${catalogSource === "demo" ? "bg-[#0B4F5C] text-white" : "bg-gray-100"}`}>
+            Sampel demo Jabodetabek
+          </button>
+        </div>
+        {catalogSource === "demo" && <div className="flex flex-wrap items-center gap-3 text-sm">
+          <p>Sampel demo belum lengkap dan belum dapat dipakai untuk menyusun trip.</p>
+          <label htmlFor="demo-area" className="font-bold">Area</label>
+          <select id="demo-area" value={demoArea} onChange={(e) => setDemoArea(e.target.value)} className="rounded-lg border p-2">
+            {['all', 'Jakarta', 'Bogor', 'Depok', 'Tangerang', 'Bekasi'].map((area) =>
+              <option key={area} value={area}>{area === 'all' ? 'Semua area sampel' : area}</option>)}
+          </select>
+          <label htmlFor="demo-admin-area" className="font-bold">Wilayah administrasi</label>
+          <select id="demo-admin-area" value={demoAdminArea} onChange={(e) => setDemoAdminArea(e.target.value)} className="rounded-lg border p-2">
+            <option value="all">Semua wilayah sampel</option>
+            {DEMO_ADMIN_AREAS.map((area) => <option key={area} value={area}>{area}</option>)}
+          </select>
+        </div>}
+      </section>
+
       {/* ── 2. FILTER BAR (Sticky di Area Cream) ── */}
       <section
         aria-label="Filter dan pengelompokan destinasi"
@@ -834,7 +863,7 @@ export default function LocalDiscoveryPage() {
               tempat ditemukan
               {region !== "all" && selectedRegionDef
                 ? ` di ${selectedRegionDef.name}`
-                : " di seluruh Indonesia"}
+                : " pada katalog ini"}
             </span>
           </div>
 
@@ -920,11 +949,6 @@ export default function LocalDiscoveryPage() {
                   {/* Header Kartu: Badges (Kiri) & Tombol Simpan Hati (Kanan) */}
                   <div className="relative z-10 p-4 sm:p-5 flex items-start justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      {isHighlight && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-extrabold bg-[#0B4F5C] text-[#FBF5E9] px-3 py-1 rounded-full shadow-md border border-[#2EC4B6]/40">
-                          Sorotan
-                        </span>
-                      )}
 
                       {/* Badge Hidden Gem HANYA jika data menandainya */}
                       {item.isHiddenGem && (
@@ -989,10 +1013,10 @@ export default function LocalDiscoveryPage() {
                     <div className="pt-2 flex items-center justify-between text-xs border-t border-white/15">
                       <span className="text-[#FBF5E9]/75 flex items-center gap-1.5">
                         <Clock size={12} />
-                        <span>{item.openHour || "08:00 - 17:00"}</span>
+                        <span>{item.openHour || "Jam belum diketahui"}</span>
                       </span>
                       <span className="font-extrabold text-[#F4A261] text-xs sm:text-sm">
-                        {item.priceLabel || item.priceRange || "Gratis"}
+                        {item.priceLabel || item.priceRange || "Harga belum diketahui"}
                       </span>
                     </div>
 
@@ -1008,7 +1032,7 @@ export default function LocalDiscoveryPage() {
             })}
           </AnimatePresence>
         </motion.div>
-      ) : (
+      ) : !errorMsg ? (
         /* ── 4. EMPTY STATE DENGAN ILUSTRASI LOKAL PHINISI ── */
         <div className="rounded-3xl bg-white p-10 sm:p-14 text-center border border-gray-100 shadow-sm max-w-xl mx-auto space-y-4">
           <svg
@@ -1039,8 +1063,9 @@ export default function LocalDiscoveryPage() {
               Belum ada tempat yang cocok dengan pilihanmu
             </h2>
             <p className="text-xs sm:text-sm text-[#0B3B45]/70 max-w-sm mx-auto">
-              Coba sesuaikan kata kunci pencarian, ubah filter kategori, atau pilih
-              wilayah pulau lain.
+              {catalogSource === "demo"
+                ? "Sampel ini belum lengkap; tidak adanya hasil bukan berarti wilayah tersebut tidak memiliki tempat. Coba ubah filter."
+                : "Coba sesuaikan kata kunci pencarian atau kategori."}
             </p>
           </div>
 
@@ -1055,7 +1080,7 @@ export default function LocalDiscoveryPage() {
             </button>
           </div>
         </div>
-      )}
+      ) : null}
 
       {/* ── 5. ERROR STATE (Pesan Ramah Jika Layanan Gagal) ── */}
       {errorMsg && (
@@ -1225,7 +1250,7 @@ export default function LocalDiscoveryPage() {
                       <span className="font-extrabold text-[#0B4F5C]">
                         {selectedPlace.priceRange ||
                           selectedPlace.priceLabel ||
-                          "Gratis"}
+                          "Harga belum diketahui"}
                       </span>
                     </div>
                   </div>
@@ -1237,10 +1262,10 @@ export default function LocalDiscoveryPage() {
                       className="text-[#0B4F5C] flex-shrink-0"
                     />
                     <p className="text-[#0B4F5C] font-semibold leading-relaxed">
-                      {selectedPlace.isVerified
-                        ? "Data telah diverifikasi dengan koordinat akurat dan jam operasional reguler."
-                        : "Data terdaftar di katalog komunitas TRIPIN Nusantara."}
+                      {selectedPlace.sourceLabel}. Koordinat, jam, dan harga hanya ditampilkan jika tersedia dari sumber; konfirmasi lagi sebelum berangkat.
                     </p>
+                    {selectedPlace.sourceUrl && <a href={selectedPlace.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#0B4F5C]">Lihat sumber tempat</a>}
+                    {selectedPlace.checkedOn && <span className="text-[#0B4F5C]">Sumber dicek: {selectedPlace.checkedOn}</span>}
                   </div>
 
                   {/* Deskripsi & Cerita Keunikan */}
@@ -1279,8 +1304,7 @@ export default function LocalDiscoveryPage() {
                       💡 Tips Kunjungan Lokal
                     </span>
                     <p className="leading-relaxed">
-                      Datang lebih pagi untuk menikmati udara sejuk dan menghindari
-                      antrean, serta siapkan uang tunai untuk pembelian karya UMKM.
+                      Periksa jam buka, harga, dan akses lokasi pada sumber tempat sebelum berangkat.
                     </p>
                   </div>
                 </div>
@@ -1288,7 +1312,7 @@ export default function LocalDiscoveryPage() {
 
               {/* Tombol Aksi Bawah: Rencanakan ke Sini, Maps, & Bagikan */}
               <div className="sticky bottom-0 p-4 sm:p-5 bg-[#FBF5E9]/95 border-t border-gray-200/80 backdrop-blur-md space-y-2">
-                <button
+                {!selectedPlace.demo && <button
                   type="button"
                   onClick={() => {
                     navigate("/create", {
@@ -1302,7 +1326,7 @@ export default function LocalDiscoveryPage() {
                 >
                   <span>Rencanakan ke sini</span>
                   <ArrowRight size={17} />
-                </button>
+                </button>}
 
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <a

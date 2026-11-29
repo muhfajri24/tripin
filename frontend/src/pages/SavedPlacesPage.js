@@ -13,7 +13,7 @@ import {
   X,
   Search,
 } from "lucide-react";
-import { searchPlacesAcrossIndonesia } from "../services/placesService";
+import { mapPlanningPlace, searchPlacesAcrossIndonesia } from "../services/placesService";
 import { listPlaces } from "../services/plannerApi";
 import PlaceImage from "../components/PlaceImage";
 import { toast } from "../motion/Toast";
@@ -47,10 +47,7 @@ export default function SavedPlacesPage() {
       if (raw !== null) {
         return new Set(JSON.parse(raw));
       }
-      // Seed curated defaults on first visit if storage hasn't been initialized
-      const defaults = ["lb-sum-1", "dest-jaw-1", "lb-jaw-2", "dest-bali-1"];
-      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(defaults));
-      return new Set(defaults);
+      return new Set();
     } catch {
       return new Set();
     }
@@ -58,6 +55,7 @@ export default function SavedPlacesPage() {
 
   const [allPlaces, setAllPlaces] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState("");
   const [selectedPlace, setSelectedPlace] = useState(null);
   const [filterQuery, setFilterQuery] = useState("");
 
@@ -87,20 +85,17 @@ export default function SavedPlacesPage() {
       category: "all",
       region: "all",
     });
-    const serverPromise = listPlaces().catch(() => ({ places: [] }));
+    const serverPromise = listPlaces();
 
-    Promise.all([catalogPromise, serverPromise])
-      .then(([curated, serverData]) => {
-        const verifiedIds = new Set(
-          (serverData?.places || []).map((p) => p.id),
-        );
-        const mapped = (curated || []).map((item) => ({
-          ...item,
-          isVerified:
-            verifiedIds.has(item.id) ||
-            Boolean(item.coordinates || (item.lat && item.lng)),
-        }));
-        setAllPlaces(mapped);
+    Promise.allSettled([catalogPromise, serverPromise])
+      .then(([demo, planning]) => {
+        setAllPlaces([
+          ...(demo.status === "fulfilled" ? demo.value : []),
+          ...(planning.status === "fulfilled" ? (planning.value.places || []).map(mapPlanningPlace) : []),
+        ]);
+        if (demo.status === "rejected" || planning.status === "rejected") {
+          setCatalogError("Sebagian tempat tersimpan belum dapat dimuat. Coba lagi saat katalog tersedia.");
+        }
       })
       .finally(() => setLoading(false));
   }, []);
@@ -161,6 +156,8 @@ export default function SavedPlacesPage() {
           <span>Jelajahi Tempat Lain</span>
         </button>
       </header>
+
+      {catalogError && <p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm">{catalogError}</p>}
 
       {/* ── SEARCH BAR SUBTIL (JIKA ADA LEBIH DARI 3 TEMPAT) ── */}
       {savedIds.size > 3 && (
@@ -346,7 +343,7 @@ export default function SavedPlacesPage() {
                       Jam operasional
                     </span>
                     <span className="font-bold text-[#0A1A1C]">
-                      {selectedPlace.openHour || "08.00 - 17.00"}
+                      {selectedPlace.openHour || "Jam belum diketahui"}
                     </span>
                   </div>
                   <div>
@@ -354,7 +351,7 @@ export default function SavedPlacesPage() {
                       Estimasi tarif
                     </span>
                     <span className="font-bold text-[#0A1A1C]">
-                      {selectedPlace.priceLabel || "Variatif"}
+                      {selectedPlace.priceLabel || "Harga belum diketahui"}
                     </span>
                   </div>
                 </div>

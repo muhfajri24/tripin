@@ -1,5 +1,13 @@
 # Katalog nasional untuk perencana TRIPIN
 
+## Audit Project dan Discovery — 29 November 2026
+
+GitHub Project berisi 16 item **Review** pada audit ini. Seluruh komentar review pada 16 issue tersebut masih berasal dari akun Fajri; Definition of Done tim meminta review manusia Shakira atau Tianisa ketika Fajri penulis perubahan, dan beberapa issue masih mempunyai acceptance teknis yang terbuka. Karena itu Review tidak dipindah massal ke Done. Contoh batas yang nyata: #44 masih perlu rancangan identitas/pemulihan akun dan review perubahan DB; #33 masih perlu audit sumber operasional; #29 perlu uji pada release candidate yang dibekukan. Bukti CI hanya memvalidasi gate kode.
+
+Discovery kini memberi pilihan terpisah antara katalog perencana Yogyakarta dan sampel demo Jabodetabek dari API backend. Pemanggilan Google Places dengan key `REACT_APP_*` dari browser dihapus. Rating, ulasan, jam buka, tarif, koordinat cadangan, dan label verifikasi yang sebelumnya dibuat oleh fallback tidak ditampilkan sebagai fakta. Bila sumber yang dipilih gagal, UI memberi error dan tidak menampilkan kartu mock. Tempat tersimpan memakai sumber dan aturan ketidakpastian yang sama. Kartu demo menampilkan sumber/tanggal cek, filter area dan 14 wilayah administrasi, memuat halaman lanjutan bila API memberi `hasMore`, serta tidak memberi CTA planner. Implementasi inti #49 dan #46 siap ditinjau owner FE; status Done tetap mengikuti review dan acceptance tim.
+
+Verifikasi: 32 tes frontend, build produksi, dan `qa/release/discovery-browser.json` lulus pada viewport 390×844. Browser menampilkan 9 kartu katalog Yogyakarta atau 15 sampel demo Jabodetabek sesuai pilihan; filter area/kategori, sumber/tanggal cek, 503/retry, serta 0 kartu plus error ketika request sumber sengaja diputus lulus. Katalog demo bukan klaim cakupan lengkap Indonesia; katalog perencana pada jalur ini tetap mengikuti data sumber aktif.
+
 ## Status backlog dan push — 29 November 2026
 
 Sumber status tugas adalah [GitHub Issues](https://github.com/muhfajri24/tripin/issues) dan [Project tim](https://github.com/users/muhfajri24/projects/1). Pada pemeriksaan 29 November, `dev` lokal dan `origin/dev` sama di `2e8086a` (selisih commit `0/0`, working tree bersih sebelum pembaruan dokumen ini). [CI untuk SHA itu](https://github.com/muhfajri24/tripin/actions/runs/46209300966) sukses. Perbaikan hotel dan gulir HP sudah di-push pada `ce6d98a`; perbaikan format wajib CI pada `2e8086a`. Pembersihan satu container tunnel Docker hanya perubahan proses lokal, sehingga tidak memiliki commit untuk di-push.

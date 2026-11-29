@@ -1,0 +1,24 @@
+{
+  "base": "https://performed-looked-moreover-roommates.trycloudflare.com",
+  "checks": [
+    {
+      "name": "planning catalog loads without fabricated verified badge",
+      "count": 9
+    },
+    {
+      "name": "separate demo catalog shows provenance and no planner CTA",
+      "count": 15
+    },
+    {
+      "name": "demo area, administrative area, and kind filters agree"
+    },
+    {
+      "name": "demo 503 equivalent failure and retry recover without mock"
+    },
+    {
+      "name": "both catalog outages show error and zero mock cards",
+      "count": 0
+    }
+  ],
+  "pageErrors": []
+}
