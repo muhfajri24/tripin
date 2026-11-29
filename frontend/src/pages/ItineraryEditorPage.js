@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { api, listPlaces } from "../services/plannerApi";
+import { api } from "../services/plannerApi";
 import { resolveTrip, saveTrip } from "../services/itineraryStorage";
 import { Notice, rupiah, time } from "../components/GuestUI";
 import PreferenceForm, {
@@ -47,14 +47,18 @@ export default function ItineraryEditorPage() {
   const [current, setCurrent] = useState("start");
   const [saved, setSaved] = useState("");
   useEffect(() => {
+    if (!loaded.trip) return undefined;
     const c = new AbortController();
-    listPlaces(c.signal)
+    api(`/places?destinationId=${encodeURIComponent(loaded.trip.request.destinationId)}`, undefined, c.signal)
       .then((d) => setPlaces(d.places))
       .catch((e) => {
-        if (!c.signal.aborted) setError(e.message);
+        if (!c.signal.aborted) {
+          setPlaces(loaded.trip.places);
+          setError(`${e.message} Kandidat editor memakai snapshot trip tersimpan.`);
+        }
       });
     return () => c.abort();
-  }, []);
+  }, [loaded.trip]);
   if (!trip)
     return (
       <div className="card">

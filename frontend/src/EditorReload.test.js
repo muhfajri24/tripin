@@ -19,6 +19,9 @@ test("editor rehydrates latest saved revision and acknowledged effective time", 
       "utf8",
     ),
   );
+  old.request.destinationId = "osm--724628_11273777";
+  old.request.destinationName = "Surabaya";
+  old.places.forEach((place) => { place.destinationId = old.request.destinationId; });
   const latest = {
     ...old,
     revision: 5,
@@ -61,6 +64,7 @@ test("editor rehydrates latest saved revision and acknowledged effective time", 
     old.request.startDate + "T10:00",
   );
   expect(div.querySelector("header").textContent).toContain("Revisi 5");
+  expect(global.fetch.mock.calls[0][0]).toContain("destinationId=osm--724628_11273777");
   await act(async () => root.unmount());
   div.remove();
   localStorage.clear();
