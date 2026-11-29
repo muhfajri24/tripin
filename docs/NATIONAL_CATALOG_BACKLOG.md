@@ -2,7 +2,24 @@
 
 ## Audit Project dan Discovery — 29 November 2026
 
-GitHub Project berisi 16 item **Review** pada audit ini. Seluruh komentar review pada 16 issue tersebut masih berasal dari akun Fajri; Definition of Done tim meminta review manusia Shakira atau Tianisa ketika Fajri penulis perubahan, dan beberapa issue masih mempunyai acceptance teknis yang terbuka. Karena itu Review tidak dipindah massal ke Done. Contoh batas yang nyata: #44 masih perlu rancangan identitas/pemulihan akun dan review perubahan DB; #33 masih perlu audit sumber operasional; #29 perlu uji pada release candidate yang dibekukan. Bukti CI hanya memvalidasi gate kode.
+GitHub Project berisi 16 item **Review** pada awal audit ini; #46 dan #49 kemudian naik ke Review, sehingga jumlahnya 18. Seluruh komentar pada 16 issue Review awal masih berasal dari akun Fajri; Definition of Done tim meminta review manusia Shakira atau Tianisa ketika Fajri penulis perubahan, dan beberapa issue masih mempunyai acceptance teknis yang terbuka. Karena itu Review tidak dipindah massal ke Done. Bukti CI hanya memvalidasi gate kode.
+
+| Issue Review awal | Hasil cross-check / syarat sebelum Done |
+| --- | --- |
+| #6 | Schema/fixture telah diuji; persetujuan contoh payload oleh FE dan DE belum tercatat. |
+| #11, #12 | Model food dan room-night ada; provenance, operasional, serta asumsi kapasitas/rate perlu ditinjau owner data. |
+| #13, #24 | Quality gate dan parity versi katalog punya bukti; review sumber/provenance final dari Tianisa belum tercatat. |
+| #15, #16 | Regresi ledger dan replan lulus; review independen atas perubahan Fajri belum tercatat. |
+| #25 | Limit/CORS/secret scan lokal ada; konfigurasi origin/proxy target publik belum diverifikasi. |
+| #26 | CI hijau pada `2e8086a` dan `35e6daf`; review manusia atas workflow belum tercatat. |
+| #28 | Paket demo lokal berfungsi; acceptance clean checkout satu origin FastAPI belum dibuktikan. |
+| #29, #31 | E2E dan recovery terdahulu ada; perlu regression pada release candidate final. |
+| #33 | Penanda ketidakpastian membaik; audit sumber tiap POI dan data operasional belum selesai. |
+| #43 | Parser punya tes; acceptance manusia belum tercatat. |
+| #44 | Akses tabel prototipe sudah ditutup; rancangan identitas/pemulihan akun dan review perubahan DB masih terbuka. |
+| #45 | Katalog demo telah tersedia; review owner data atas sampel/sumber belum tercatat. |
+
+#46 dan #49 baru masuk Review setelah implementasi dan CI `35e6daf` lulus; acceptance owner FE belum tercatat. Tidak satu pun issue di tabel ini dinyatakan Done hanya karena tes otomatis lulus.
 
 Discovery kini memberi pilihan terpisah antara katalog perencana Yogyakarta dan sampel demo Jabodetabek dari API backend. Pemanggilan Google Places dengan key `REACT_APP_*` dari browser dihapus. Rating, ulasan, jam buka, tarif, koordinat cadangan, dan label verifikasi yang sebelumnya dibuat oleh fallback tidak ditampilkan sebagai fakta. Bila sumber yang dipilih gagal, UI memberi error dan tidak menampilkan kartu mock. Tempat tersimpan memakai sumber dan aturan ketidakpastian yang sama. Kartu demo menampilkan sumber/tanggal cek, filter area dan 14 wilayah administrasi, memuat halaman lanjutan bila API memberi `hasMore`, serta tidak memberi CTA planner. Implementasi inti #49 dan #46 siap ditinjau owner FE; status Done tetap mengikuti review dan acceptance tim.
 
