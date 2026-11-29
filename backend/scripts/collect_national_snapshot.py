@@ -10,6 +10,7 @@ from app.repositories.national_places import (
     NationalCatalogError,
 )
 from app.repositories.places import LocalPlaceRepository
+from scripts.snapshot_metadata import upsert_destination
 
 ROOT = Path(__file__).resolve().parents[2]
 TARGET = ROOT / "backend/app/data/national-osm-snapshot.json"
@@ -26,18 +27,21 @@ def main():
         if TARGET.exists()
         else {"destinations": []}
     )
-    by_name = {item["name"].casefold(): item for item in previous["destinations"]}
     repo = NationalPlaceRepository(LocalPlaceRepository(), use_seed=False)
     failures = []
     for area in args.areas:
         try:
             found = repo.lookup(area)
-            by_name[area.casefold()] = {
-                "name": area,
-                "destinationId": found["destinationId"],
-                "center": found["center"],
-                "places": [p.model_dump(mode="json") for p in found["places"]],
-            }
+            upsert_destination(
+                previous,
+                {
+                    "name": area,
+                    "destinationId": found["destinationId"],
+                    "center": found["center"],
+                    "places": [p.model_dump(mode="json") for p in found["places"]],
+                },
+                datetime.now(timezone.utc).isoformat(),
+            )
             print(f"{area}: {len(found['places'])} places", flush=True)
         except NationalCatalogError as exc:
             failures.append(area)
@@ -46,11 +50,7 @@ def main():
         return 1
     TARGET.write_text(
         json.dumps(
-            {
-                "source": "OpenStreetMap contributors (ODbL)",
-                "collectedAt": datetime.now(timezone.utc).isoformat(),
-                "destinations": list(by_name.values()),
-            },
+            {"source": "OpenStreetMap contributors (ODbL)", **previous},
             ensure_ascii=False,
             indent=2,
         ),

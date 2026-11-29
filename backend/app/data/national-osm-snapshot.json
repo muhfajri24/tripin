@@ -1,6 +1,5 @@
 {
   "source": "OpenStreetMap contributors (ODbL)",
-  "collectedAt": "2026-11-28T04:25:37.749590+00:00",
   "destinations": [
     {
       "name": "Bandung",
@@ -9010,7 +9009,8 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     },
     {
       "name": "Denpasar",
@@ -17084,7 +17084,8 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     },
     {
       "name": "Makassar",
@@ -23139,7 +23140,8 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     },
     {
       "name": "Jayapura",
@@ -24555,7 +24557,8 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     },
     {
       "name": "Medan",
@@ -31472,7 +31475,8 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     },
     {
       "name": "Banjarmasin",
@@ -37280,7 +37284,8 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     },
     {
       "name": "Jakarta",
@@ -44938,7 +44943,8 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     },
     {
       "name": "Padang",
@@ -51550,7 +51556,8 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     },
     {
       "name": "Labuan Bajo",
@@ -57851,7 +57858,8 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     },
     {
       "name": "Raja Ampat",
@@ -57983,7 +57991,8 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     },
     {
       "name": "Bali",
@@ -59153,7 +59162,8 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     },
     {
       "name": "Surabaya",
@@ -74393,7 +74403,8 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     },
     {
       "name": "Semarang",
@@ -87821,7 +87832,9 @@
           },
           "googlePlaceId": null
         }
-      ]
+      ],
+      "collectedAt": null
     }
-  ]
+  ],
+  "updatedAt": "2026-11-28T04:25:37.749590+00:00"
 }

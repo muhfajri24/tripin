@@ -1,0 +1,228 @@
+{
+  "source": "OpenStreetMap contributors (ODbL)",
+  "updatedAt": "2026-11-28T04:25:37.749590+00:00",
+  "areas": [
+    {
+      "area": "Bandung",
+      "destinationId": "osm--692185_10760708",
+      "collectedAt": null,
+      "counts": {
+        "total": 147,
+        "attraction": 57,
+        "food": 50,
+        "lodging": 40,
+        "coordinates": 147,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": true
+    },
+    {
+      "area": "Denpasar",
+      "destinationId": "osm--866533_11521762",
+      "collectedAt": null,
+      "counts": {
+        "total": 132,
+        "attraction": 42,
+        "food": 50,
+        "lodging": 40,
+        "coordinates": 132,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": true
+    },
+    {
+      "area": "Makassar",
+      "destinationId": "osm--513430_11941243",
+      "collectedAt": null,
+      "counts": {
+        "total": 99,
+        "attraction": 9,
+        "food": 50,
+        "lodging": 40,
+        "coordinates": 99,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": true
+    },
+    {
+      "area": "Jayapura",
+      "destinationId": "osm--253875_14070374",
+      "collectedAt": null,
+      "counts": {
+        "total": 23,
+        "attraction": 5,
+        "food": 11,
+        "lodging": 7,
+        "coordinates": 23,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": true
+    },
+    {
+      "area": "Medan",
+      "destinationId": "osm-358946_9867416",
+      "collectedAt": null,
+      "counts": {
+        "total": 113,
+        "attraction": 23,
+        "food": 50,
+        "lodging": 40,
+        "coordinates": 113,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": true
+    },
+    {
+      "area": "Banjarmasin",
+      "destinationId": "osm--331875_11459258",
+      "collectedAt": null,
+      "counts": {
+        "total": 95,
+        "attraction": 5,
+        "food": 50,
+        "lodging": 40,
+        "coordinates": 95,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": true
+    },
+    {
+      "area": "Jakarta",
+      "destinationId": "osm--617540_10682717",
+      "collectedAt": null,
+      "counts": {
+        "total": 125,
+        "attraction": 36,
+        "food": 49,
+        "lodging": 40,
+        "coordinates": 125,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": true
+    },
+    {
+      "area": "Padang",
+      "destinationId": "osm--92476_10036326",
+      "collectedAt": null,
+      "counts": {
+        "total": 108,
+        "attraction": 18,
+        "food": 50,
+        "lodging": 40,
+        "coordinates": 108,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": true
+    },
+    {
+      "area": "Labuan Bajo",
+      "destinationId": "osm--848993_11987646",
+      "collectedAt": null,
+      "counts": {
+        "total": 103,
+        "attraction": 13,
+        "food": 50,
+        "lodging": 40,
+        "coordinates": 103,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": true
+    },
+    {
+      "area": "Raja Ampat",
+      "destinationId": "osm--71256_13030345",
+      "collectedAt": null,
+      "counts": {
+        "total": 2,
+        "attraction": 1,
+        "food": 0,
+        "lodging": 1,
+        "coordinates": 2,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": false
+    },
+    {
+      "area": "Bali",
+      "destinationId": "osm--822713_11519192",
+      "collectedAt": null,
+      "counts": {
+        "total": 19,
+        "attraction": 2,
+        "food": 12,
+        "lodging": 5,
+        "coordinates": 19,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": true
+    },
+    {
+      "area": "Surabaya",
+      "destinationId": "osm--724628_11273777",
+      "collectedAt": null,
+      "counts": {
+        "total": 248,
+        "attraction": 158,
+        "food": 50,
+        "lodging": 40,
+        "coordinates": 248,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": true
+    },
+    {
+      "area": "Semarang",
+      "destinationId": "osm--699040_11042291",
+      "collectedAt": null,
+      "counts": {
+        "total": 218,
+        "attraction": 128,
+        "food": 50,
+        "lodging": 40,
+        "coordinates": 218,
+        "openingHours": 0,
+        "knownPrice": 0,
+        "checkedIdentity": 0,
+        "checkedLocalBusiness": 0
+      },
+      "minimumCandidateMix": true
+    }
+  ],
+  "errors": []
+}

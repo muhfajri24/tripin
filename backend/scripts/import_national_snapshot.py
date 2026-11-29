@@ -11,6 +11,7 @@ from pathlib import Path
 
 from app.domain.planner import scope
 from app.repositories.national_places import _convert, _destination_center
+from scripts.snapshot_metadata import upsert_destination
 
 TARGET = Path(__file__).resolve().parents[1] / "app/data/national-osm-snapshot.json"
 
@@ -37,20 +38,16 @@ def main():
     if not any(p.kind == "attraction" for p in by_id.values()):
         raise ValueError("Snapshot needs at least one attraction")
     snapshot = json.loads(TARGET.read_text(encoding="utf-8"))
-    snapshot["destinations"] = [
-        item
-        for item in snapshot["destinations"]
-        if item["name"].casefold() != args.city.casefold()
-    ]
-    snapshot["destinations"].append(
+    upsert_destination(
+        snapshot,
         {
             "name": args.city,
             "destinationId": destination_id,
             "center": {"lat": args.lat, "lng": args.lng},
             "places": [p.model_dump(mode="json") for p in by_id.values()],
-        }
+        },
+        datetime.now(timezone.utc).isoformat(),
     )
-    snapshot["collectedAt"] = datetime.now(timezone.utc).isoformat()
     TARGET.write_text(
         json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8"
     )

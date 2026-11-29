@@ -196,12 +196,16 @@
     "classification": "active"
   },
   {
+    "file": "frontend/src/services/placesService.test.js",
+    "classification": "test"
+  },
+  {
     "file": "frontend/src/services/plannerApi.js",
     "classification": "active"
   },
   {
     "file": "frontend/src/services/regionService.js",
-    "classification": "unused_by_active_entry"
+    "classification": "active"
   },
   {
     "file": "frontend/src/services/routingService.js",
