@@ -6,9 +6,11 @@ export async function api(path, body, signal) {
     if (signal.aborted) abort();
     else signal.addEventListener("abort", abort);
   }
-  const timeoutMs = path.startsWith("/destinations/") || path === "/itineraries/plan" ||
+  const timeoutMs = path.startsWith("/destinations/lookup?") ? 30000 :
+    path.startsWith("/destinations/") || path === "/itineraries/plan" ||
     path === "/itineraries/replan" ? 65000 : 20000;
-  const timeout = setTimeout(abort, timeoutMs);
+  let timedOut = false;
+  const timeout = setTimeout(() => { timedOut = true; abort(); }, timeoutMs);
   try {
     const res = await fetch(`${BASE}${path}`, {
       method: body === undefined ? "GET" : "POST",
@@ -26,6 +28,8 @@ export async function api(path, body, signal) {
       );
     return data;
   } catch (e) {
+    if (e.name === "AbortError" && timedOut && path.startsWith("/destinations/lookup?"))
+      throw new Error("Pencarian daerah terlalu lama. Nama daerahmu tetap tersimpan; coba lagi beberapa saat.");
     if (e.name === "AbortError")
       throw new Error(
         "Permintaan dibatalkan atau melebihi batas waktu. Coba lagi.",
