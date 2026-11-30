@@ -71,9 +71,9 @@ def main():
             "create role anon; create role authenticated; create table public.saved_places(id int); insert into public.saved_places values (7);"
         )
         sql(
-            (ROOT / "supabase/migrations/20261124090138_tripin_read_only_catalog.sql").read_text(
-                encoding="utf-8-sig"
-            )
+            (
+                ROOT / "supabase/migrations/20261124090138_tripin_read_only_catalog.sql"
+            ).read_text(encoding="utf-8-sig")
         )
         sql(
             (
