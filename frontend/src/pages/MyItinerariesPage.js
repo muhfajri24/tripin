@@ -12,6 +12,8 @@ import {
   AlertTriangle,
   Clock,
   Sparkles,
+  Search,
+  X,
 } from "lucide-react";
 import { loadTrips, deleteTrip } from "../services/itineraryStorage";
 import { Notice, rupiah } from "../components/GuestUI";
@@ -64,6 +66,8 @@ export default function MyItinerariesPage() {
   });
 
   const [pendingDeleteId, setPendingDeleteId] = useState(null);
+  const [searchInput, setSearchInput] = useState("");
+  const [activeQuery, setActiveQuery] = useState("");
 
   const refreshTrips = () => {
     try {
@@ -96,6 +100,19 @@ export default function MyItinerariesPage() {
   };
 
   const tripToDelete = state.trips.find((t) => t.id === pendingDeleteId);
+  const normalizedQuery = activeQuery.trim().toLocaleLowerCase("id-ID");
+  const visibleTrips = normalizedQuery
+    ? state.trips.filter((trip) =>
+        [
+          formatTripTitle(trip),
+          trip.request?.destinationName,
+          trip.request?.destinationId,
+          ...(trip.places || []).map((place) => place.name),
+        ]
+          .filter(Boolean)
+          .some((value) => value.toLocaleLowerCase("id-ID").includes(normalizedQuery)),
+      )
+    : state.trips;
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 pb-16 text-[#0B3B45]">
@@ -127,7 +144,41 @@ export default function MyItinerariesPage() {
         </button>
       </header>
 
+      {state.trips.length > 0 && (
+        <form
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setActiveQuery(searchInput.trim());
+          }}
+          className="relative flex items-center max-w-xl rounded-2xl border border-gray-200 bg-white shadow-soft focus-within:border-[#2EC4B6]"
+        >
+          <input
+            type="search"
+            aria-label="Cari rencana perjalanan"
+            placeholder="Cari kota, rencana, atau tempat..."
+            value={searchInput}
+            onChange={(event) => setSearchInput(event.target.value)}
+            className="min-w-0 flex-1 rounded-2xl bg-transparent py-3.5 pl-4 pr-2 text-sm text-[#0A1A1C] outline-none"
+          />
+          {activeQuery && (
+            <button type="button" aria-label="Hapus pencarian rencana" onClick={() => { setSearchInput(""); setActiveQuery(""); }} className="flex h-10 w-10 items-center justify-center rounded-xl text-[#0B3B45] hover:bg-gray-100">
+              <X size={18} aria-hidden="true" />
+            </button>
+          )}
+          <button type="submit" aria-label="Cari rencana" className="m-1 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B4F5C] text-white hover:bg-[#083b45] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]">
+            <Search size={19} aria-hidden="true" />
+          </button>
+        </form>
+      )}
+
       <Notice error>{state.error}</Notice>
+
+      {state.trips.length > 0 && normalizedQuery && visibleTrips.length === 0 && (
+        <p role="status" className="rounded-2xl border border-gray-200 bg-white p-5 text-sm text-[#0B3B45]">
+          Tidak ada rencana yang cocok dengan “{activeQuery}”.
+        </p>
+      )}
 
       {/* ── KONDISI KOSONG (EMPTY STATE) ── */}
       {!state.trips.length && !state.error && (
@@ -165,9 +216,9 @@ export default function MyItinerariesPage() {
       )}
 
       {/* ── GRID KARTU PERJALANAN ── */}
-      {state.trips.length > 0 && (
+      {visibleTrips.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {state.trips.map((t, idx) => {
+          {visibleTrips.map((t, idx) => {
             const placesCount = t.places?.length || 0;
             const adults = t.request?.travelers?.adults || 1;
             const days = t.request?.days || 1;

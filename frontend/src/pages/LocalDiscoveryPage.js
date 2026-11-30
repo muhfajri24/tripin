@@ -301,6 +301,13 @@ export default function LocalDiscoveryPage() {
     return () => clearTimeout(handler);
   }, [searchInput, setParams]);
 
+  const submitSearch = (event) => {
+    event.preventDefault();
+    const query = searchInput.trim();
+    setActiveQuery(query);
+    setParams(query ? { q: query } : {});
+  };
+
   // Keep the planning catalog and the separate demo sample distinct.
   const loadData = useCallback(() => {
     const requestId = ++catalogRequestId.current;
@@ -535,30 +542,29 @@ export default function LocalDiscoveryPage() {
             </div>
 
             {/* Kolom Pencarian Besar dengan Debounce 150ms */}
-            <div className="relative flex items-center bg-[#FBF5E9] rounded-2xl shadow-lg border-2 border-transparent focus-within:border-[#2EC4B6] transition-all">
-              <Search
-                size={20}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#0B3B45] pointer-events-none flex-shrink-0"
-              />
+            <form onSubmit={submitSearch} role="search" className="relative flex items-center bg-[#FBF5E9] rounded-2xl shadow-lg border-2 border-transparent focus-within:border-[#2EC4B6] transition-all">
               <input
                 type="text"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Cari nama tempat, kota, atau jenis..."
                 aria-label="Cari nama tempat, kota, atau kategori"
-                className="w-full !bg-transparent text-[#0A1A1C] placeholder:text-[#0B3B45]/60 font-semibold text-sm sm:text-base !border-0 !outline-none !shadow-none pl-12 pr-11 py-3.5"
+                className="w-full !bg-transparent text-[#0A1A1C] placeholder:text-[#0B3B45]/60 font-semibold text-sm sm:text-base !border-0 !outline-none !shadow-none pl-4 pr-24 py-3.5"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={() => setSearchInput("")}
                   aria-label="Hapus teks pencarian"
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-[#0B3B45]/70 hover:text-[#0B3B45] rounded-full hover:bg-black/5"
+                  className="absolute right-14 top-1/2 -translate-y-1/2 p-2 text-[#0B3B45]/70 hover:text-[#0B3B45] rounded-full hover:bg-black/5"
                 >
                   <X size={16} />
                 </button>
               )}
-            </div>
+              <button type="submit" aria-label="Cari tempat" className="absolute right-2 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B4F5C] text-white hover:bg-[#083b45] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]">
+                <Search size={20} aria-hidden="true" />
+              </button>
+            </form>
 
             {/* Tombol Cepat Reset Wilayah jika Sedang Terfilter */}
             <div className="flex flex-wrap items-center gap-2 pt-1">

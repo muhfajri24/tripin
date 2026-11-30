@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useReducedMotion } from './useReducedMotion';
 
 /**
@@ -9,12 +10,14 @@ import { useReducedMotion } from './useReducedMotion';
  */
 export function SmoothScroll({ children }) {
   const prefersReduced = useReducedMotion();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     if (
       typeof window === 'undefined' ||
       typeof ResizeObserver === 'undefined' ||
-      prefersReduced
+      prefersReduced ||
+      pathname !== '/'
     ) {
       return;
     }
@@ -70,7 +73,7 @@ export function SmoothScroll({ children }) {
       }
       window.__lenis = null;
     };
-  }, [prefersReduced]);
+  }, [prefersReduced, pathname]);
 
   return <>{children}</>;
 }

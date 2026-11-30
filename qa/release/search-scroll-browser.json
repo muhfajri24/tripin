@@ -1,0 +1,11 @@
+{
+  "base": "http://127.0.0.1:8015",
+  "checks": [
+    "Local Discovery search button submits the query",
+    "Local Discovery desktop wheel scrolls the app viewport",
+    "Local Discovery mobile search button is tappable",
+    "Local Discovery mobile touch gesture scrolls the document",
+    "My Itineraries search button filters saved trips and clear restores them"
+  ],
+  "pageErrors": []
+}
