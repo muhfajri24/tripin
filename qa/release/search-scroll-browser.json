@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:8015",
+  "base": "https://tripin-itzfajri4-9425.vercel.app",
   "checks": [
     "Local Discovery search button submits the query",
     "Local Discovery desktop wheel scrolls the app viewport",

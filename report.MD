@@ -2,7 +2,7 @@
 
 **Periode:** 24–30 November 2026
 
-**Checkpoint aplikasi:** branch `dev`, commit [`5d5933c`](https://github.com/muhfajri24/tripin/commit/5d5933c59db65a88f0205783d5828b780cd0476a), frontend dan API Vercel produksi READY. Penyelarasan migration repo dan format tes ada di [`4a6af0d`](https://github.com/muhfajri24/tripin/commit/4a6af0d167c8e4fb9656150f77b962d6689cb92f). Pada [`900cb00`](https://github.com/muhfajri24/tripin/commit/900cb003bcc7b9bb964b4cba49be50b41b1a07e1), CI repo dan Supabase Preview lulus.
+**Checkpoint aplikasi:** `dev` dan `main` sama pada [`e9675b2`](https://github.com/muhfajri24/tripin/commit/e9675b28933c9f0983a04c92ac13a3d56d796ed4). Frontend dan API Vercel produksi READY dari ref `main`; [CI main lulus](https://github.com/muhfajri24/tripin/actions/runs/46404477625). Perbaikan migration ada di [`4a6af0d`](https://github.com/muhfajri24/tripin/commit/4a6af0d167c8e4fb9656150f77b962d6689cb92f).
 
 **Sumber status aktif:** [GitHub Project TRIPIN](https://github.com/users/muhfajri24/projects/1) dan [Issues](https://github.com/muhfajri24/tripin/issues). Angka status di bawah adalah snapshot 30 November; buka Project untuk status terbaru.
 
@@ -10,7 +10,7 @@
 
 TRIPIN sudah memiliki alur perencanaan perjalanan tamu yang tersambung ke API backend: pengguna menulis rencana dari dashboard, sistem mengambil parameter yang jelas dari kalimat, hanya menanyakan parameter yang belum ada, lalu menyusun itinerary dengan kategori, budget, rombongan, durasi, prioritas rute, dan hotel sebagai titik awal/akhir. Hasil menampilkan jadwal kunjungan, jeda makan, estimasi biaya, alasan pemilihan tempat, ketidakpastian data, peta, dan tautan rute Google Maps. Pengguna dapat menyimpan rencana pada browser, meminta alternatif, serta menghitung ulang setelah perubahan atau penutupan tempat.
 
-**Status Project:** 29 Done, 4 In Progress, 11 Review, 1 Blocked (45 item). Kode terbaru sudah di-push ke `dev`, CI hijau, dan HTTPS Vercel aktif. **Rilis `main` dan kesiapan demo nasional penuh belum selesai.** Katalog nasional mempunyai banyak nama/lokasi, tetapi harga, jam buka, identitas, dan status bisnis lokal pada snapshot OSM belum tervalidasi. Uji HP fisik, konfirmasi pengecualian data live, rehearsal, dan review manusia masih menjadi gate terpisah.
+**Status Project:** 29 Done, 3 In Progress, 12 Review, 1 Blocked (45 item). Kode aplikasi telah di-push ke `main` dan dideploy dari branch tersebut. **Kesiapan demo nasional penuh belum selesai.** Katalog nasional mempunyai banyak nama/lokasi, tetapi harga, jam buka, identitas, dan status bisnis lokal pada snapshot OSM belum tervalidasi. Uji HP fisik, konfirmasi pengecualian data live, rehearsal, dan review manusia masih menjadi gate terpisah.
 
 ## Kronologi pekerjaan
 
@@ -24,6 +24,7 @@ TRIPIN sudah memiliki alur perencanaan perjalanan tamu yang tersambung ke API ba
 | **29 Nov — perbaikan HP dan keandalan** | Pencarian hotel yang jauh dari pusat area diperbaiki, gulir sentuh pada panel HP diperbaiki, Discovery memakai katalog backend tanpa fallback fakta rekaan, timeout/retry lookup ditambahkan, dan kandidat hotel menampilkan asal data serta biaya yang belum diketahui. Kandidat editor dibatasi pada area trip. | Commit [`ce6d98a`](https://github.com/muhfajri24/tripin/commit/ce6d98a), [`35e6daf`](https://github.com/muhfajri24/tripin/commit/35e6daf), [`0281954`](https://github.com/muhfajri24/tripin/commit/0281954), [`c3f2a47`](https://github.com/muhfajri24/tripin/commit/c3f2a47), [`45ab806`](https://github.com/muhfajri24/tripin/commit/45ab806). |
 | **29 Nov — audit terbaru** | Versi snapshot nasional kini mengikuti isi area, bukan label tanggal tetap. Mode Hemat menjelaskan batasnya ketika harga tidak diketahui. Browser QA dashboard, peta/editor, simpan/reload, dan replan diuji ulang. #14 dan #29 naik dari Blocked/In Progress ke Review; keduanya belum Done. | Commit [`ef7ec3c`](https://github.com/muhfajri24/tripin/commit/ef7ec3c), [`a7ccd4c`](https://github.com/muhfajri24/tripin/commit/a7ccd4c). |
 | **30 Nov — hosted review dan sinkronisasi** | Race katalog kota awal yang dapat menyembunyikan saran hotel kota tujuan diperbaiki dengan regression test. CI lulus, Vercel frontend/API dibangun dan diuji ulang; PR `dev`→`main` #51 dibuat draft dan konflik README diselesaikan. Jam buka dua museum dicocokkan dengan live time 30 Nov–1 Des. Tujuh filename migration disamakan dengan riwayat Supabase tanpa perubahan SQL. Supabase Preview sempat mendapat respons 502, lalu kembali lulus pada `900cb00`. | Commit [`6846880`](https://github.com/muhfajri24/tripin/commit/6846880a629c1571ea05d5e7fb1d6300160aaf83), [`5d5933c`](https://github.com/muhfajri24/tripin/commit/5d5933c59db65a88f0205783d5828b780cd0476a), [`4a6af0d`](https://github.com/muhfajri24/tripin/commit/4a6af0d167c8e4fb9656150f77b962d6689cb92f), [laporan hosted](qa/release/vercel-2026-11-30.md), [PR #51](https://github.com/muhfajri24/tripin/pull/51). |
+| **30 Nov — rilis main dan perbaikan interaksi** | Ikon search Local Discovery menjadi tombol submit, My Itineraries dapat mencari rencana tersimpan, dan halaman mobile memakai gulir dokumen native. Swipe sentuh, klik search mobile/desktop, dan filter rencana lulus pada URL produksi. `dev` di-fast-forward ke `main`; PR #51 tercatat merged. | Commit [`e9675b2`](https://github.com/muhfajri24/tripin/commit/e9675b28933c9f0983a04c92ac13a3d56d796ed4), [CI main](https://github.com/muhfajri24/tripin/actions/runs/46404477625), [uji browser produksi](qa/release/search-scroll-browser.json). |
 
 ## Cara kerja produk pada checkpoint ini
 
@@ -74,15 +75,15 @@ Tes browser di atas memakai Chrome lokal/emulasi. Google Maps eksternal sudah te
 | Status | Issue | Catatan untuk kelompok |
 | --- | --- | --- |
 | **Done — 29** | #4, #5, #7, #8, #9, #11, #12, #13, #15, #16, #17, #18, #19, #20, #21, #24, #25, #26, #28, #31, #32, #40, #41, #42, #43, #45, #46, #48, #49 | Status Project telah Done; ulang regresi bila data, FE, atau release SHA berubah. |
-| **Review — 11** | #6, #10, #14, #22, #23, #27, #29, #33, #35, #39, #44 | Bukti teknis tersedia; sisa pemeriksaan sesuai acceptance tiap owner, terutama data live, HP fisik, batas host gratis, dan review keamanan. |
-| **In Progress — 4** | #30, #34, #36, #38 | QA HP fisik, freeze kandidat, acceptance rilis, dan PR draft #51. PR sudah mergeable, belum aman digabung ke `main`. |
+| **Review — 12** | #6, #10, #14, #22, #23, #27, #29, #33, #35, #38, #39, #44 | Bukti teknis tersedia; sisa pemeriksaan sesuai acceptance tiap owner, terutama data live, HP fisik, batas host gratis, review keamanan, dan review pascarilis #38. |
+| **In Progress — 3** | #30, #34, #36 | QA HP fisik, freeze kandidat, dan acceptance rilis masih berlangsung. |
 | **Blocked — 1** | #37 | Dua rehearsal dengan manusia, pembicara, dan backup belum terlaksana. |
 
 **Shakira (FE):** review #22/#23 pada HP fisik dan contoh payload #6; laporkan touch, scroll, keyboard, Google Maps, dan alasan rekomendasi.
 
 **Tianisa (Data):** review sumber dua attraction #10, audit #33, serta pengecualian jam/tarif/food/hotel live time #35; unknown tetap unknown.
 
-**Fajri (BE/QA/PM):** koordinasikan review #6/#14/#27/#29/#44, QA HP fisik #30, freeze #34, acceptance #36, rehearsal #37, dan PR rilis #38 setelah gate lulus. Evaluasi routing #39 tetap tidak mengubah klaim rute saat ini.
+**Fajri (BE/QA/PM):** koordinasikan review #6/#14/#27/#29/#38/#44, QA HP fisik #30, freeze #34, acceptance #36, dan rehearsal #37. Evaluasi routing #39 tetap tidak mengubah klaim rute saat ini.
 
 ## Urutan menuju rilis yang dapat dipertanggungjawabkan
 
@@ -90,7 +91,7 @@ Tes browser di atas memakai Chrome lokal/emulasi. Google Maps eksternal sudah te
 2. Shakira selesaikan acceptance FE terbuka dan ulang uji browser pada build terbaru, terutama Safari HP, scroll, hotel, alasan tempat, ledger, serta peta.
 3. Fajri pastikan target HTTPS/API satu origin yang tetap, jalankan preflight sumber aktif, tes backend/frontend/build/HTTP/browser pada SHA yang dibekukan, serta catat batas kuota/provider.
 4. Tim lakukan dua rehearsal dari brief yang sama sampai replan, cek setiap angka pada response dan catat pembicara/backup. Jangan memakai angka penghematan atau dampak ekonomi yang tidak diukur.
-5. Baru setelah acceptance dan review Shakira/Tianisa, buka/promosikan PR `dev` ke `main`. `dev` yang sudah hijau **bukan** bukti `main` sudah dirilis.
+5. `main` sudah dipublikasikan atas arahan pengguna. Selesaikan review Shakira/Tianisa, uji HP fisik, dan rehearsal sebelum menyebutnya siap demo nasional tanpa batas.
 
 ## Rujukan utama
 

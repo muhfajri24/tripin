@@ -4,6 +4,8 @@ TRIPIN membantu pengguna menyusun perjalanan 1–3 hari di Indonesia. Pengguna m
 
 Alur tamu dapat dipakai tanpa akun dan tanpa layanan AI berbayar. Parser dan planner saat ini berbasis aturan serta constraint; **belum ada model AI yang dilatih**. Lihat [laporan progres tim](report.MD) untuk kronologi, bukti QA, dan backlog terbaru.
 
+Versi `main` tersedia di [Tripin](https://tripin-itzfajri4-9425.vercel.app). Frontend dan API Vercel terakhir dibangun dari `main`; uji browser untuk pencarian Local Discovery, gulir HP, dan pencarian rencana tersimpan ada di [`qa/release/search-scroll-browser.json`](qa/release/search-scroll-browser.json). Uji HP fisik dan pemeriksaan data tempat tetap dilacak di backlog.
+
 ## Yang sudah tersedia
 
 - Brief bahasa Indonesia di dashboard; parameter yang kurang dilengkapi lewat pertanyaan bertahap.
@@ -101,4 +103,4 @@ npm run build
 | `qa/release/` | Bukti HTTP, browser, data, dan regresi. |
 | `docs/` dan `report.MD` | Riwayat keputusan, backlog, dan laporan untuk kelompok. |
 
-Pekerjaan bersama berada di branch `dev`; `main` hanya untuk rilis setelah QA dan review tim. Status dan penanggung jawab issue ada di [GitHub Project](https://github.com/users/muhfajri24/projects/1). Mulai dari [report.MD](report.MD) untuk ringkasan terbaru, lalu [panduan kerja tim](docs/MASTER_COMPLETION.md) untuk ownership dan gate rilis.
+Pekerjaan bersama berada di branch `dev`; `main` memuat versi yang dipublikasikan. Status dan penanggung jawab issue ada di [GitHub Project](https://github.com/users/muhfajri24/projects/1). Mulai dari [report.MD](report.MD) untuk ringkasan terbaru, lalu [panduan kerja tim](docs/MASTER_COMPLETION.md) untuk ownership dan gate rilis.
