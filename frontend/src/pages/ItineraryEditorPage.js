@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-<<<<<<< HEAD
 import {
   ArrowUp,
   ArrowDown,
@@ -8,16 +7,9 @@ import {
   Lock,
   RefreshCw,
   Save,
-  CheckCircle2,
-  AlertTriangle,
-  Clock,
-  ArrowRight,
   Plus,
 } from "lucide-react";
-import { api, listPlaces } from "../services/plannerApi";
-=======
 import { api } from "../services/plannerApi";
->>>>>>> a660a019f2815a48dab39504a26b40f51ffb2047
 import { resolveTrip, saveTrip } from "../services/itineraryStorage";
 import { Notice, rupiah, time } from "../components/GuestUI";
 import PreferenceForm, {
