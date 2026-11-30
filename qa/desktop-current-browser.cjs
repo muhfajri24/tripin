@@ -56,7 +56,7 @@ const output = 'qa/release/desktop-current-browser.json';
       await page.getByRole('button', { name: 'Simpan revisi saat ini' }).click();
       await page.reload();
       await page.getByRole('heading', { name: 'Edit & reschedule' }).waitFor();
-      assert((await page.locator('header .eyebrow').textContent()).includes(`Revisi ${answer.revised.revision}`));
+      assert((await page.locator('header p').first().textContent()).includes(`Revisi ${answer.revised.revision}`));
     });
     await step('delay returns a backend revision or explicit conflict', async () => {
       const replan = page.waitForResponse((response) => response.url().endsWith('/itineraries/replan') && response.request().method() === 'POST');
