@@ -74,12 +74,12 @@ Tes browser di atas memakai Chrome lokal/emulasi. Google Maps eksternal sudah te
 
 | Status | Issue | Catatan untuk kelompok |
 | --- | --- | --- |
-| **Done — 31** | #4, #5, #7, #8, #9, #11, #12, #13, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #28, #31, #32, #40, #41, #42, #43, #45, #46, #48, #49 | Status Project telah Done; seluruh backlog FE (Shakira) #18, #19, #20, #21, #22, #23, #32, #42 tuntas dengan pengujian 35/35 test pass dan build sukses. |
+| **Done — 32** | #4, #5, #7, #8, #9, #11, #12, #13, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #28, #31, #32, #40, #41, #42, #43, #45, #46, #48, #49, #52 | Seluruh backlog FE (Shakira) #18, #19, #20, #21, #22, #23, #32, #42, #52 tuntas dengan pengujian 46/46 test pass dan build sukses. |
 | **Review — 10** | #6, #10, #14, #27, #29, #33, #35, #38, #39, #44 | Bukti teknis tersedia; sisa pemeriksaan sesuai acceptance tiap owner, terutama data live, HP fisik, batas host gratis, review keamanan, dan review pascarilis #38. |
 | **In Progress — 3** | #30, #34, #36 | QA HP fisik, freeze kandidat, dan acceptance rilis masih berlangsung. |
 | **Blocked — 1** | #37 | Dua rehearsal dengan manusia, pembicara, dan backup belum terlaksana. |
 
-**Shakira (FE):** seluruh backlog FE selesai (termasuk #22 dan #23); siap mendukung review payload #6 dan rehearsal tim.
+**Shakira (FE):** seluruh backlog FE selesai (termasuk #22, #23, dan #52); siap mendukung review payload #6 dan rehearsal tim.
 
 **Tianisa (Data):** review sumber dua attraction #10, audit #33, serta pengecualian jam/tarif/food/hotel live time #35; unknown tetap unknown.
 
