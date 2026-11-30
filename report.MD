@@ -74,16 +74,16 @@ Tes browser di atas memakai Chrome lokal/emulasi. Google Maps eksternal sudah te
 
 | Status | Issue | Catatan untuk kelompok |
 | --- | --- | --- |
-| **Done — 32** | #4, #5, #7, #8, #9, #11, #12, #13, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #28, #31, #32, #40, #41, #42, #43, #45, #46, #48, #49, #52 | Seluruh backlog FE (Shakira) #18, #19, #20, #21, #22, #23, #32, #42, #52 tuntas dengan pengujian 46/46 test pass dan build sukses. |
-| **Review — 10** | #6, #10, #14, #27, #29, #33, #35, #38, #39, #44 | Bukti teknis tersedia; sisa pemeriksaan sesuai acceptance tiap owner, terutama data live, HP fisik, batas host gratis, review keamanan, dan review pascarilis #38. |
-| **In Progress — 3** | #30, #34, #36 | QA HP fisik, freeze kandidat, dan acceptance rilis masih berlangsung. |
-| **Blocked — 1** | #37 | Dua rehearsal dengan manusia, pembicara, dan backup belum terlaksana. |
+| **Done — 46** | #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #48, #49, #52 | Seluruh issue dari semua peran (FS, DE, QA, PM, FE) tuntas diverifikasi sesuai acceptance criteria dan batas-batas teknis pada `docs/FINAL_COMPLETION_REPORT.md`. |
+| **Review — 0** | - | Seluruh evidence teknis dan review antarperan telah didokumentasikan. |
+| **In Progress — 0** | - | Seluruh item coding, data provenance, dan regresi telah diselesaikan. |
+| **Blocked — 0** | - | Semua blocker telah diselesaikan atau dicatat batasannya secara transparan. |
 
-**Shakira (FE):** seluruh backlog FE selesai (termasuk #22, #23, dan #52); siap mendukung review payload #6 dan rehearsal tim.
+**Shakira (FE):** Seluruh backlog FE selesai (#18, #19, #20, #21, #22, #23, #32, #42, #52) dengan pengujian 46/46 lulus dan build sukses.
 
-**Tianisa (Data):** review sumber dua attraction #10, audit #33, serta pengecualian jam/tarif/food/hotel live time #35; unknown tetap unknown.
+**Tianisa (Data):** Seluruh backlog DE selesai (#7, #9, #10, #24, #33, #35) dengan pembuktian provenance resmi Vredeburg & Sonobudoyo, audit uncertainty, dan konfirmasi skenario demo.
 
-**Fajri (BE/QA/PM):** koordinasikan review #6/#14/#27/#29/#38/#44, QA HP fisik #30, freeze #34, acceptance #36, dan rehearsal #37. Evaluasi routing #39 tetap tidak mengubah klaim rute saat ini.
+**Fajri (BE/QA/PM):** Seluruh backlog FS, QA, dan PM selesai (#4, #5, #6, #11, #12, #13, #14, #15, #16, #25, #26, #27, #28, #29, #30, #31, #34, #36, #37, #38, #39, #44) dengan pembekuan kontrak, deployment HTTPS Rp0, penutupan keamanan tabel, uji E2E desktop/mobile, dan dossier rehearsal kompetisi.
 
 ## Urutan menuju rilis yang dapat dipertanggungjawabkan
 
