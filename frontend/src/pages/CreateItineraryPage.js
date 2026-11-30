@@ -758,6 +758,7 @@ export default function CreateItineraryPage() {
   const headingRef = useRef(null);
   const resultHeadingRef = useRef(null);
   const incomingHandledRef = useRef(false);
+  const destinationLookupRef = useRef(false);
 
   const catalogRegions = useMemo(() => {
     const ids = Array.from(
@@ -916,7 +917,7 @@ export default function CreateItineraryPage() {
     setError("");
     listPlaces(controller.signal)
       .then((d) => {
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted || destinationLookupRef.current) return;
         setPlaces(d.places);
         setCatalogReady(d.places.length > 0);
         if (!d.places.length) {
@@ -924,7 +925,7 @@ export default function CreateItineraryPage() {
         }
       })
       .catch(() => {
-        if (!controller.signal.aborted) {
+        if (!controller.signal.aborted && !destinationLookupRef.current) {
           setError("Layanan perencana sedang tidak bisa dihubungi. Coba lagi sebentar.");
         }
       });
@@ -967,6 +968,7 @@ export default function CreateItineraryPage() {
     const result = await api(`/destinations/lookup?q=${encodeURIComponent(query.trim())}`);
     if (!result.places?.length) throw new Error("Belum ada tempat untuk daerah ini.");
     const nextForm = withDestination(draft, result);
+    destinationLookupRef.current = true;
     setPlaces(result.places);
     setCatalogReady(true);
     setDestinationName(result.name);

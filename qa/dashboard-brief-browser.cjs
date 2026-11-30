@@ -77,6 +77,11 @@ const output = 'qa/release/dashboard-brief-browser.json';
     });
   } catch (error) {
     report.error = error.message;
+    report.hotelDebug = {
+      candidates: await page.getByRole('group', { name: 'Pilihan hotel' }).allTextContents().catch(() => []),
+      status: await page.getByRole('status').allTextContents().catch(() => []),
+      alerts: await page.getByRole('alert').allTextContents().catch(() => []),
+    };
     await page.screenshot({ path: 'qa/release/dashboard-brief-browser-failure.png', fullPage: true }).catch(() => {});
   }
   fs.writeFileSync(output, JSON.stringify(report, null, 2));

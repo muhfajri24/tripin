@@ -112,6 +112,28 @@ test('hotel from live search unlocks a two day trip', async () => {
   expect(button('Susun sekarang').disabled).toBe(false);
 });
 
+test('late default catalog response cannot replace hotels from a resolved destination', async () => {
+  let resolveDefaultCatalog;
+  const catalog = cityCatalog('Surabaya');
+  const hotel = {...fixture().places[0], id:'osm-node-101', name:'Hotel Baru Surabaya',
+    destinationId:catalog.destinationId, kind:'lodging', categories:['lodging'],
+    coordinates:catalog.center};
+  catalog.places.push(hotel);
+  global.fetch = jest.fn((url) => {
+    if (url.includes('/destinations/lookup')) return Promise.resolve(response(catalog));
+    if (url.endsWith('/places')) return new Promise((resolve) => { resolveDefaultCatalog = resolve; });
+    return Promise.resolve(response({places:[hotel]}));
+  });
+  await render(<Create />);
+  await chooseCity('Surabaya');
+  await reachReview();
+  await act(async () => Simulate.click(container.querySelector('[aria-label="Tambah durasi"]')));
+  await act(async () => Simulate.change(container.querySelector('[aria-label="Cari nama hotel"]'), {target:{value:'Hotel'}}));
+  expect(button('Hotel Baru Surabaya')).toBeTruthy();
+  await act(async () => resolveDefaultCatalog(response({places:fixture().places})));
+  expect(button('Hotel Baru Surabaya')).toBeTruthy();
+});
+
 test('unmatched hotel text still offers area hotels', async () => {
   const catalog = cityCatalog('Surabaya');
   const hotel = {...fixture().places[0], id:'osm-node-88', name:'Hotel Tunjungan',
