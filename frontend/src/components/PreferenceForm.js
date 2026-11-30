@@ -82,37 +82,45 @@ export function initialForm(req) {
   };
 }
 
+export function parseBudgetInput(raw) {
+  if (raw === "" || raw === null || raw === undefined) return "";
+  if (typeof raw === "number") return Number.isFinite(raw) ? raw : "";
+  const digits = String(raw).replace(/\D/g, "");
+  return digits ? Number(digits) : "";
+}
+
 export function toRequest(f) {
-  const dates = Array.from({ length: Number(f.days) }, (_, i) => {
+  const days = Math.max(1, Number(f.days || 1));
+  const dates = Array.from({ length: days }, (_, i) => {
     const d = new Date(`${f.date}T12:00:00+07:00`);
     d.setUTCDate(d.getUTCDate() + i);
     return d.toISOString().slice(0, 10);
   });
-  const amount = (x) => (x === "" ? null : Number(x));
+  const amount = (x) => (x === "" ? null : Number(parseBudgetInput(x)));
+  const rawBudget = Number(parseBudgetInput(f.budget) || 0);
   return {
     schemaVersion: 1,
     destinationId: f.destinationId || "yogyakarta",
     destinationName: f.destinationName || null,
     startDate: f.date,
-    days: Number(f.days),
+    days,
     timezone: "Asia/Jakarta",
     travelers: { adults: Number(f.adults) },
     transportMode: "driving",
     budget: {
-      totalIdr:
-        Number(f.budget) * (f.basis === "person" ? Number(f.adults) : 1),
+      totalIdr: rawBudget * (f.basis === "person" ? Number(f.adults) : 1),
       originalBasis: f.basis,
-      reserveIdr: Number(f.reserve),
+      reserveIdr: Number(f.reserve || 0),
     },
     dayWindows: dates.map((date) => ({ date, start: f.start, end: f.end })),
     arrivalAnchor: { lat: Number(f.lat), lng: Number(f.lng) },
     departureAnchor: { lat: Number(f.endLat), lng: Number(f.endLng) },
     lodging:
-      Number(f.days) > 1
+      days > 1 && f.lodging
         ? {
             placeId: f.lodging,
-            rooms: Number(f.rooms),
-            nights: Number(f.days) - 1,
+            rooms: Number(f.rooms || 1),
+            nights: days - 1,
             checkInAt: `${f.date}T${f.checkIn}:00+07:00`,
           }
         : null,

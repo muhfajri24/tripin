@@ -12,7 +12,7 @@
     "dayIndex": {
       "anyOf": [
         {
-          "maximum": 2,
+          "maximum": 13,
           "minimum": 0,
           "type": "integer"
         },

@@ -24,7 +24,11 @@ import {
 } from "lucide-react";
 import MapView from "./MapView";
 import { Notice, rupiah } from "./GuestUI";
-import { navigationLinks } from "../services/googleMapsService";
+import {
+  cleanPlaceAddress,
+  formatPlaceQuery,
+  navigationLinks,
+} from "../services/googleMapsService";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -166,8 +170,8 @@ function StopReasonAccordion({ place, stop, request, visitCost, unknownCosts, re
             <p>Cocok dengan pilihanmu: {(place.categories || []).filter((item) => request?.interests?.includes(item)).map((item) => CATEGORY_NAMES[item] || item).join(", ") || "kategori wisata"}.</p>
             {stop?.incomingLeg?.distanceMeters != null && <p>Jarak dari titik sebelumnya sekitar {formatKm(stop.incomingLeg.distanceMeters)}; waktu tempuh dihitung sebagai perkiraan.</p>}
             {request?.objective === "budget" && <p>{visitCost?.totalIdr != null ? `Biaya yang dicatat ${rupiah(visitCost.totalIdr)} (${visitCost.evidence?.sourceType === "user" ? "perkiraanmu" : "data katalog"}); biaya yang diketahui masih dalam budget${unknownCosts ? ", tetapi total akhir belum pasti" : ""}.` : "Harga belum tersedia, jadi keterjangkauan tempat ini belum dapat dipastikan."}</p>}
-            {request?.objective === "travel_time" && <p>Mode terdekat mempertimbangkan waktu tempuh antar tempat dalam jadwal.</p>}
-            {request?.objective === "balanced" && <p>Mode seimbang mempertimbangkan kecocokan kategori, waktu tempuh, dan biaya yang tersedia.</p>}
+            {request?.objective === "travel_time" && <p>Mode Time Efficient mempertimbangkan waktu tempuh terdekat antar tempat dalam jadwal.</p>}
+            {(request?.objective === "balanced" || request?.objective === "explore") && <p>Mode Explore More mempertimbangkan keragaman destinasi sesuai kategori, waktu tempuh, dan biaya yang tersedia.</p>}
             <p className="pt-1 text-xs">Perlu dicek: {jamLabel.toLowerCase()} · {hargaLabel.toLowerCase()}{place.address ? ` · ${place.address}` : ""}</p>
             {place.identityEvidence?.sourceRef?.startsWith("https://") && (
               <a
@@ -222,10 +226,25 @@ export default function TripView({
     new Date(stop.arrivalAt).toLocaleTimeString("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" }) < "14:00"
   );
 
+  const destName =
+    trip.request?.destinationName || (trip.request?.destinationId === "yogyakarta"
+      ? "Yogyakarta"
+      : trip.request?.destinationId || "Yogyakarta");
+
+  const lodgingPlace = trip.request?.lodging ? byId[trip.request.lodging.placeId] : null;
+  const routeLinkOptions = useMemo(
+    () => ({
+      hasLodging: Boolean(trip.request?.lodging && lodgingPlace),
+      lodgingPlace,
+      destinationName: destName,
+    }),
+    [trip.request?.lodging, lodgingPlace, destName],
+  );
+
   let links = [];
   let mapError = "";
   try {
-    links = navigationLinks(day, trip.places);
+    links = navigationLinks(day, trip.places, routeLinkOptions);
   } catch (e) {
     mapError = e.message;
   }
@@ -305,15 +324,19 @@ export default function TripView({
 
   const mapActivities = useMemo(
     () =>
-      day.stops.map((s) => ({
-        id: s.id,
-        name: byId[s.placeId]?.name,
-        lat: byId[s.placeId]?.coordinates?.lat,
-        lng: byId[s.placeId]?.coordinates?.lng,
-        time: formatJam24(s.arrivalAt),
-        duration: `${s.visitDurationMin} menit`,
-      })),
-    [day.stops, byId],
+      day.stops.map((s) => {
+        const place = byId[s.placeId];
+        return {
+          id: s.id,
+          name: place?.name,
+          city: place?.address ? `${cleanPlaceAddress(place.address)} · ${destName}` : destName,
+          lat: place?.coordinates?.lat,
+          lng: place?.coordinates?.lng,
+          time: formatJam24(s.arrivalAt),
+          duration: `${s.visitDurationMin} menit`,
+        };
+      }),
+    [day.stops, byId, destName],
   );
 
   const handleStopClick = (stop) => {
@@ -332,23 +355,21 @@ export default function TripView({
     }
   };
 
-  const destName =
-    trip.request?.destinationName || (trip.request?.destinationId === "yogyakarta"
-      ? "Yogyakarta"
-      : trip.request?.destinationId || "Yogyakarta");
-
   const [copiedRoute, setCopiedRoute] = useState(false);
 
   const allDayRouteLinks = useMemo(
     () =>
       trip.days.map((d, idx) => {
         try {
-          return { dayIndex: idx + 1, urls: navigationLinks(d, trip.places) };
+          return {
+            dayIndex: idx + 1,
+            urls: navigationLinks(d, trip.places, routeLinkOptions),
+          };
         } catch {
           return { dayIndex: idx + 1, urls: [] };
         }
       }),
-    [trip.days, trip.places],
+    [trip.days, trip.places, routeLinkOptions],
   );
 
   const handleCopyRoutes = () => {
@@ -691,7 +712,9 @@ export default function TripView({
                           </p>
                           {place?.coordinates && (
                             <a
-                              href={`https://www.google.com/maps/dir/?api=1&destination=${place.coordinates.lat},${place.coordinates.lng}&travelmode=driving`}
+                              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+                                formatPlaceQuery(place, destName) || `${place.coordinates.lat},${place.coordinates.lng}`,
+                              )}${place.googlePlaceId ? `&destination_place_id=${encodeURIComponent(place.googlePlaceId)}` : ""}&travelmode=driving`}
                               target="_blank"
                               rel="noreferrer"
                               onClick={(e) => e.stopPropagation()}

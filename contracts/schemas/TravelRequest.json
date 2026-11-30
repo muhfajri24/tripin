@@ -144,7 +144,7 @@
           "type": "integer"
         },
         "nights": {
-          "maximum": 2,
+          "maximum": 13,
           "minimum": 1,
           "title": "Nights",
           "type": "integer"
@@ -205,7 +205,7 @@
       "additionalProperties": false,
       "properties": {
         "adults": {
-          "maximum": 6,
+          "maximum": 20,
           "minimum": 1,
           "title": "Adults",
           "type": "integer"
@@ -252,7 +252,7 @@
       "type": "string"
     },
     "days": {
-      "maximum": 3,
+      "maximum": 14,
       "minimum": 1,
       "title": "Days",
       "type": "integer"
@@ -277,7 +277,7 @@
       "items": {
         "$ref": "#/$defs/DayWindow"
       },
-      "maxItems": 3,
+      "maxItems": 14,
       "minItems": 1,
       "title": "Daywindows",
       "type": "array"
@@ -296,7 +296,8 @@
         {
           "type": "null"
         }
-      ]
+      ],
+      "default": null
     },
     "interests": {
       "items": {
@@ -324,7 +325,7 @@
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$",
         "type": "string"
       },
-      "maxItems": 18,
+      "maxItems": 35,
       "title": "Mustvisitplaceids",
       "type": "array"
     },
@@ -335,7 +336,7 @@
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$",
         "type": "string"
       },
-      "maxItems": 35,
+      "maxItems": 60,
       "title": "Excludedplaceids",
       "type": "array"
     },
@@ -343,7 +344,8 @@
       "enum": [
         "balanced",
         "budget",
-        "travel_time"
+        "travel_time",
+        "explore"
       ],
       "title": "Objective",
       "type": "string"
@@ -368,7 +370,6 @@
     "dayWindows",
     "arrivalAnchor",
     "departureAnchor",
-    "lodging",
     "interests",
     "periodPreferences",
     "mustVisitPlaceIds",

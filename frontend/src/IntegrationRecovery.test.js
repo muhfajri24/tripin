@@ -35,15 +35,19 @@ const cityCatalog = (area, hotel = null) => {
 async function chooseCity(area) {
   const input = container.querySelector('#first-destination');
   await act(async () => Simulate.change(input, {target:{value:area}}));
-  await act(async () => Simulate.click(button('Lanjut pilih kategori')));
+  await act(async () => Simulate.click(button('Lanjut')));
 }
-async function reachReview() {
+async function completeRemainingSteps() {
+  await act(async () => Simulate.click(button('2 Hari')));
+  await act(async () => Simulate.click(button('Lanjut')));
   await act(async () => Simulate.click(button('Budaya & Sejarah')));
   await act(async () => Simulate.click(button('Lanjut')));
   await act(async () => Simulate.click(button('Pasangan')));
   await act(async () => Simulate.click(button('Lanjut')));
-  await act(async () => Simulate.change(container.querySelector('#wizard-budget'), {target:{value:'2000000'}}));
+  await act(async () => Simulate.change(container.querySelector('#wizard-budget'), {target:{value:'2000.000'}}));
   await act(async () => Simulate.click(button('Lanjut')));
+  await act(async () => Simulate.click(button('Explore More')));
+  await act(async () => Simulate.click(button('Lanjut ke review')));
 }
 
 test('destination lookup failure keeps typed city and can be retried', async () => {
@@ -56,158 +60,116 @@ test('destination lookup failure keeps typed city and can be retried', async () 
     return response({places:fixture().places});
   });
   await render(<Create />);
-  expect(container.textContent).toContain('Mau liburan ke mana?');
+  expect(container.textContent).toContain('Mau liburan ke kota mana?');
   await chooseCity('Bali');
   expect(container.querySelector('#first-destination').value).toBe('Bali');
   expect(container.querySelector('[role=alert]').textContent).toContain('Backend belum dapat dihubungi');
-  await act(async () => Simulate.click(button('Lanjut pilih kategori')));
-  expect(container.textContent).toContain('Tempat seperti apa yang mau kamu kunjungi di Bali?');
+  await act(async () => Simulate.click(button('Cari daerah')));
+  await act(async () => Simulate.click(button('Lanjut')));
+  expect(container.textContent).toContain('Kapan & berapa hari di Bali?');
 });
 
-test('destination passed from landing must resolve before categories', async () => {
-  global.fetch = jest.fn(async (url) => url.includes('/destinations/lookup')
+test('destination passed from landing surfaces error when lookup fails', async () => {
+  global.fetch = jest.fn(async (url) => url.includes('/requests/parse')
+    ? response({draft:{destinationName:'Bali', interests:[]}, missingFields:['days','interests'], ambiguities:[], parserSource:'deterministic-id-v3'})
+    : url.includes('/destinations/lookup')
     ? {ok:false,json:async()=>({error:{message:'Daerah belum tersedia'}})}
     : response({places:fixture().places}));
   await render(<Create />, {pathname:'/create',state:{destination:'Bali'}});
+  await act(async () => { await Promise.resolve(); });
   expect(container.querySelector('#first-destination').value).toBe('Bali');
-  await act(async () => Simulate.click(button('Lanjut pilih kategori')));
   expect(container.textContent).toContain('Daerah belum tersedia');
   expect(container.textContent).not.toContain('Tempat seperti apa');
 });
 
-test('city, category, companion and exact budget reach review without a free-text prompt', async () => {
+test('all 7 parameters reach Additional screen without bloated clarify form or free-text prompt', async () => {
   global.fetch = jest.fn(async (url) => url.includes('/destinations/lookup')
-    ? response(cityCatalog('Bali')) : response({places:fixture().places}));
-  await render(<Create />);
-  await chooseCity('Bali');
-  await reachReview();
-  expect(container.textContent).toContain('Rancang perjalanan di Bali');
-  expect(container.textContent).toContain('Mau diprioritaskan yang mana?');
-  expect(container.textContent).toContain('Rp\u00a02.000.000');
-  await act(async () => Simulate.click(container.querySelector('[aria-label="Kurangi durasi"]')));
-  expect(button('Susun sekarang').disabled).toBe(false);
-  expect(global.fetch.mock.calls.some(([url])=>url.includes('/requests/parse'))).toBe(false);
-});
-
-test('hotel from live search unlocks a two day trip', async () => {
-  const catalog = cityCatalog('Surabaya');
-  const hotel = {...fixture().places[0], id:'osm-node-99', name:'Hotel Baru Surabaya',
-    destinationId:catalog.destinationId, kind:'lodging', categories:['lodging'], coordinates:catalog.center,
-    identityEvidence:{status:'checked',sourceRef:'https://example.org/hotel',checkedAt:'2026-11-29T00:00:00+07:00'},
-    prices:[{amountIdr:null,basis:'room_night'}]};
-  global.fetch = jest.fn(async (url) => url.includes('/lodgings?') ? response({places:[hotel]})
-    : url.includes('/destinations/lookup') ? response(catalog) : response({places:fixture().places}));
-  await render(<Create />);
-  await chooseCity('Surabaya');
-  await reachReview();
-  await act(async () => Simulate.click(container.querySelector('[aria-label="Tambah durasi"]')));
-  expect(button('Susun sekarang').disabled).toBe(true);
-  await act(async () => Simulate.change(container.querySelector('[aria-label="Cari nama hotel"]'), {target:{value:'Hotel Baru'}}));
-  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 550)); });
-  expect(container.textContent).toContain('Titik peta');
-  expect(container.textContent).toContain('Tarif kamar belum diketahui');
-  expect(container.querySelector('a[href="https://example.org/hotel"]')).not.toBeNull();
-  await act(async () => Simulate.click(button('Hotel Baru Surabaya')));
-  expect(container.textContent).toContain('Hotel dipilih: Hotel Baru Surabaya');
-  expect(button('Susun sekarang').disabled).toBe(false);
-});
-
-test('late default catalog response cannot replace hotels from a resolved destination', async () => {
-  let resolveDefaultCatalog;
-  const catalog = cityCatalog('Surabaya');
-  const hotel = {...fixture().places[0], id:'osm-node-101', name:'Hotel Baru Surabaya',
-    destinationId:catalog.destinationId, kind:'lodging', categories:['lodging'],
-    coordinates:catalog.center};
-  catalog.places.push(hotel);
-  global.fetch = jest.fn((url) => {
-    if (url.includes('/destinations/lookup')) return Promise.resolve(response(catalog));
-    if (url.endsWith('/places')) return new Promise((resolve) => { resolveDefaultCatalog = resolve; });
-    return Promise.resolve(response({places:[hotel]}));
-  });
-  await render(<Create />);
-  await chooseCity('Surabaya');
-  await reachReview();
-  await act(async () => Simulate.click(container.querySelector('[aria-label="Tambah durasi"]')));
-  await act(async () => Simulate.change(container.querySelector('[aria-label="Cari nama hotel"]'), {target:{value:'Hotel'}}));
-  expect(button('Hotel Baru Surabaya')).toBeTruthy();
-  await act(async () => resolveDefaultCatalog(response({places:fixture().places})));
-  expect(button('Hotel Baru Surabaya')).toBeTruthy();
-});
-
-test('unmatched hotel text still offers area hotels', async () => {
-  const catalog = cityCatalog('Surabaya');
-  const hotel = {...fixture().places[0], id:'osm-node-88', name:'Hotel Tunjungan',
-    destinationId:catalog.destinationId, kind:'lodging', categories:['lodging'], coordinates:catalog.center};
-  global.fetch = jest.fn(async (url) => url.includes('/destinations/lookup')
-    ? response(cityCatalog('Surabaya', hotel)) : response({places:fixture().places}));
-  await render(<Create />);
-  await chooseCity('Surabaya');
-  await reachReview();
-  await act(async () => Simulate.click(container.querySelector('[aria-label="Tambah durasi"]')));
-  await act(async () => Simulate.change(container.querySelector('[aria-label="Cari nama hotel"]'), {target:{value:'hotel surabaya jaya'}}));
-  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 550)); });
-  expect(container.textContent).toContain('Nama itu belum cocok');
-  await act(async () => Simulate.click(button('Hotel Tunjungan')));
-  expect(button('Susun sekarang').disabled).toBe(false);
-});
-
-test('hotel elsewhere in a province recenters the catalog and unlocks planning', async () => {
-  const catalog = cityCatalog('Banten');
-  const targetId = 'osm--600428_10604461';
-  const hotel = {...fixture().places[0], id:'osm-way-374196623', name:'Royal Krakatau Hotel',
-    destinationId:targetId, kind:'lodging', categories:['lodging'], coordinates:{lat:-6.00428,lng:106.04461}};
-  const nearby = {...fixture().places[0], id:'cilegon-museum', kind:'attraction',
-    destinationId:targetId, coordinates:{lat:-6.01,lng:106.05}};
-  global.fetch = jest.fn(async (url) => url.includes('/lodgings?') ? response({places:[hotel]})
-    : url.includes('/destinations/lookup') ? response(catalog)
-    : url.includes(`/places?destinationId=${targetId}`) ? response({places:[nearby]})
+    ? response(cityCatalog('Bali'))
+    : url.includes('/itineraries/plan')
+    ? response({itinerary:fixture(), conflicts:[]})
     : response({places:fixture().places}));
   await render(<Create />);
-  await chooseCity('Banten');
-  await reachReview();
-  await act(async () => Simulate.click(container.querySelector('[aria-label="Tambah durasi"]')));
-  await act(async () => Simulate.change(container.querySelector('[aria-label="Cari nama hotel"]'), {target:{value:'the royal krakatau hotel'}}));
-  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 550)); });
-  expect(container.textContent).toContain('Royal Krakatau Hotel');
-  await act(async () => Simulate.click(button('Royal Krakatau Hotel')));
-  expect(container.textContent).toContain('Rute difokuskan di sekitar hotel');
-  expect(button('Susun sekarang').disabled).toBe(false);
-  expect(global.fetch.mock.calls.some(([url]) => url.includes(`/places?destinationId=${targetId}`))).toBe(true);
-  await act(async () => Simulate.click(button('Susun sekarang')));
-  const request = JSON.parse(global.fetch.mock.calls.find(([url]) => url.includes('/itineraries/plan'))[1].body).request;
-  expect(request.destinationId).toBe(targetId);
-  expect(request.lodging.placeId).toBe(hotel.id);
-  expect(request.arrivalAnchor).toEqual(hotel.coordinates);
+  await chooseCity('Bali');
+  await completeRemainingSteps();
+  expect(container.textContent).toContain('Rancang perjalanan di Bali');
+  expect(container.textContent).toContain('Rp\u00a02.000.000');
+  expect(container.textContent).toContain('Explore More');
+  expect(container.textContent).not.toContain('Menginap di hotel mana?');
+  expect(button('Susun dengan data yang ada').disabled).toBe(false);
+  expect(global.fetch.mock.calls.some(([url])=>url.includes('/requests/parse'))).toBe(false);
+  await act(async () => Simulate.click(button('Susun dengan data yang ada')));
+  const planCall = global.fetch.mock.calls.find(([url]) => url.includes('/itineraries/plan'));
+  const request = JSON.parse(planCall[1].body).request;
+  expect(request.days).toBe(2);
+  expect(request.lodging).toBeNull();
+  expect(request.objective).toBe('explore');
+  expect(request.budget.totalIdr).toBe(2000000);
 });
 
-test('dashboard brief asks only for budget when other fields are present', async () => {
+test('padang 5 hari staycation kuliner alam brief preserves 5 days and skips interests step', async () => {
   global.fetch = jest.fn(async (url) => url.includes('/requests/parse')
-    ? response({draft:{destinationName:'Bali', days:1, interests:['culture'],
-      companionId:'couple', adults:2, periodPreferences:[]}, missingFields:['budgetAmountIdr'],
-      ambiguities:[], parserSource:'deterministic-id-v2'})
+    ? response({draft:{destinationName:'Padang', days:5, interests:['staycation','food','nature'],
+      periodPreferences:[]}, missingFields:['startDate','adults','budgetAmountIdr','objective'],
+      ambiguities:[], parserSource:'deterministic-id-v3'})
+    : url.includes('/destinations/lookup') ? response(cityCatalog('Padang'))
+    : url.includes('/itineraries/plan') ? response({itinerary:fixture(), conflicts:[]})
+    : response({places:fixture().places}));
+  await render(<Create />, {pathname:'/create', state:{promptText:'saya mau ke padang 5 hari, staycation, kuliner, alam'}});
+  await act(async () => { await Promise.resolve(); });
+  // Step 1 shows prefilled 5 hari instead of resetting to 1
+  expect(container.textContent).toContain('Kapan & berapa hari di Padang?');
+  expect(container.textContent).toContain('5 hari');
+  await act(async () => Simulate.click(button('Lanjut')));
+  // Skips Step 2 (Jenis Perjalanan) because staycation/kuliner/alam already provided!
+  expect(container.textContent).toContain('Liburan ini bersama siapa?');
+  await act(async () => Simulate.click(button('Pasangan')));
+  await act(async () => Simulate.click(button('Lanjut')));
+  await act(async () => Simulate.change(container.querySelector('#wizard-budget'), {target:{value:'8000.000'}}));
+  expect(container.textContent).toContain('Rp\u00a08.000.000');
+  await act(async () => Simulate.click(button('Lanjut')));
+  await act(async () => Simulate.click(button('Time Efficient')));
+  await act(async () => Simulate.click(button('Lanjut ke review')));
+  await act(async () => Simulate.click(button('Susun dengan data yang ada')));
+  const request = JSON.parse(global.fetch.mock.calls.find(([url])=>url.includes('/itineraries/plan'))[1].body).request;
+  expect(request.destinationName).toBe('Padang');
+  expect(request.days).toBe(5);
+  expect(request.interests).toEqual(['staycation','food','nature']);
+  expect(request.budget.totalIdr).toBe(8000000);
+  expect(request.objective).toBe('travel_time');
+});
+
+test('dashboard brief with explicit dates skips straight to missing budget and priority', async () => {
+  global.fetch = jest.fn(async (url) => url.includes('/requests/parse')
+    ? response({draft:{destinationName:'Bali', startDate:'2026-12-12', endDate:'2026-12-13', days:2, interests:['culture'],
+      companionId:'couple', adults:2, periodPreferences:[]}, missingFields:['budgetAmountIdr','objective'],
+      ambiguities:[], parserSource:'deterministic-id-v3'})
     : url.includes('/destinations/lookup') ? response(cityCatalog('Bali'))
     : url.includes('/itineraries/plan') ? response({itinerary:fixture(), conflicts:[]})
     : response({places:fixture().places}));
-  await render(<Create />, {pathname:'/create', state:{promptText:'Ke Bali 1 hari bersama pasangan, wisata budaya'}});
+  await render(<Create />, {pathname:'/create', state:{promptText:'Ke Bali 12-13 Desember 2026 berdua, wisata budaya'}});
   await act(async () => { await Promise.resolve(); });
   expect(container.querySelector('#wizard-budget')).not.toBeNull();
   expect(container.textContent).not.toContain('Liburan ini bersama siapa?');
   await act(async () => Simulate.change(container.querySelector('#wizard-budget'), {target:{value:'800000'}}));
   await act(async () => Simulate.click(button('Lanjut')));
+  await act(async () => Simulate.click(button('Budget Friendly')));
+  await act(async () => Simulate.click(button('Lanjut ke review')));
+  await act(async () => Simulate.click(button('Susun dengan data yang ada')));
   const request = JSON.parse(global.fetch.mock.calls.find(([url])=>url.includes('/itineraries/plan'))[1].body).request;
   expect(request.destinationName).toBe('Bali');
   expect(request.interests).toEqual(['culture']);
   expect(request.travelers.adults).toBe(2);
   expect(request.budget.totalIdr).toBe(800000);
+  expect(request.objective).toBe('budget');
 });
 
-test('Banyuwangi brief routes through only its missing category, companion and budget', async () => {
+test('Banyuwangi brief with dates routes cleanly through category, companion, budget and priority', async () => {
   global.fetch = jest.fn(async (url) => url.includes('/requests/parse')
-    ? response({draft:{destinationName:'Banyuwangi', days:3, interests:[], periodPreferences:[]},
-      missingFields:['interests','companionId','budgetAmountIdr'], ambiguities:[], parserSource:'deterministic-id-v2'})
+    ? response({draft:{destinationName:'Banyuwangi', startDate:'2026-12-12', endDate:'2026-12-14', days:3, interests:[], periodPreferences:[]},
+      missingFields:['interests','companionId','budgetAmountIdr','objective'], ambiguities:[], parserSource:'deterministic-id-v3'})
     : url.includes('/destinations/lookup') ? response(cityCatalog('Banyuwangi'))
     : response({places:fixture().places}));
-  await render(<Create />, {pathname:'/create', state:{promptText:'Saya mau ke Banyuwangi 3 hari'}});
+  await render(<Create />, {pathname:'/create', state:{promptText:'Saya mau ke Banyuwangi 12-14 desember 2026'}});
   await act(async () => { await Promise.resolve(); });
   expect(container.textContent).toContain('Tempat seperti apa yang mau kamu kunjungi di Banyuwangi?');
   await act(async () => Simulate.click(button('Budaya & Sejarah')));
@@ -222,14 +184,14 @@ test.each(['Purwakarta', 'Surabaya'])('dashboard sentence with comma resolves %s
   const brief = `saya mau ke ${city.toLowerCase()}, 2 hari`;
   global.fetch = jest.fn(async (url) => url.includes('/requests/parse')
     ? response({draft:{destinationName:brief, days:2, interests:[], periodPreferences:[]},
-      missingFields:['interests','companionId','budgetAmountIdr'], ambiguities:[], parserSource:'deterministic-id-v2'})
+      missingFields:['startDate','interests','companionId','budgetAmountIdr','objective'], ambiguities:[], parserSource:'deterministic-id-v3'})
     : url.includes('/destinations/lookup') ? response(cityCatalog(city))
     : response({places:fixture().places}));
   await render(<Create />, {pathname:'/create', state:{promptText:brief}});
   await act(async () => { await Promise.resolve(); });
   const lookupUrl = global.fetch.mock.calls.find(([url])=>url.includes('/destinations/lookup'))?.[0];
   expect(lookupUrl.toLowerCase()).toContain(`q=${city.toLowerCase()}`);
-  expect(container.textContent).toContain(`Tempat seperti apa yang mau kamu kunjungi di ${city}?`);
+  expect(container.textContent).toContain(`Kapan & berapa hari di ${city}?`);
 });
 
 test('result uses latest stored revision over stale navigation state', async () => {

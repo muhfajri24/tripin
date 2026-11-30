@@ -27,8 +27,6 @@ if (typeof window === 'undefined' || typeof window.matchMedia === 'function') {
   gsap.registerPlugin(useGSAP, SplitText, DrawSVGPlugin, ScrollToPlugin, TextPlugin, Flip);
 }
 
-const typingRegions = ['Padang', 'Raja Ampat', 'Yogyakarta', 'Bali'];
-
 const mapPins = [
   { name: 'Sabang', x: 50, y: 45, labelDx: 8, labelDy: -10, align: 'start' },
   { name: 'Padang', x: 128, y: 163, labelDx: -10, labelDy: 4, align: 'end' },
@@ -367,66 +365,9 @@ export default function LandingPage() {
   const ctaScopeRef = useRef(null);
   const magneticBtnRef = useRef(null);
 
-  const [destination, setDestination] = useState('');
-  const [inputFocused, setInputFocused] = useState(false);
   const [selectedIsland, setSelectedIsland] = useState('jawa');
   const [hoveredIsland, setHoveredIsland] = useState(null);
   const [activeMode, setActiveMode] = useState('budget');
-  const [typedPlaceholder, setTypedPlaceholder] = useState('Ceritakan perjalananmu');
-
-  // Animated typing placeholder cycling across Padang, Raja Ampat, Yogyakarta, Bali
-  useEffect(() => {
-    if (destination || inputFocused) return;
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced) {
-      setTypedPlaceholder('Ceritakan perjalananmu (Padang, Raja Ampat, Yogyakarta, Bali)');
-      return;
-    }
-
-    let regionIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let timerId = null;
-
-    const tick = () => {
-      const currentRegion = typingRegions[regionIndex];
-
-      if (!isDeleting) {
-        charIndex += 1;
-        setTypedPlaceholder(`Ceritakan perjalananmu ke ${currentRegion.slice(0, charIndex)}`);
-        if (charIndex === currentRegion.length) {
-          isDeleting = true;
-          timerId = setTimeout(tick, 1400);
-          return;
-        }
-        timerId = setTimeout(tick, 75);
-      } else {
-        charIndex -= 1;
-        setTypedPlaceholder(
-          charIndex > 0
-            ? `Ceritakan perjalananmu ke ${currentRegion.slice(0, charIndex)}`
-            : 'Ceritakan perjalananmu'
-        );
-        if (charIndex === 0) {
-          isDeleting = false;
-          regionIndex = (regionIndex + 1) % typingRegions.length;
-          timerId = setTimeout(tick, 400);
-          return;
-        }
-        timerId = setTimeout(tick, 45);
-      }
-    };
-
-    timerId = setTimeout(tick, 500);
-    return () => {
-      if (timerId) clearTimeout(timerId);
-    };
-  }, [destination, inputFocused]);
 
   // GSAP Hero Animations with useGSAP scope & matchMedia for reduced-motion + desktop parallax
   useGSAP(
@@ -1082,15 +1023,6 @@ export default function LandingPage() {
     tl.tweenTo(targetTime, { duration: 0.65, ease: 'power2.out', overwrite: 'auto' });
   };
 
-  const handleStart = (dest) => {
-    const target = dest || destination;
-    if (target && target.trim()) {
-      navigate('/create', { state: { promptText: target.trim() } });
-    } else {
-      navigate('/create');
-    }
-  };
-
   const activeExploreIsland =
     exploreRegions.find((r) => r.id === selectedIsland) || exploreRegions[1];
   const tooltipExploreIsland =
@@ -1447,38 +1379,16 @@ export default function LandingPage() {
                 Susun rencana perjalanan di Indonesia berdasarkan tujuan, minat, jarak, dan budgetmu.
               </p>
 
-              {/* Single Input & Single Hero CTA */}
-              <div className="pt-2 max-w-xl">
-                <div
-                  className={`p-3 rounded-2xl transition-all duration-300 flex flex-col gap-3 border ${inputFocused
-                    ? 'bg-[#0d2221] border-[#2EC4B6] shadow-[0_0_0_3px_rgba(46,196,182,0.28)]'
-                    : 'bg-[#0d2221]/90 border-white/15 shadow-2xl shadow-black/40'
-                    }`}
+              {/* Single Hero CTA */}
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => navigate('/create')}
+                  className="w-full sm:w-auto px-7 py-4 rounded-xl bg-[#F4A261] hover:bg-[#ef944c] text-[#07353E] font-extrabold text-base flex items-center justify-center gap-2.5 shadow-lg shadow-black/25 transition-all hover:scale-[1.02] active:scale-95 whitespace-nowrap cursor-pointer min-h-[48px]"
                 >
-                  <div className="w-full">
-                    <label htmlFor="trip-brief" className="block text-sm font-semibold text-[#FBF5E9] mb-2">Mau liburan ke mana?</label>
-                    <textarea
-                      id="trip-brief"
-                      placeholder={typedPlaceholder}
-                      value={destination}
-                      onChange={(e) => setDestination(e.target.value)}
-                      onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleStart(); } }}
-                      onFocus={() => setInputFocused(true)}
-                      onBlur={() => setInputFocused(false)}
-                      rows={2}
-                      className="block w-full min-h-24 appearance-none rounded-xl border border-white/20 bg-[#092b2d] px-4 py-3 text-[#FBF5E9] placeholder:text-[#FBF5E9]/55 text-base font-medium outline-none resize-y focus:border-[#2EC4B6] focus:ring-2 focus:ring-[#2EC4B6]/25"
-                    />
-                  </div>
-
-                  <button
-                    onClick={() => handleStart()}
-                    className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#F4A261] hover:bg-[#ef944c] text-[#07353E] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.02] active:scale-95 whitespace-nowrap cursor-pointer"
-                  >
-                    Susun Perjalanan
-                    <ArrowRight size={17} />
-                  </button>
-                </div>
-                <p className="mt-3 text-sm text-[#FBF5E9]/75">Tulis tujuan, lama perjalanan, kategori wisata, bersama siapa, dan budget. Tripin hanya menanyakan yang belum ada.</p>
+                  Susun Perjalanan
+                  <ArrowRight size={18} />
+                </button>
               </div>
             </div>
 

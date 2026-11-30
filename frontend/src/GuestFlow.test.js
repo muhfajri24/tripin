@@ -33,12 +33,12 @@ test("My Trips does not display fictional user history", async () => {
   expect(container.textContent).toContain("Belum ada perjalanan");
   expect(container.textContent).not.toContain("Ari Santoso");
 });
-test("destination, category, companions and exact budget lead to trip review", async () => {
-  const places = [{id:"p1",name:"Candi Prambanan",kind:"attraction",
-    destinationId:"yogyakarta",coordinates:{lat:-7.752,lng:110.491}}];
+test("destination, date range, category, companions, exact dot budget and priority reach additional screen", async () => {
+  const places = [{id:"p1",name:"Pantai Air Manis",kind:"attraction",
+    destinationId:"osm--92476_10036326",coordinates:{lat:-0.996,lng:100.36}}];
   global.fetch = jest.fn().mockImplementation(async (url) => ({ok:true,json:async()=>
     url.includes("/destinations/lookup")
-      ? {destinationId:"yogyakarta",name:"Yogyakarta",center:{lat:-7.7956,lng:110.3695},places}
+      ? {destinationId:"osm--92476_10036326",name:"Padang",center:{lat:-0.92476,lng:100.36326},places}
       : {places}}));
   await act(async () =>
     root.render(
@@ -49,21 +49,31 @@ test("destination, category, companions and exact budget lead to trip review", a
       </MemoryRouter>,
     ),
   );
-  await act(async () => Simulate.change(container.querySelector('#first-destination'), {target:{value:'Yogyakarta'}}));
-  await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent.includes('Lanjut pilih kategori'))));
-  await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent.includes('Budaya & Sejarah'))));
+  await act(async () => Simulate.change(container.querySelector('#first-destination'), {target:{value:'Padang'}}));
+  await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent === 'Lanjut')));
+  expect(container.textContent).toContain('Kapan & berapa hari di Padang?');
+  await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent.includes('5 Hari'))));
+  await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent === 'Lanjut')));
+  expect(container.textContent).toContain('Tempat seperti apa yang mau kamu kunjungi di Padang?');
+  await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent.includes('Staycation & Relaksasi'))));
+  await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent.includes('Kuliner'))));
   await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent === 'Lanjut')));
   await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent.includes('Pasangan'))));
   await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent === 'Lanjut')));
-  await act(async () => Simulate.change(container.querySelector('#wizard-budget'), {target:{value:'500000'}}));
+  await act(async () => Simulate.change(container.querySelector('#wizard-budget'), {target:{value:'8000.000'}}));
+  expect(container.textContent).toContain("Rp\u00a08.000.000 untuk rombongan");
   await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent === 'Lanjut')));
-  await act(async () => Simulate.click(container.querySelector('[aria-label="Tambah durasi"]')));
-  expect(container.textContent).toContain("Menginap di hotel mana?");
-  expect(container.textContent).toContain("Rp\u00a0500.000 untuk rombongan");
-  expect(container.textContent).toContain("Mau diprioritaskan yang mana?");
+  expect(container.textContent).toContain("Budget Friendly");
+  expect(container.textContent).toContain("Time Efficient");
+  expect(container.textContent).toContain("Explore More");
+  await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent.includes('Explore More'))));
+  await act(async () => Simulate.click([...container.querySelectorAll('button')].find((x)=>x.textContent.includes('Lanjut ke review'))));
+  expect(container.textContent).not.toContain("Menginap di hotel mana?");
+  expect(container.textContent).not.toContain("Lengkapi perkiraan harga lainnya");
+  expect(container.textContent).toContain("Susun dengan data yang ada");
   expect(
     [...container.querySelectorAll("button")].find((x) =>
-      x.textContent.includes("Susun sekarang"),
+      x.textContent.includes("Susun dengan data yang ada"),
     ).disabled,
-  ).toBe(true);
+  ).toBe(false);
 });

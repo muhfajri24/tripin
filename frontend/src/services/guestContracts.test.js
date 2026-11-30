@@ -6,9 +6,9 @@ import {
   resolveTrip,
   isItinerary,
 } from "./itineraryStorage";
-import { navigationLinks } from "./googleMapsService";
+import { navigationLinks, formatPlaceQuery } from "./googleMapsService";
 import { api } from "./plannerApi";
-import { initialForm, toRequest } from "../components/PreferenceForm";
+import { initialForm, parseBudgetInput, toRequest } from "../components/PreferenceForm";
 const fs = require("fs");
 const path = require("path");
 const fixture = () =>
@@ -46,7 +46,7 @@ test("corrupt storage is not overwritten", () => {
   expect(() => saveTrip(fixture())).toThrow("tidak dapat dibaca");
   expect(localStorage.getItem("tripin_guest_itineraries_v1")).toBe("broken");
 });
-test("Maps splits mobile routes, preserving coordinate order and anchors", () => {
+test("Maps splits mobile routes when above 9 waypoints, preserving coordinate order and lodging anchors", () => {
   const places = Array.from({ length: 9 }, (_, i) => ({
     id: `p${i}`,
     coordinates: { lat: 0, lng: 110 + i / 100 },
@@ -56,8 +56,8 @@ test("Maps splits mobile routes, preserving coordinate order and anchors", () =>
     endAnchor: { lat: 0, lng: 111 },
     stops: places.map((p) => ({ placeId: p.id })),
   };
-  const links = navigationLinks(day, places);
-  expect(links).toHaveLength(3);
+  const links = navigationLinks(day, places, { hasLodging: true });
+  expect(links).toHaveLength(2);
   const reconstructed = [];
   links.forEach((link, i) => {
     expect(link.length).toBeLessThanOrEqual(2048);
@@ -66,7 +66,7 @@ test("Maps splits mobile routes, preserving coordinate order and anchors", () =>
     const mid = (u.searchParams.get("waypoints") || "")
       .split("|")
       .filter(Boolean);
-    expect(mid.length).toBeLessThanOrEqual(3);
+    expect(mid.length).toBeLessThanOrEqual(8);
     const points = [
       u.searchParams.get("origin"),
       ...mid,
@@ -79,6 +79,28 @@ test("Maps splits mobile routes, preserving coordinate order and anchors", () =>
     ...places.map((p) => `0,${p.coordinates.lng}`),
     "0,111",
   ]);
+});
+test("Maps keeps 4 named stops in 1 link using Place Name + City and skips dummy centroid anchors", () => {
+  const places = [
+    { id: "p1", name: "Markas Gerunduk", address: "Kota Padang", coordinates: { lat: -0.949, lng: 100.362 } },
+    { id: "p2", name: "Kebudayaan Sumatera Barat", address: "Padang", coordinates: { lat: -0.946, lng: 100.365 } },
+    { id: "p3", name: "Monumen Bank Dagang Negara", address: "Padang Barat", coordinates: { lat: -0.905, lng: 100.351 } },
+    { id: "p4", name: "Benteng Jepang Gunung Pangilun", address: "Padang", coordinates: { lat: -0.916, lng: 100.371 } },
+  ];
+  const day = {
+    startAnchor: { lat: -0.92476, lng: 100.36326 },
+    endAnchor: { lat: -0.92476, lng: 100.36326 },
+    stops: places.map((p) => ({ placeId: p.id })),
+  };
+  const links = navigationLinks(day, places, { hasLodging: false, destinationName: "Padang" });
+  expect(links).toHaveLength(1);
+  const u = new URL(links[0]);
+  expect(u.searchParams.get("origin")).toBe(formatPlaceQuery(places[0], "Padang"));
+  expect(u.searchParams.get("origin")).toContain("Markas Gerunduk");
+  expect(u.searchParams.get("origin")).not.toContain("-0.92476");
+  expect(u.searchParams.get("destination")).toContain("Benteng Jepang Gunung Pangilun");
+  expect(u.searchParams.get("waypoints").split("|")).toHaveLength(2);
+  expect(parseBudgetInput("8000.000")).toBe(8000000);
 });
 test("Maps rejects missing coordinates", () => {
   expect(() =>

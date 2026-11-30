@@ -37,7 +37,7 @@
         "days": {
           "anyOf": [
             {
-              "maximum": 3,
+              "maximum": 14,
               "minimum": 1,
               "type": "integer"
             },
@@ -51,7 +51,7 @@
         "adults": {
           "anyOf": [
             {
-              "maximum": 6,
+              "maximum": 20,
               "minimum": 1,
               "type": "integer"
             },
@@ -135,6 +135,18 @@
           "default": null,
           "title": "Startdate"
         },
+        "endDate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enddate"
+        },
         "interests": {
           "items": {
             "type": "string"
@@ -148,7 +160,8 @@
               "enum": [
                 "balanced",
                 "budget",
-                "travel_time"
+                "travel_time",
+                "explore"
               ],
               "type": "string"
             },
@@ -225,7 +238,10 @@
       "type": "array"
     },
     "parserSource": {
-      "const": "deterministic-id-v2",
+      "enum": [
+        "deterministic-id-v2",
+        "deterministic-id-v3"
+      ],
       "title": "Parsersource",
       "type": "string"
     }

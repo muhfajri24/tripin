@@ -17,10 +17,10 @@ def client():
 @pytest.mark.parametrize(
     "text,missing",
     [
-        ("4 hari", "days"),
+        ("15 hari", "days"),
         ("0 hari", "days"),
         ("-1 hari", "days"),
-        ("7 orang", "adults"),
+        ("25 orang", "adults"),
         ("0 dewasa", "adults"),
         ("-2 wisatawan", "adults"),
         ("2026-02-30", "startDate"),
@@ -82,7 +82,7 @@ def test_supported_brief_preserves_review_fields(client):
         {"period": "morning", "categories": ["food"]},
         {"period": "afternoon", "categories": ["culture"]},
     ]
-    assert result["missingFields"] == ["lodging"]
+    assert result["missingFields"] == ["objective"]
 
 
 def editor_payload(trip, selection):

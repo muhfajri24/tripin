@@ -28,15 +28,16 @@ class ParseDraft(Contract):
     destinationId: Literal["yogyakarta"] | None = None
     destinationName: str | None = None
     unsupportedDestination: bool = False
-    days: int | None = Field(default=None, ge=1, le=3)
-    adults: int | None = Field(default=None, ge=1, le=6)
+    days: int | None = Field(default=None, ge=1, le=14)
+    adults: int | None = Field(default=None, ge=1, le=20)
     companionId: Literal["solo", "couple", "family", "friends", "group"] | None = None
     budgetBasis: Literal["person", "group"] | None = None
     budgetAmountIdr: int | None = Field(default=None, gt=0)
     transportMode: Literal["driving"] | None = None
     startDate: str | None = None
+    endDate: str | None = None
     interests: list[str]
-    objective: Literal["balanced", "budget", "travel_time"] | None = None
+    objective: Literal["balanced", "budget", "travel_time", "explore"] | None = None
     periodPreferences: list[PeriodPreference]
 
 
@@ -44,7 +45,7 @@ class ParseResponse(Contract):
     draft: ParseDraft
     missingFields: list[str]
     ambiguities: list[str]
-    parserSource: Literal["deterministic-id-v2"]
+    parserSource: Literal["deterministic-id-v2", "deterministic-id-v3"]
 
 
 class PlanBody(Contract):

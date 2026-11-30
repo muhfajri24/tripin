@@ -72,10 +72,10 @@
     "note": ""
   },
   {
-    "path": "invalid/missing-lodging.json",
+    "path": "invalid/mismatched-lodging-nights.json",
     "model": "TravelRequest",
     "valid": false,
-    "note": ""
+    "note": "if lodging is supplied on multi-day trip, nights must equal days - 1"
   },
   {
     "path": "invalid/conflicting-places.json",

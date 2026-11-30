@@ -204,8 +204,8 @@ def schedule(
     uncertainties = []
     all_stops = []
     for i, w in enumerate(req.dayWindows):
-        start = req.arrivalAnchor if i == 0 else lodging.coordinates
-        end = req.departureAnchor if i == req.days - 1 else lodging.coordinates
+        start = req.arrivalAnchor if (i == 0 or not lodging) else lodging.coordinates
+        end = req.departureAnchor if (i == req.days - 1 or not lodging) else lodging.coordinates
         now = at(w.date, w.start)
         deadline = at(w.date, w.end)
         if i == 0 and req.lodging and req.lodging.checkInAt:
@@ -431,8 +431,8 @@ def validate_schedule(itinerary, repo):
     ):
         errors.append("ANCHOR_SCOPE")
     for i, day in enumerate(itinerary.days):
-        expected_start = req.arrivalAnchor if i == 0 else lodging.coordinates
-        expected_end = req.departureAnchor if i == req.days - 1 else lodging.coordinates
+        expected_start = req.arrivalAnchor if (i == 0 or not lodging) else lodging.coordinates
+        expected_end = req.departureAnchor if (i == req.days - 1 or not lodging) else lodging.coordinates
         if day.startAnchor != expected_start or day.endAnchor != expected_end:
             errors.append("ANCHOR_MISMATCH")
         cursor = at(day.date, req.dayWindows[i].start)
@@ -566,6 +566,74 @@ def validate_schedule(itinerary, repo):
     return errors
 
 
+_OSM_JUNK_EXACT = {
+    "entrance",
+    "exit",
+    "view towards the river",
+    "rumah makan",
+    "caffetaria",
+    "cafeteria",
+    "warung",
+    "restoran",
+    "restaurant",
+    "cafe",
+    "hotel",
+    "homestay",
+    "atm",
+    "toilet",
+    "wc",
+    "parkir",
+    "unp",
+}
+_OSM_JUNK_PREFIX = re.compile(
+    r"^(?:papan nama\b|pos satpam\b|pintu masuk\b|gerbang\b|cheap warung\b|food stalls? at\b|hotel\s+)"
+)
+_LANDMARK_BONUS = re.compile(
+    r"\b(?:museum|candi|keraton|masjid|pantai|air terjun|danau|taman|benteng|"
+    r"jembatan|kota tua|kebun|gunung|galeri|istana|monumen|pecinan|goa|gua|"
+    r"kawah|pulau|pasar|kampung wisata|es durian|rumah makan|rm\s+)\b"
+)
+
+
+def _is_generic_osm_junk(place):
+    if not place.id.startswith("osm-"):
+        return False
+    low = place.name.strip().casefold()
+    if len(low) <= 3 or low in _OSM_JUNK_EXACT:
+        return True
+    if _OSM_JUNK_PREFIX.match(low) and place.kind != "lodging":
+        return True
+    return False
+
+
+def _interleave_by_category(candidates, interests):
+    if len(interests) <= 1:
+        return candidates
+    buckets = {}
+    for p in candidates:
+        matched = [c for c in p.categories if c in interests]
+        key = matched[0] if matched else p.kind
+        buckets.setdefault(key, []).append(p)
+    ordered = []
+    # Rotate categories so multi-day / multi-interest plans keep food + nature + culture balanced
+    keys = list(buckets.keys())
+    if "food" in keys:
+        keys.remove("food")
+        # Interleave food after initial attraction slots
+        keys.insert(1 if keys else 0, "food")
+    idx = 0
+    while True:
+        added = False
+        for k in keys:
+            if idx < len(buckets[k]):
+                ordered.append(buckets[k][idx])
+                added = True
+        if not added:
+            break
+        idx += 1
+    return ordered
+
+
 def generate(req, repo, previous=None, disruption=None, selection=None, locks=None):
     frozen = {}
     orders = [[] for _ in range(req.days)]
@@ -600,20 +668,30 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
             return (None, errors) if errors else (itinerary, [])
         except Conflict as exc:
             return None, [str(exc)]
+    effective_interests = set(req.interests)
+    if "staycation" in effective_interests:
+        effective_interests |= {"staycation", "nature", "food", "beach", "culture"}
     candidates = repo.list_places(req.destinationId)
     candidates = [
         p
         for p in candidates
         if p.kind != "lodging"
+        and not _is_generic_osm_junk(p)
         and scope(p.coordinates, req.destinationId)
         and p.id not in req.excludedPlaceIds
-        and bool(set(p.categories) & set(req.interests))
+        and bool(set(p.categories) & effective_interests)
     ]
 
     def score(p):
-        relevance = 10 * len(set(p.categories) & set(req.interests))
-        if p.kind == "food" and "food" in req.interests:
-            relevance += 4
+        relevance = 10 * len(set(p.categories) & effective_interests)
+        if p.kind == "food" and ("food" in req.interests or "staycation" in req.interests):
+            relevance += 6
+        if _LANDMARK_BONUS.search(p.name.casefold()):
+            relevance += 5
+        if p.address:
+            relevance += 2
+        if p.openingEvidence.status == "checked":
+            relevance += 3
         direct = travel(req.arrivalAnchor, p.coordinates, "start", p.id)
         price, _, _ = visit_price(p, req)
         if req.objective == "budget":
@@ -648,6 +726,8 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
                 return None, [str(exc)]
             invalid_prices.append(str(exc))
     candidates = sorted(valid_candidates, key=score)
+    if selection is None:
+        candidates = _interleave_by_category(candidates, effective_interests)
     pending = [repo.get_place(x) for x in required if x not in frozen_ids]
     if any(x is None for x in pending):
         return None, ["Mandatory place tidak ditemukan"]
@@ -677,7 +757,7 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
         reason = "Tidak ada penyisipan feasible"
         for i in range(req.days):
             if len(orders[i]) + len(frozen.get(i, [])) >= (
-                6 if req.objective == "budget" else 4
+                6 if req.objective in {"budget", "explore"} else 4
             ):
                 continue
             for position in range(len(orders[i]) + 1):

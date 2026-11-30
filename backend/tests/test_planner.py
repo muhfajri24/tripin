@@ -74,7 +74,49 @@ def test_parser():
     assert r["draft"]["budgetBasis"] == "person"
     assert r["draft"]["days"] == 2
     assert r["draft"]["adults"] == 2
-    assert "lodging" in r["missingFields"]
+    assert "startDate" in r["missingFields"]
+
+
+def test_parser_reads_5_days_staycation_kuliner_alam_and_dates():
+    r = parse_brief(
+        "saya mau ke padang 5 hari, staycation, kuliner, alam, tanggal 12-16 desember 2026, explore more"
+    )
+    d = r["draft"]
+    assert d["destinationName"] == "Padang"
+    assert d["days"] == 5
+    assert d["startDate"] == "2026-12-12"
+    assert d["endDate"] == "2026-12-16"
+    assert d["interests"] == ["food", "nature", "staycation"]
+    assert d["objective"] == "explore"
+    assert "days" not in r["missingFields"]
+    assert "interests" not in r["missingFields"]
+
+
+def test_five_day_staycation_kuliner_alam_plans_without_required_lodging():
+    repo = Repo()
+    raw = request(1).model_dump(mode="json")
+    raw.update(
+        {
+            "days": 5,
+            "startDate": "2026-12-12",
+            "dayWindows": [
+                {"date": f"2026-12-{12 + i:02d}", "start": "08:00", "end": "20:00"}
+                for i in range(5)
+            ],
+            "lodging": None,
+            "interests": ["staycation", "food", "nature"],
+            "objective": "explore",
+        }
+    )
+    req = TravelRequest.model_validate(raw)
+    trip, errors = generate(req, repo)
+    assert trip and not errors
+    assert len(trip.days) == 5
+    assert not validate_schedule(trip, repo)
+    stops = [s for d in trip.days for s in d.stops]
+    assert len(stops) >= 3
+    kinds = {repo.get_place(s.placeId).kind for s in stops}
+    assert "food" in kinds
 
 
 @pytest.mark.parametrize(

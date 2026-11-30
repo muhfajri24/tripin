@@ -154,7 +154,7 @@ class Budget(Contract):
 
 
 class Travelers(Contract):
-    adults: Annotated[int, Field(strict=True, ge=1, le=6)]
+    adults: Annotated[int, Field(strict=True, ge=1, le=20)]
 
 
 class DayWindow(Contract):
@@ -173,7 +173,7 @@ class DayWindow(Contract):
 class Lodging(Contract):
     placeId: Id
     rooms: Positive
-    nights: Annotated[int, Field(strict=True, ge=1, le=2)]
+    nights: Annotated[int, Field(strict=True, ge=1, le=13)]
     checkInAt: Timestamp | None
 
     @field_validator("checkInAt")
@@ -200,20 +200,20 @@ class TravelRequest(Contract):
     destinationId: Id
     destinationName: Text | None = None
     startDate: LocalDate
-    days: Annotated[int, Field(strict=True, ge=1, le=3)]
+    days: Annotated[int, Field(strict=True, ge=1, le=14)]
     timezone: Literal["Asia/Jakarta"]
     travelers: Travelers
     transportMode: Literal["driving"]
     budget: Budget
-    dayWindows: list[DayWindow] = Field(min_length=1, max_length=3)
+    dayWindows: list[DayWindow] = Field(min_length=1, max_length=14)
     arrivalAnchor: Coordinates
     departureAnchor: Coordinates
-    lodging: Lodging | None
+    lodging: Lodging | None = None
     interests: list[Id] = Field(max_length=12)
     periodPreferences: list[PeriodPreference] = Field(max_length=3)
-    mustVisitPlaceIds: list[Id] = Field(max_length=18)
-    excludedPlaceIds: list[Id] = Field(max_length=35)
-    objective: Literal["balanced", "budget", "travel_time"]
+    mustVisitPlaceIds: list[Id] = Field(max_length=35)
+    excludedPlaceIds: list[Id] = Field(max_length=60)
+    objective: Literal["balanced", "budget", "travel_time", "explore"]
     costAssumptions: CostAssumptions = Field(default_factory=CostAssumptions)
     allowUnverifiedData: StrictBool
     _date = field_validator("startDate")(local_date)
@@ -226,12 +226,11 @@ class TravelRequest(Contract):
         ]
         if [w.date for w in self.dayWindows] != expected:
             raise ValueError("dayWindows must cover consecutive trip dates in order")
-        if self.days > 1 and (
-            self.lodging is None or self.lodging.nights != self.days - 1
-        ):
-            raise ValueError("multi-day trip requires lodging for days - 1 nights")
-        if self.days == 1 and self.lodging is not None:
-            raise ValueError("single-day trip does not include overnight lodging")
+        if self.lodging is not None:
+            if self.days == 1:
+                raise ValueError("single-day trip does not include overnight lodging")
+            if self.lodging.nights != self.days - 1:
+                raise ValueError("multi-day trip requires lodging for days - 1 nights")
         if (
             self.lodging
             and self.lodging.checkInAt
@@ -281,7 +280,7 @@ class StopLock(Contract):
 class ScheduledStop(Contract):
     id: Id
     placeId: Id
-    dayIndex: Annotated[int, Field(strict=True, ge=0, le=2)]
+    dayIndex: Annotated[int, Field(strict=True, ge=0, le=13)]
     arrivalAt: Timestamp
     departureAt: Timestamp
     visitDurationMin: Positive
@@ -306,7 +305,7 @@ class ScheduledStop(Contract):
 
 class Violation(Contract):
     code: Id
-    dayIndex: Annotated[int, Field(strict=True, ge=0, le=2)] | None
+    dayIndex: Annotated[int, Field(strict=True, ge=0, le=13)] | None
     stopIds: list[Id]
     message: Text
 
@@ -370,7 +369,7 @@ class DayProgress(Contract):
 
 class ReplanState(Contract):
     closures: list[ReportedClosure] = Field(default_factory=list, max_length=35)
-    progress: list[DayProgress] = Field(default_factory=list, max_length=3)
+    progress: list[DayProgress] = Field(default_factory=list, max_length=14)
 
     @model_validator(mode="after")
     def unique_progress(self):
@@ -488,7 +487,7 @@ class Replace(Contract):
 
 class Edit(Contract):
     type: Literal["edit"]
-    selectedPlaceIds: list[Id] = Field(max_length=18)
+    selectedPlaceIds: list[Id] = Field(max_length=56)
     request: TravelRequest | None = None
     locks: dict[Id, StopLock] = Field(default_factory=dict)
 

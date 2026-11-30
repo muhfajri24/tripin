@@ -170,7 +170,7 @@
       "type": "string"
     },
     "dayIndex": {
-      "maximum": 2,
+      "maximum": 13,
       "minimum": 0,
       "title": "Dayindex",
       "type": "integer"
