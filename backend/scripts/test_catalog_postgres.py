@@ -71,14 +71,14 @@ def main():
             "create role anon; create role authenticated; create table public.saved_places(id int); insert into public.saved_places values (7);"
         )
         sql(
-            (ROOT / "supabase/migrations/202611240001_catalog.sql").read_text(
+            (ROOT / "supabase/migrations/20261124090138_tripin_read_only_catalog.sql").read_text(
                 encoding="utf-8-sig"
             )
         )
         sql(
             (
                 ROOT
-                / "supabase/migrations/20261127040535_activate_yogyakarta_v0_4_0.sql"
+                / "supabase/migrations/20261127040726_activate_yogyakarta_v0_4_0.sql"
             ).read_text(encoding="utf-8-sig")
         )
         seed = (ROOT / "supabase/seed.sql").read_text(encoding="utf8")

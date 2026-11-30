@@ -1,14 +1,16 @@
 # Laporan progres TRIPIN
 
-**Periode:** 24–29 November 2026  
-**Checkpoint terakhir:** branch `dev`, commit [`a7ccd4c`](https://github.com/muhfajri24/tripin/commit/a7ccd4c53b8327a466b6c7537db93b7710515432), [CI berhasil](https://github.com/muhfajri24/tripin/actions/runs/46249177403).  
-**Sumber status aktif:** [GitHub Project TRIPIN](https://github.com/users/muhfajri24/projects/1) dan [Issues](https://github.com/muhfajri24/tripin/issues). Angka status di bawah adalah snapshot 29 November, bukan status otomatis untuk hari berikutnya.
+**Periode:** 24–30 November 2026
+
+**Checkpoint terakhir:** branch `dev`, commit [`5d5933c`](https://github.com/muhfajri24/tripin/commit/5d5933c59db65a88f0205783d5828b780cd0476a), [CI berhasil](https://github.com/muhfajri24/tripin/actions/runs/46382817167), frontend dan API Vercel produksi READY.
+
+**Sumber status aktif:** [GitHub Project TRIPIN](https://github.com/users/muhfajri24/projects/1) dan [Issues](https://github.com/muhfajri24/tripin/issues). Angka status di bawah adalah snapshot 30 November; buka Project untuk status terbaru.
 
 ## Ringkasan untuk kelompok
 
 TRIPIN sudah memiliki alur perencanaan perjalanan tamu yang tersambung ke API backend: pengguna menulis rencana dari dashboard, sistem mengambil parameter yang jelas dari kalimat, hanya menanyakan parameter yang belum ada, lalu menyusun itinerary dengan kategori, budget, rombongan, durasi, prioritas rute, dan hotel sebagai titik awal/akhir. Hasil menampilkan jadwal kunjungan, jeda makan, estimasi biaya, alasan pemilihan tempat, ketidakpastian data, peta, dan tautan rute Google Maps. Pengguna dapat menyimpan rencana pada browser, meminta alternatif, serta menghitung ulang setelah perubahan atau penutupan tempat.
 
-**Status Project:** 23 Done, 9 In Progress, 5 Review, 8 Blocked (45 item). Kode terbaru sudah di-push ke `dev` dan CI hijau. **Rilis `main` dan kesiapan demo nasional penuh belum selesai.** Katalog nasional mempunyai banyak nama/lokasi, tetapi harga, jam buka, identitas, dan status bisnis lokal pada snapshot OSM belum tervalidasi. Server HTTPS tetap, uji HP fisik, konfirmasi data pada tanggal demo, dan review manusia masih menjadi gate terpisah.
+**Status Project:** 29 Done, 4 In Progress, 11 Review, 1 Blocked (45 item). Kode terbaru sudah di-push ke `dev`, CI hijau, dan HTTPS Vercel aktif. **Rilis `main` dan kesiapan demo nasional penuh belum selesai.** Katalog nasional mempunyai banyak nama/lokasi, tetapi harga, jam buka, identitas, dan status bisnis lokal pada snapshot OSM belum tervalidasi. Uji HP fisik, konfirmasi pengecualian data live, rehearsal, dan review manusia masih menjadi gate terpisah.
 
 ## Kronologi pekerjaan
 
@@ -21,6 +23,7 @@ TRIPIN sudah memiliki alur perencanaan perjalanan tamu yang tersambung ke API ba
 | **28 Nov — alur sesuai evaluasi pengguna** | Dashboard menjadi pintu masuk brief. Kalimat lengkap langsung diproses; brief parsial membuka pertanyaan yang kurang saja. Mode Terdekat, Hemat, dan Seimbang diperjelas; alternatif menghindari tempat yang baru ditampilkan bila kandidat memungkinkan. Waktu makan, saran keberangkatan, dan alasan tempat diperjelas. | Commit [`647570b`](https://github.com/muhfajri24/tripin/commit/647570b), [`f9654b6`](https://github.com/muhfajri24/tripin/commit/f9654b6). |
 | **29 Nov — perbaikan HP dan keandalan** | Pencarian hotel yang jauh dari pusat area diperbaiki, gulir sentuh pada panel HP diperbaiki, Discovery memakai katalog backend tanpa fallback fakta rekaan, timeout/retry lookup ditambahkan, dan kandidat hotel menampilkan asal data serta biaya yang belum diketahui. Kandidat editor dibatasi pada area trip. | Commit [`ce6d98a`](https://github.com/muhfajri24/tripin/commit/ce6d98a), [`35e6daf`](https://github.com/muhfajri24/tripin/commit/35e6daf), [`0281954`](https://github.com/muhfajri24/tripin/commit/0281954), [`c3f2a47`](https://github.com/muhfajri24/tripin/commit/c3f2a47), [`45ab806`](https://github.com/muhfajri24/tripin/commit/45ab806). |
 | **29 Nov — audit terbaru** | Versi snapshot nasional kini mengikuti isi area, bukan label tanggal tetap. Mode Hemat menjelaskan batasnya ketika harga tidak diketahui. Browser QA dashboard, peta/editor, simpan/reload, dan replan diuji ulang. #14 dan #29 naik dari Blocked/In Progress ke Review; keduanya belum Done. | Commit [`ef7ec3c`](https://github.com/muhfajri24/tripin/commit/ef7ec3c), [`a7ccd4c`](https://github.com/muhfajri24/tripin/commit/a7ccd4c). |
+| **30 Nov — hosted review dan sinkronisasi** | Race katalog kota awal yang dapat menyembunyikan saran hotel kota tujuan diperbaiki dengan regression test. CI lulus, Vercel frontend/API dibangun dan diuji ulang; PR `dev`→`main` #51 dibuat draft dan konflik README diselesaikan. Jam buka dua museum dicocokkan dengan live time 30 Nov–1 Des. | Commit [`6846880`](https://github.com/muhfajri24/tripin/commit/6846880a629c1571ea05d5e7fb1d6300160aaf83), [`5d5933c`](https://github.com/muhfajri24/tripin/commit/5d5933c59db65a88f0205783d5828b780cd0476a), [laporan hosted](qa/release/vercel-2026-11-30.md), [PR #51](https://github.com/muhfajri24/tripin/pull/51). |
 
 ## Cara kerja produk pada checkpoint ini
 
@@ -62,22 +65,24 @@ Contoh keterbatasan nyata: uji Banten pernah berhasil memilih Royal Krakatau Hot
 | Browser dashboard HP 390×844 | 4 langkah lulus: brief lengkap, alternatif, pertanyaan yang kurang, pilihan hotel | [Hasil browser](qa/release/dashboard-brief-browser.json). |
 | Browser peta/editor HP 390×844 | 3 langkah lulus: marker/rute, tile outage yang benar-benar disuntikkan, navigasi editor | [Hasil browser](qa/release/map-editor-browser.json). |
 | Browser desktop 1440×960 | 4 langkah lulus: plan canonical, simpan/reload, closure/revisi, delay; tanpa page error | [Hasil browser](qa/release/desktop-current-browser.json). |
-| CI commit terakhir | Backend quality/HTTP dan frontend tests/build berhasil | [GitHub Actions `a7ccd4c`](https://github.com/muhfajri24/tripin/actions/runs/46249177403). |
+| CI commit terakhir | Backend quality/HTTP dan frontend tests/build berhasil di `5d5933c` | [GitHub Actions](https://github.com/muhfajri24/tripin/actions/runs/46382817167). |
 
-Tes browser di atas memakai Chrome lokal/emulasi. Hasil tersebut **belum** membuktikan Safari pada HP fisik, render rute penuh Google Maps eksternal, atau performa jaringan tempat demo. Skenario gangguan provider juga diuji; gagal ketika provider tidak tersedia adalah keadaan produk yang harus diberi pesan jelas, bukan data pengganti yang dibuat-buat.
+Tes browser di atas memakai Chrome lokal/emulasi. Google Maps eksternal sudah terbuka dan dirender pada Chrome terpasang; hasil tersebut **belum** membuktikan Safari pada HP fisik atau performa jaringan tempat demo. Skenario gangguan provider juga diuji; gagal ketika provider tidak tersedia adalah keadaan produk yang harus diberi pesan jelas, bukan data pengganti yang dibuat-buat.
 
 ## Status backlog dan kebutuhan tiap peran
 
 | Status | Issue | Catatan untuk kelompok |
 | --- | --- | --- |
-| **Done — 23** | #4, #5, #7, #8, #9, #11, #12, #13, #15, #16, #17, #21, #24, #25, #26, #28, #31, #40, #41, #43, #45, #46, #49 | Status Project telah Done; tetap lakukan regresi jika data, FE, atau release SHA berubah. |
-| **Review — 5** | #6, #14, #29, #33, #44 | #14 parity/live API dan #29 QA desktop punya bukti terbaru. #6 perlu sign-off payload FE/DE; #33 perlu audit sumber data; #44 perlu review manusia atas dampak migration. Tidak ditutup hanya karena CI hijau. |
-| **In Progress — 9** | #18, #19, #20, #22, #23, #32, #39, #42, #48 | FE candidate/ledger/editor/Maps/Explore/UX/integrasi; evaluasi routing P2; audit cakupan Jabodetabek. Pemeriksaan QA membantu tetapi tidak otomatis menuntaskan acceptance tiap owner. |
-| **Blocked — 8** | #10, #27, #30, #34, #35, #36, #37, #38 | Sumber dua attraction, target HTTPS tetap, HP fisik, freeze scope, konfirmasi data demo, acceptance rilis, rehearsal tim, dan PR `dev`→`main` ber-review. |
+| **Done — 29** | #4, #5, #7, #8, #9, #11, #12, #13, #15, #16, #17, #18, #19, #20, #21, #24, #25, #26, #28, #31, #32, #40, #41, #42, #43, #45, #46, #48, #49 | Status Project telah Done; ulang regresi bila data, FE, atau release SHA berubah. |
+| **Review — 11** | #6, #10, #14, #22, #23, #27, #29, #33, #35, #39, #44 | Bukti teknis tersedia; sisa pemeriksaan sesuai acceptance tiap owner, terutama data live, HP fisik, batas host gratis, dan review keamanan. |
+| **In Progress — 4** | #30, #34, #36, #38 | QA HP fisik, freeze kandidat, acceptance rilis, dan PR draft #51. PR sudah mergeable, belum aman digabung ke `main`. |
+| **Blocked — 1** | #37 | Dua rehearsal dengan manusia, pembicara, dan backup belum terlaksana. |
 
-**Shakira (FE):** lanjutkan #18, #19, #20, #22, #23, #32, dan #42 sesuai issue/slot file; tinjau contoh payload #6 dan hasil peta serta alasan rekomendasi pada HP.  
-**Tianisa (Data):** selesaikan sumber dua attraction #10, audit #33 dan #48, lalu cek jam/hari tutup/tarif sesuai tanggal demo pada #35; unknown tetap unknown.  
-**Fajri (BE/QA/PM):** koordinasikan review #6/#14/#29/#44, target HTTPS #27, HP fisik #30, keputusan scope #34, acceptance #36, rehearsal #37, dan PR rilis #38 setelah gate lulus. Evaluasi routing #39 tetap tidak mengubah klaim rute saat ini.
+**Shakira (FE):** review #22/#23 pada HP fisik dan contoh payload #6; laporkan touch, scroll, keyboard, Google Maps, dan alasan rekomendasi.
+
+**Tianisa (Data):** review sumber dua attraction #10, audit #33, serta pengecualian jam/tarif/food/hotel live time #35; unknown tetap unknown.
+
+**Fajri (BE/QA/PM):** koordinasikan review #6/#14/#27/#29/#44, QA HP fisik #30, freeze #34, acceptance #36, rehearsal #37, dan PR rilis #38 setelah gate lulus. Evaluasi routing #39 tetap tidak mengubah klaim rute saat ini.
 
 ## Urutan menuju rilis yang dapat dipertanggungjawabkan
 
@@ -95,4 +100,4 @@ Tes browser di atas memakai Chrome lokal/emulasi. Hasil tersebut **belum** membu
 - [Keputusan pasca-MVP: routing, katalog, UX](docs/POST_MVP_DECISIONS.md)
 - [GitHub Project](https://github.com/users/muhfajri24/projects/1)
 
-**Kesimpulan checkpoint:** alur guest lokal dan sebagian integrasi data live sudah bekerja serta diuji. TRIPIN belum layak disebut rilis nasional lengkap atau produksi siap pakai sampai kualitas data tempat, uji perangkat, hosting, dan gate manusia di atas selesai.
+**Kesimpulan checkpoint:** alur guest dan integrasi data live sudah berjalan pada HTTPS Vercel serta diuji di desktop/emulasi HP. TRIPIN belum layak disebut rilis nasional lengkap atau siap demo tanpa batas sampai kualitas data tempat, uji HP fisik, dan gate manusia di atas selesai.

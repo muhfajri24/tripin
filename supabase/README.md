@@ -1,5 +1,13 @@
 # Setup katalog Supabase TRIPIN
 
+Nama file di `migrations/` memakai versi yang tercatat pada
+`supabase_migrations.schema_migrations` project TRIPPIN. Versi lokal semula
+berbeda karena penerapan melalui dashboard membuat timestamp baru; perbedaan
+tersebut menyebabkan Supabase Preview pada PR gagal sebelum menjalankan SQL.
+Penyelarasan ini hanya mengganti nama file, tanpa mengubah isi SQL atau
+menjalankan migration ulang pada database aktif. Untuk project lain, cocokkan
+riwayat migration sebelum memakai CLI/Preview; jangan menghapus riwayat remote.
+
 ## Sampel Jabodetabek untuk demo — 27 November 2026
 
 `tripin_demo_places` adalah tabel discovery terpisah, versi
@@ -9,17 +17,17 @@ pemerintah/operator di setiap baris. Area ini masih label metro, belum
 memisahkan Kota/Kabupaten Bogor, Tangerang, Bekasi, dan Tangerang Selatan.
 Ini bukan cakupan lengkap Jabodetabek dan belum menjadi input planner.
 Koordinat, jam buka, dan harga tetap null sampai ada bukti yang cocok untuk
-tanggal kunjungan. Migration `20261126184727_jabodetabek_demo_catalog.sql`
+tanggal kunjungan. Migration `20261126184758_jabodetabek_demo_catalog.sql`
 sudah diterapkan di project TRIPPIN; `tests/jabodetabek_demo_checks.sql`
 memeriksa jumlah, null dan hak akses. RLS mengizinkan SELECT publik saja.
-Migration `20261126185951_jabodetabek_demo_kind.sql` menambahkan kategori
+Migration `20261126190001_jabodetabek_demo_kind.sql` menambahkan kategori
 `attraction`, `food`, `lodging`; migration
-`20261126190339_jabodetabek_demo_category_samples.sql` menambah 10 contoh
+`20261126190406_jabodetabek_demo_category_samples.sql` menambah 10 contoh
 food/lodging. Kehadiran baris bukan bukti usaha buka pada tanggal perjalanan.
 Backend mengekspos sampel ini lewat `GET /api/v1/demo/places` dengan filter
 `area`, `kind`, dan `q`, memakai URL dan publishable/anon key Supabase yang
 diatur pada environment backend. Respons selalu `complete:false`.
-Migration `20261127044944_jabodetabek_admin_area.sql` menandai 15 baris lama
+Migration `20261127045124_jabodetabek_admin_area.sql` menandai 15 baris lama
 ke wilayah administratif yang didukung alamat/sumbernya. Audit 14 wilayah x
 3 kategori menghasilkan 42 sel: 15 terisi satu sampel dan 27 masih kosong.
 API juga menerima `administrativeArea`, `limit` (1–100, default 50), dan
@@ -27,9 +35,9 @@ API juga menerima `administrativeArea`, `limit` (1–100, default 50), dan
 di Supabase sebelum pagination. Wilayah kosong memberi daftar kosong, bukan
 klaim bahwa di sana tidak ada tempat wisata. Inventaris masih sampel demo.
 
-FE/BE itinerary masih dibatasi Yogyakarta. Untuk menjadikan Jabodetabek
-tujuan planner, perlu perluasan kontrak destination, cakupan geografis,
-anchor, kandidat routable, lodging, parser, FE, dan tes. Deploy ke Vercel
+Planner sekarang menerima daerah Indonesia melalui snapshot dan pencarian provider.
+Sampel Discovery Jabodetabek ini tetap bukan katalog planner dan tidak otomatis
+menjamin seluruh tempat di Jabodetabek tercakup. Deploy ke Vercel
 tidak mengaktifkan Google Places secara otomatis; integrasi itu memerlukan
 project Google Cloud dengan billing, API key, field mask, dan penanganan
 atribusi/retensi konten sesuai ketentuan Google.
@@ -39,7 +47,7 @@ atribusi/retensi konten sesuai ketentuan Google.
 Audit project TRIPPIN menemukan `public.itineraries`, `public.itinerary_items`,
 `public.saved_places`, dan `public.app_settings` memiliki policy `anon ALL`
 dengan grant luas. Keempat tabel ini tidak dipakai oleh alur guest aktif. Migration
-`20261126183417_secure_legacy_guest_tables.sql` sudah diterapkan untuk mencabut
+`20261126183434_secure_legacy_guest_tables.sql` sudah diterapkan untuk mencabut
 akses `anon` dan `authenticated` serta menghapus policy tersebut, tanpa menghapus
 baris. Verifikasi SQL menunjukkan hak SELECT/INSERT `anon` dan SELECT
 `authenticated` bernilai false untuk semuanya. RLS tetap aktif. Advisor INFO
@@ -64,7 +72,7 @@ Nama baru dipilih karena schema/isi `public.saved_places` belum tersedia; tabel 
 ## Penerapan pada project yang disetujui
 
 1. Pastikan project adalah milik tim dan plan Free; jangan mengaktifkan paid compute/add-on. Catat project URL serta publishable/anon read key dalam `backend/.env` lokal, jangan commit atau tempel secret di chat.
-2. Di SQL Editor project, jalankan `migrations/202611240001_catalog.sql`, kemudian `seed.sql`. Keduanya transaction-based. Migration sengaja gagal jika nama objek sudah ada: jangan drop/overwrite objek yang belum ditinjau. Seed identik boleh diulang; perubahan existing record pada versi sama ditolak.
+2. Untuk project baru saja, jalankan `migrations/20261124090138_tripin_read_only_catalog.sql`, kemudian `seed.sql` setelah meninjau riwayat migration. Keduanya transaction-based. Jangan jalankan ulang migration pada project tim yang sudah memilikinya; migration sengaja gagal jika nama objek sudah ada. Seed identik boleh diulang; perubahan existing record pada versi sama ditolak.
 3. Jalankan `tests/read_only_checks.sql`. Expected count 9, RLS=true, security_invoker=true; SELECT=true, INSERT/UPDATE/DELETE=false untuk anon dan authenticated, termasuk view insert=false. Script inspeksi ini read-only, tidak menguji write pada produksi.
 4. Konfigurasi backend:
 
@@ -82,7 +90,7 @@ TRPIN_SUPABASE_DATASET_VERSION=yogyakarta-v0_4_0
 Untuk membandingkan isi live/local, jalankan `.venv/Scripts/python -m scripts.check_place_source --compare-local`. Pemeriksaan membandingkan versi dan SHA-256 canonical JSON yang diurutkan berdasarkan ID; berbeda isi pada versi sama dianggap gagal. Quality gate lokal: `.venv/Scripts/python -m scripts.check_catalog_quality`.
 
 Katalog aktif `backend/app/data/yogyakarta-v0.4.0.json` dan migration
-`20261127040535_activate_yogyakarta_v0_4_0.sql` menggunakan versi baru. Arsip
+`20261127040726_activate_yogyakarta_v0_4_0.sql` menggunakan versi baru. Arsip
 v0.3 tidak ditimpa. Harga Vredeburg tetap unknown karena tarif operator berubah
 menurut hari dan jam; status kunjungan tanggal demo tetap perlu konfirmasi.
 
