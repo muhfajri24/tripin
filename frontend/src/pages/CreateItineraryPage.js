@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Bookmark, Check, Minus, Plus, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Bookmark, Check, Edit3, Minus, Plus, RotateCcw, X } from "lucide-react";
 import { api, listPlaces } from "../services/plannerApi";
 import { saveTrip } from "../services/itineraryStorage";
 import { initialForm, toRequest } from "../components/PreferenceForm";
@@ -455,16 +455,67 @@ function ArchipelagoBackdrop({ reduced }) {
   );
 }
 
-function ComposingCanvas({
+export function parseErrorInfo(error) {
+  if (!error) return null;
+
+  let message = "";
+  let status = null;
+  let code = "";
+  let fields = null;
+  let retryable = false;
+
+  if (typeof error === "string") {
+    message = error;
+  } else if (typeof error === "object") {
+    message = error.message || "";
+    status = error.status ?? null;
+    code = error.code || "";
+    fields = error.fields || null;
+    retryable = Boolean(error.retryable);
+  }
+
+  const isConflictOrValidation =
+    (status !== null && status >= 400 && status < 500) ||
+    code === "INVALID_REQUEST" ||
+    code === "REVISION_CONFLICT" ||
+    /konflik|revisi|validasi|tidak valid|tidak sesuai|kurang|diperlukan|belum sesuai/i.test(message);
+
+  const isNetworkOrServer =
+    !isConflictOrValidation &&
+    (status === 503 ||
+      status === 504 ||
+      status === 500 ||
+      status === 0 ||
+      code === "TIMEOUT" ||
+      code === "NETWORK_ERROR" ||
+      retryable ||
+      /tidak bisa dihubungi|jaringan|terputus|timeout|koneksi|server|outage/i.test(message));
+
+  return {
+    raw: error,
+    message: message || "Terjadi kendala pada proses perencana.",
+    status,
+    code,
+    fields,
+    isConflictOrValidation,
+    isNetworkOrServer,
+  };
+}
+
+export function ComposingCanvas({
   reduced,
   error,
   emptyResult,
   hasResult,
   onRetry,
+  onBackToReview,
+  onEditInput,
   onStartOver,
   headingRef,
 }) {
   const [statusIdx, setStatusIdx] = useState(0);
+
+  const errorInfo = useMemo(() => parseErrorInfo(error), [error]);
 
   useEffect(() => {
     if (error || emptyResult || hasResult) return;
@@ -489,6 +540,18 @@ function ComposingCanvas({
     { cx: 345, cy: 266, num: 2 },
     { cx: 368, cy: 262, num: 3 },
   ];
+
+  const headingText = errorInfo
+    ? errorInfo.isConflictOrValidation
+      ? "Permintaan rencana belum sesuai"
+      : "Layanan perencana belum bisa dihubungi"
+    : emptyResult
+    ? "Belum ada tempat yang cocok"
+    : hasResult
+    ? "Rute siap"
+    : CREATION_STATUSES[statusIdx];
+
+  const handleBack = onBackToReview || onEditInput;
 
   return (
     <div className="relative w-full max-w-4xl mx-auto text-center space-y-6 py-4">
@@ -620,47 +683,112 @@ function ComposingCanvas({
         </motion.svg>
       </motion.div>
 
-      <div className="space-y-3">
+      <div className="space-y-4 max-w-lg mx-auto">
         <h2
           ref={headingRef}
           tabIndex={-1}
           style={{ outline: "none" }}
           className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#FBF5E9] outline-none"
         >
-          {error
-            ? "Layanan perencana belum bisa dihubungi"
-            : emptyResult
-            ? "Belum ada tempat yang cocok"
-            : hasResult
-            ? "Rute siap"
-            : CREATION_STATUSES[statusIdx]}
+          {headingText}
         </h2>
 
-        {error && (
-          <div className="pt-1">
-            <button
-              type="button"
-              onClick={onRetry}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm bg-[#F4A261] text-[#0B3B45] min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
+        {errorInfo && (
+          <div className="space-y-3">
+            <p
+              data-testid="composing-error-message"
+              className="text-sm sm:text-base text-[#FBF5E9]/90 bg-[#06242B]/80 px-4 py-3 rounded-2xl border border-white/10 max-w-lg mx-auto leading-relaxed"
             >
-              <RotateCcw size={15} />
-              <span>Coba lagi</span>
-            </button>
+              {errorInfo.message}
+            </p>
+
+            {errorInfo.fields && typeof errorInfo.fields === "object" && Object.keys(errorInfo.fields).length > 0 && (
+              <div
+                data-testid="composing-error-fields"
+                className="bg-black/25 border border-white/10 rounded-2xl p-3.5 text-left text-xs sm:text-sm text-[#FBF5E9]/85 space-y-1.5 max-w-lg mx-auto"
+              >
+                <div className="font-semibold text-[#F4A261]">Detail pemeriksaan:</div>
+                <ul className="list-disc list-inside space-y-1">
+                  {Object.entries(errorInfo.fields).map(([fKey, fVal]) => (
+                    <li key={fKey}>
+                      <span className="font-medium text-[#FBF5E9]">{fKey}: </span>
+                      <span>{String(fVal)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {errorInfo.isConflictOrValidation ? (
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleBack || onStartOver}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm bg-[#F4A261] text-[#0B3B45] min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] transition-transform active:scale-95"
+                >
+                  <Edit3 size={15} />
+                  <span>Periksa dan ubah rencana</span>
+                </button>
+                {onRetry && (
+                  <button
+                    type="button"
+                    onClick={onRetry}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-sm border border-white/20 text-[#FBF5E9] hover:bg-white/10 min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
+                  >
+                    <RotateCcw size={15} />
+                    <span>Coba lagi</span>
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={onRetry}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm bg-[#F4A261] text-[#0B3B45] min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] transition-transform active:scale-95"
+                >
+                  <RotateCcw size={15} />
+                  <span>Coba lagi</span>
+                </button>
+                {(handleBack || onStartOver) && (
+                  <button
+                    type="button"
+                    onClick={handleBack || onStartOver}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-sm border border-white/20 text-[#FBF5E9] hover:bg-white/10 min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
+                  >
+                    <span>Ubah rencana</span>
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         )}
 
         {emptyResult && (
           <div className="space-y-3">
-            <p className="text-sm sm:text-base text-[#FBF5E9]/80 max-w-md mx-auto">
-              Belum ditemukan tempat yang sesuai. Coba sesuaikan durasi atau anggaran.
-            </p>
-            <button
-              type="button"
-              onClick={onStartOver}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm bg-[#F4A261] text-[#0B3B45] min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
+            <p
+              data-testid="composing-empty-message"
+              className="text-sm sm:text-base text-[#FBF5E9]/80 max-w-md mx-auto"
             >
-              <span>Mulai lagi</span>
-            </button>
+              Berdasarkan batasan durasi, anggaran, dan kriteria rute, belum ada kombinasi tempat yang sesuai di katalog destinasi ini. Silakan sesuaikan preferensi atau coba pilihan lain.
+            </p>
+            <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={handleBack || onStartOver}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm bg-[#F4A261] text-[#0B3B45] min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
+              >
+                <Edit3 size={15} />
+                <span>Ubah preferensi</span>
+              </button>
+              <button
+                type="button"
+                onClick={onStartOver}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-sm border border-white/20 text-[#FBF5E9] hover:bg-white/10 min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
+              >
+                <span>Mulai lagi</span>
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -735,6 +863,7 @@ export default function CreateItineraryPage() {
   const [retry, setRetry] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const errorMessage = typeof error === "string" ? error : error?.message || "";
   const [emptyResult, setEmptyResult] = useState(false);
   const [resultTrip, setResultTrip] = useState(savedSession?.resultTrip || null);
   const [savedResult, setSavedResult] = useState(Boolean(savedSession?.savedResult));
@@ -1075,7 +1204,7 @@ export default function CreateItineraryPage() {
         setTimeout(() => setViewMode("result"), 700);
       }
     } catch (err) {
-      setError(err.message || "Layanan perencana belum bisa dihubungi");
+      setError(err);
     } finally {
       setBusy(false);
     }
@@ -1327,7 +1456,7 @@ export default function CreateItineraryPage() {
                 className="w-full rounded-xl bg-[#F4A261] text-[#0B3B45] px-5 py-3 font-bold disabled:opacity-50">
                 {lookupBusy ? "Mencari tempat..." : "Lanjut pilih kategori"}
               </button>
-              {error && <p role="alert" className="text-sm text-[#FBF5E9]">{error}</p>}
+              {error && <p role="alert" className="text-sm text-[#FBF5E9]">{errorMessage}</p>}
               <p className="text-xs text-[#FBF5E9]/75">Setelah tujuan dipilih, Tripin menyesuaikan tempat wisata dan hotel di area itu.</p>
             </div>
           </motion.main>
@@ -1527,6 +1656,14 @@ export default function CreateItineraryPage() {
                   emptyResult={emptyResult}
                   hasResult={Boolean(resultTrip)}
                   onRetry={() => executePlan(form)}
+                  onBackToReview={() => {
+                    setViewMode("prompt");
+                    setError("");
+                  }}
+                  onEditInput={() => {
+                    setViewMode("prompt");
+                    setError("");
+                  }}
                   onStartOver={performReset}
                   headingRef={headingRef}
                 />
@@ -1575,7 +1712,7 @@ export default function CreateItineraryPage() {
                     role="alert"
                     className="rounded-2xl bg-[#0B4F5C]/90 border border-[#F4A261]/50 px-4 py-3 text-sm text-[#FBF5E9]"
                   >
-                    {error}
+                    {errorMessage}
                   </div>
                 )}
 
@@ -1935,7 +2072,7 @@ export default function CreateItineraryPage() {
                   role="alert"
                   className="rounded-2xl bg-[#0B4F5C]/90 border border-[#F4A261]/50 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-[#FBF5E9]"
                 >
-                  <span>{error}</span>
+                  <span>{errorMessage}</span>
                   {!catalogReady && (
                     <button
                       type="button"

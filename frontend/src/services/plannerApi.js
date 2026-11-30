@@ -19,25 +19,38 @@ export async function api(path, body, signal) {
       signal: controller.signal,
     });
     const data = await res.json();
-    if (!res.ok)
-      throw new Error(
-        [
-          data.error?.message || "Permintaan gagal",
-          ...Object.values(data.error?.fields || {}),
-        ].join("; "),
-      );
+    if (!res.ok) {
+      const message = [
+        data.error?.message || "Permintaan gagal",
+        ...Object.values(data.error?.fields || {}),
+      ].join("; ");
+      const err = new Error(message);
+      err.status = res.status;
+      err.code = data.error?.code;
+      err.fields = data.error?.fields;
+      err.retryable = data.error?.retryable ?? (res.status >= 500);
+      throw err;
+    }
     return data;
   } catch (e) {
-    if (e.name === "AbortError" && timedOut && path.startsWith("/destinations/lookup?"))
-      throw new Error("Pencarian daerah terlalu lama. Nama daerahmu tetap tersimpan; coba lagi beberapa saat.");
-    if (e.name === "AbortError")
-      throw new Error(
-        "Permintaan dibatalkan atau melebihi batas waktu. Coba lagi.",
-      );
-    if (e instanceof TypeError || e instanceof SyntaxError)
-      throw new Error(
-        "Backend belum dapat dihubungi. Jalankan FastAPI dan periksa konfigurasi API.",
-      );
+    if (e.name === "AbortError" && timedOut && path.startsWith("/destinations/lookup?")) {
+      const err = new Error("Pencarian daerah terlalu lama. Nama daerahmu tetap tersimpan; coba lagi beberapa saat.");
+      err.status = 504;
+      err.retryable = true;
+      throw err;
+    }
+    if (e.name === "AbortError") {
+      const err = new Error("Permintaan dibatalkan atau melebihi batas waktu. Coba lagi.");
+      err.status = 504;
+      err.retryable = true;
+      throw err;
+    }
+    if (e instanceof TypeError || e instanceof SyntaxError) {
+      const err = new Error("Backend belum dapat dihubungi. Jalankan FastAPI dan periksa konfigurasi API.");
+      err.status = 503;
+      err.retryable = true;
+      throw err;
+    }
     throw e;
   } finally {
     clearTimeout(timeout);
