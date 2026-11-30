@@ -15,6 +15,69 @@ Versi `main` tersedia di [Tripin](https://tripin-itzfajri4-9425.vercel.app). Fro
 - Simpan itinerary pada browser yang sama; edit, lock, laporkan keterlambatan/penutupan, lalu hitung dan simpan revisi.
 - Peta Leaflet/OpenStreetMap dan tautan urutan rute ke Google Maps. Discovery menampilkan katalog planner dan sampel demo Jabodetabek secara terpisah.
 
+## Alur demo untuk tim (sekitar 8–12 menit)
+
+Gunakan [web produksi dari `main`](https://tripin-itzfajri4-9425.vercel.app). Alur ini dapat dibuka di HP maupun laptop; pembicara tidak perlu menjalankan Docker. Contoh brief lengkap dan parsial di bawah lulus [uji browser HP pada deployment](qa/release/dashboard-brief-browser.json). Periksa ulang tepat sebelum tampil karena katalog, provider eksternal, jaringan, dan jam tempat dapat berubah.
+
+Jika slot hanya **5 menit**, lakukan persiapan singkat, bagian **A**, lalu tunjukkan satu alasan tempat, rincian biaya, dan satu catatan ketidakpastian. Bagian **B–C** adalah perluasan bila waktu dan jaringan memungkinkan.
+
+### Persiapan sebelum giliran tampil
+
+1. Buka web dan periksa `/api/v1/health` pada [alamat kesehatan API](https://tripin-api-itzfajri4-9425.vercel.app/api/v1/health). Keduanya harus dapat dimuat. Pakai browser dan jaringan yang akan digunakan saat demo; siapkan hotspot cadangan.
+2. Buka beranda, **Local Discovery**, dan **My Itineraries** di perangkat demo. Uji tombol search dan satu swipe/scroll. Muat ulang halaman bila perangkat masih menampilkan versi cache lama.
+3. Tentukan kota, tanggal, dan rencana contoh. Tanggal mulai harus di masa depan; jika berangkat hari ini, pilih jam setidaknya 30 menit dari sekarang. Aplikasi dapat menyarankan esok hari setelah pukul 07.00 WIB. Periksa hari tutup dan tarif yang akan disebut melalui tautan sumber pada hasil, terutama jika hari/tanggal berubah.
+4. Siapkan satu pembicara untuk input, satu orang untuk memeriksa fakta tempat/biaya, dan satu orang untuk menangani gangguan jaringan. Jalankan alur sampai hasil di perangkat yang benar sebelum presentasi; jangan memakai itinerary contoh statis sebagai hasil live.
+
+### A. Brief lengkap dari beranda (sekitar 3 menit)
+
+1. Pada kotak **“Mau liburan ke mana?”**, ketik: **`Saya mau ke Semarang 1 hari bersama pasangan, kuliner dan budaya, budget Rp800.000 total`**. Tekan **Susun Perjalanan**.
+2. Brief ini menyebut tujuan, durasi, rombongan, kategori, nominal, dan basis budget. Tripin dapat langsung menyusun rencana; tidak perlu mengisi pertanyaan ulang. Periksa ringkasan yang tampil sebelum menjelaskan hasil. Untuk satu hari, hotel tidak diwajibkan.
+3. Pada hasil, tunjukkan urutan kunjungan, jam berangkat/tiba, jeda makan, perkiraan kembali, biaya yang diketahui, dan peta. Buka **“Mengapa tempat ini dipilih?”** pada satu tempat; sebut kategori, perkiraan jarak, biaya yang diketahui, serta tautan sumber jika ada. Buka **Catatan perjalanan** untuk menunjukkan informasi yang masih berupa perkiraan atau belum terverifikasi.
+4. Tekan **Susun alternatif** sekali. Jelaskan bahwa Tripin mencoba kandidat lain sambil mempertahankan preferensi; hasil berbeda hanya jika kandidat yang cocok masih tersedia. Jangan menjanjikan setiap klik selalu menghasilkan tempat baru.
+
+### B. Brief belum lengkap dan rute dari hotel (sekitar 3–4 menit)
+
+1. Kembali ke beranda atau pilih **Mulai lagi**. Ketik **`Saya mau ke Semarang 3 hari`**, lalu tekan **Susun Perjalanan**. Sistem harus menanyakan kategori, teman perjalanan, dan budget yang belum disebut, bukan meminta seluruh brief diulang.
+2. Contoh pilihan: **Budaya & Sejarah** dan **Kuliner**; **Pasangan**; budget **Rp1.500.000** dengan basis **Total rombongan**. Tunjukkan bahwa **Per orang** mengalikan nominal dengan jumlah orang, sedangkan **Total rombongan** adalah satu batas untuk seluruh grup. Pilih tanggal/jam berangkat yang masih akan datang.
+3. Pada **“Mau diprioritaskan yang mana?”**, pilih salah satu mode pada tabel di bawah. Karena perjalanan lebih dari satu hari, ketik sedikitnya tiga huruf pada **Cari nama hotel**, tunggu kandidat, lalu **tekan nama hotel di daftar** sampai muncul **“Hotel dipilih”**. Mengetik nama saja belum menentukan titik rute. Hotel menjadi titik awal dan akhir, bukan tempat wisata atau reservasi kamar.
+4. Buka **Lengkapi perkiraan harga lainnya** bila ingin memasukkan estimasi makan, kamar per malam, atau kendaraan. Angka ini berasal dari pengguna dan ditandai sebagai estimasi, bukan tarif resmi. Tekan **Susun sekarang**. Jika rencana tidak dapat disusun karena kandidat/constraint, jelaskan konflik yang tampil dan gunakan rute satu hari pada bagian A sebagai cadangan yang sudah diuji.
+
+| Pilihan | Yang diprioritaskan | Cara menjelaskannya |
+| --- | --- | --- |
+| **Terdekat** | Mengurangi perkiraan waktu tempuh antar tempat. | Cocok saat waktu terbatas; waktu tempuh masih heuristik, bukan lalu lintas langsung. |
+| **Hemat** | Mengutamakan biaya yang **diketahui** lebih rendah. | Tempat lebih jauh masih mungkin dipilih; harga yang tidak diketahui tidak dianggap gratis atau pasti murah. |
+| **Seimbang** | Memadukan kategori pilihan dan waktu perjalanan. | Hasil tetap bergantung pada kandidat dan data yang tersedia. |
+
+Kalimat seperti **“yang terdekat”**, **“hemat”**, atau **“seimbang”** pada brief juga dapat dikenali parser. Jika ingin menunjukkan tombol ketiga mode secara langsung, gunakan alur B sebelum menekan **Susun sekarang**. Durasi yang didukung adalah **1–3 hari**.
+
+### C. Setelah hasil muncul (sekitar 2 menit)
+
+1. Untuk 2–3 hari, pindah tab **Hari 1/2/3**. Klik kartu jadwal untuk fokus peta, lalu buka **Buka di Google Maps** bila jaringan tersedia. Tautan itu meneruskan urutan titik; Tripin bukan navigasi langsung.
+2. Tekan **Simpan**. Buka **My Itineraries** pada browser yang sama, cari kota atau nama rencana dengan tombol kaca pembesar, lalu buka rencana. Penyimpanan berlaku di browser/perangkat tersebut; tidak ada akun atau sinkronisasi cloud.
+3. Jika waktu cukup, buka **Ubah jadwal**. Tunjukkan satu perubahan, misalnya melaporkan keterlambatan, tempat tutup, atau mengunci kunjungan, kemudian hitung ulang. Bandingkan perubahan yang tampil. Jika constraint tidak bisa dipenuhi, baca konflik yang ditampilkan; jangan mengatakan Tripin selalu dapat memaksakan rute.
+4. Buka **Local Discovery**: search dapat diklik, halaman bisa di-scroll di HP, dan filter memisahkan **katalog perencana** dari **sampel demo Jabodetabek**. Sampel demo bukan seluruh destinasi Jabodetabek dan belum otomatis bisa dimasukkan ke planner.
+
+### Jika kondisi demo berbeda
+
+| Kondisi | Langkah pembicara |
+| --- | --- |
+| Hanya sebagian brief diisi | Lanjutkan pertanyaan yang muncul: tujuan, kategori, rombongan, durasi, budget/basis, dan hotel bila menginap. Tanggal/jam ditinjau sebelum menyusun rencana. |
+| Kota tidak dikenali dari kalimat | Isi **Cari daerah** dengan nama kota/daerah saja; tunggu hasil lookup. Jika provider gagal, gunakan Semarang atau Yogyakarta yang sudah diuji, tanpa menyebut kota lain pasti tercakup penuh. |
+| Hotel ada di dunia nyata tetapi tidak muncul | Coba nama lebih pendek/ejaan lain, tunggu hasil pencarian, lalu pilih kandidat yang memiliki koordinat. Jika tetap tidak ada, gunakan rute satu hari tanpa hotel; jangan mengklaim titik hotel yang belum terpilih. |
+| Tombol **Susun sekarang** belum aktif | Periksa tujuan sudah ditemukan, budget dan basis terisi, tanggal/jam valid, serta hotel dari daftar sudah dipilih untuk perjalanan lebih dari satu hari. |
+| Budget atau jadwal menimbulkan konflik | Perlihatkan pesan konflik; ubah nominal, basis budget, durasi, tanggal, atau pilihan tempat. Jangan menyembunyikan komponen biaya yang tidak diketahui. |
+| Jam buka, harga, atau ketersediaan kamar tidak diketahui | Buka catatan/sumber; sebut **belum terverifikasi**. Pilih contoh lain jika fakta itu penting untuk narasi. Jangan menyebut hotel sudah dipesan. |
+| Alternatif serupa atau kandidat habis | Jelaskan keterbatasan katalog/kategori; ubah kategori atau kota. Jangan mengulang tombol sambil menjanjikan variasi tanpa data. |
+| Peta/Google Maps tidak termuat | Lanjutkan narasi dari rundown dan daftar tempat. Tautan peta dan tile perlu internet; waktu tempuh dalam rundown tetap perkiraan. |
+| API/provider mengembalikan error atau jaringan putus | Cek kesehatan API, coba muat ulang sekali, lalu pindah ke jaringan cadangan. Bila masih gagal, tampilkan bukti hasil uji tersimpan di `qa/release/` dan jelaskan bahwa live generation sedang tidak tersedia; jangan menyajikan contoh statis sebagai hasil permintaan baru. |
+| Rencana tersimpan tidak terlihat di perangkat lain | Buka browser/perangkat asal. Trip tamu disimpan lokal; mode privat atau penghapusan data browser dapat menghilangkannya. |
+
+### Kalimat penutup yang akurat
+
+“Tripin membantu menyusun rundown 1–3 hari dari tujuan, minat, rombongan, budget, dan hotel pilihan. Sistem memberi alasan rekomendasi serta menandai data yang belum pasti. Waktu tempuh, tarif yang belum bersumber, dan ketersediaan tempat tetap perlu dicek sebelum berangkat.”
+
+Parser dan pemeringkatan saat ini berbasis aturan/constraint, **bukan model AI yang telah dilatih**. Katalog nasional berisi kandidat tempat, tetapi tidak menjamin seluruh tempat Indonesia, tarif live, atau jam buka terverifikasi. Jangan mengklaim penghematan atau dampak ekonomi lokal yang belum diukur. Sebelum menutup demo, catat hasil uji HP fisik, pengecekan data untuk tanggal perjalanan, dan dua rehearsal tim pada [GitHub Project](https://github.com/users/muhfajri24/projects/1).
+
 ## Menjalankan secara lokal
 
 Persyaratan: Python 3.11+, Node.js dan npm. Perintah berikut memakai PowerShell dari root repo. Gunakan dua terminal.
