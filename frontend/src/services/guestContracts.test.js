@@ -102,6 +102,35 @@ test("Maps keeps 4 named stops in 1 link using Place Name + City and skips dummy
   expect(u.searchParams.get("waypoints").split("|")).toHaveLength(2);
   expect(parseBudgetInput("8000.000")).toBe(8000000);
 });
+test("Maps omits synthetic city centroid origin when only 1 stop is recommended without lodging", () => {
+  const places = [
+    {
+      id: "osm-node-1",
+      name: "Jumbo Seafood",
+      address: "Putri Hijau, Medan",
+      coordinates: { lat: 3.5953059, lng: 98.6762214 },
+    },
+  ];
+  const day = {
+    startAnchor: { lat: 3.5894617, lng: 98.6741623 },
+    endAnchor: { lat: 3.5894617, lng: 98.6741623 },
+    stops: [{ placeId: "osm-node-1" }],
+  };
+  const links = navigationLinks(day, places, { hasLodging: false, destinationName: "Medan" });
+  expect(links).toHaveLength(1);
+  const u = new URL(links[0]);
+  expect(u.searchParams.get("origin")).toBeNull();
+  expect(u.searchParams.get("destination")).toBe("Jumbo Seafood, Medan");
+  expect(u.searchParams.get("travelmode")).toBe("driving");
+});
+test("Maps returns empty list when day has 0 stops without lodging", () => {
+  const day = {
+    startAnchor: { lat: 3.5894617, lng: 98.6741623 },
+    endAnchor: { lat: 3.5894617, lng: 98.6741623 },
+    stops: [],
+  };
+  expect(navigationLinks(day, [], { hasLodging: false, destinationName: "Medan" })).toEqual([]);
+});
 test("Maps rejects missing coordinates", () => {
   expect(() =>
     navigationLinks(

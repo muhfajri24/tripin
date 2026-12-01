@@ -26,8 +26,8 @@ import MapView from "./MapView";
 import { Notice, rupiah } from "./GuestUI";
 import {
   cleanPlaceAddress,
-  formatPlaceQuery,
   navigationLinks,
+  stopDirectionLink,
 } from "../services/googleMapsService";
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -712,9 +712,7 @@ export default function TripView({
                           </p>
                           {place?.coordinates && (
                             <a
-                              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                                formatPlaceQuery(place, destName) || `${place.coordinates.lat},${place.coordinates.lng}`,
-                              )}${place.googlePlaceId ? `&destination_place_id=${encodeURIComponent(place.googlePlaceId)}` : ""}&travelmode=driving`}
+                              href={stopDirectionLink(place, destName)}
                               target="_blank"
                               rel="noreferrer"
                               onClick={(e) => e.stopPropagation()}

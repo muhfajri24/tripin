@@ -38,6 +38,26 @@ function pointToken(point) {
   return pair(point.coords);
 }
 
+/**
+ * Builds a single-destination Google Maps directions URL without injecting a synthetic origin.
+ */
+export function stopDirectionLink(place, destinationName = "") {
+  if (!place) return "";
+  const destination =
+    formatPlaceQuery(place, destinationName) ||
+    (valid(place.coordinates) ? pair(place.coordinates) : "");
+  if (!destination) return "";
+  const params = new URLSearchParams({
+    api: "1",
+    destination,
+    travelmode: "driving",
+  });
+  if (place.googlePlaceId) {
+    params.set("destination_place_id", place.googlePlaceId);
+  }
+  return `https://www.google.com/maps/dir/?${params}`;
+}
+
 export function navigationLinks(day, places, options = {}) {
   const byId = Object.fromEntries(places.map((p) => [p.id, p]));
   const destinationName = options.destinationName || "";
@@ -46,6 +66,7 @@ export function navigationLinks(day, places, options = {}) {
   const stopPoints = day.stops.map((s) => {
     const place = byId[s.placeId];
     return {
+      place,
       coords: place?.coordinates,
       query: place ? formatPlaceQuery(place, destinationName) : "",
     };
@@ -60,6 +81,17 @@ export function navigationLinks(day, places, options = {}) {
     throw new Error("Koordinat rute belum lengkap.");
   }
 
+  if (!hasLodging && stopPoints.length === 0) {
+    return [];
+  }
+
+  if (!hasLodging && stopPoints.length === 1) {
+    // Avoid injecting a synthetic city-centroid origin (which reverse-geocodes to an unrecommended landmark)
+    const url = stopDirectionLink(stopPoints[0].place, destinationName);
+    if (!url || url.length > 2048) throw new Error("URL navigasi terlalu panjang.");
+    return [url];
+  }
+
   let routePoints;
   if (hasLodging) {
     const lodgingQuery = formatPlaceQuery(options.lodgingPlace, destinationName);
@@ -68,17 +100,9 @@ export function navigationLinks(day, places, options = {}) {
       ...stopPoints,
       { coords: day.endAnchor, query: lodgingQuery },
     ];
-  } else if (stopPoints.length >= 2) {
+  } else {
     // Route directly between real stops rather than injecting synthetic city centroid anchors
     routePoints = stopPoints;
-  } else {
-    routePoints = [
-      { coords: day.startAnchor, query: "" },
-      ...stopPoints,
-    ];
-    if (stopPoints.length === 0) {
-      routePoints.push({ coords: day.endAnchor, query: "" });
-    }
   }
 
   const maxSpan = options.maxWaypoints ? options.maxWaypoints + 1 : 9;
