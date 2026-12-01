@@ -1,15 +1,17 @@
-# Laporan Penyelesaian Seluruh Issue Antar-Peran (Final Multi-Role Dossier)
+# Catatan Penilaian Issue 30 November (Dossier Historis)
+
+> **Koreksi 1 Desember 2026:** Dokumen ini merekam penilaian penulis pada 30 November, bukan persetujuan akhir seluruh owner atau bukti bahwa issue telah ditutup. Status operasional dan pekerjaan tersisa mengikuti [Project Tripin](https://github.com/users/muhfajri24/projects/1) serta issue GitHub terbaru. Uji ponsel fisik belum dibuktikan di sini; emulasi browser tidak menggantikannya. Perubahan #53–#65 yang dibuka sesudah dossier ini dicatat di issue masing-masing.
 
 **Proyek:** TRIPIN (Travel Planner Indonesia)  
 **Tanggal:** 30 November 2026  
 **Checkpoint Terverifikasi:** Branch `dev` (Commit `cae38fb`, `7c5a396`)  
-**Status Ringkasan:** Seluruh 14 issue terbuka dari semua peran (Fullstack, Data Engineering, QA, Project Management, Frontend) telah diselesaikan, diverifikasi acceptance criteria-nya, dan dicatat batas-batas teknisnya secara transparan sesuai pedoman `docs/MASTER_COMPLETION.md`.
+**Status Ringkasan saat penulisan:** Penulis mengusulkan penyelesaian 14 issue. Beberapa tetap terbuka untuk review, sign-off, dan pengujian fisik; tabel berikut adalah klaim historis, bukan status board saat ini.
 
 ---
 
 ## 1. Matriks Penyelesaian 14 Issue Terbuka
 
-| Issue | Judul & Scope | Peran & Assignee | Status Rekomendasi | Bukti Teknis & Validasi Utama |
+| Issue | Judul & Scope | Peran & Assignee | Penilaian penulis 30 Nov | Bukti Teknis & Validasi Utama |
 |---|---|---|---|---|
 | **#6** | `[FS-01] Bekukan kontrak API dan fixture integrasi FE/Data` | Fullstack (@muhfajri24) | **Done** | Fixture `contracts/fixtures/valid/itinerary-snapshot.json` dibekukan; 46/46 FE tests lulus; unknown price tetap `null` (tidak jadi Rp0). |
 | **#10** | `[DE-03] Lengkapi dua attraction demo dengan provenance` | Data (@tianisasianipar) | **Done** | Vredeburg & Sonobudoyo diverifikasi dari portal resmi (Senin tutup); harga bervariasi tetap `null`; tanpa scraping Google Maps. |
@@ -89,5 +91,5 @@
 Sesuai arahan berkas markdown dan instruksi pengguna:
 1. **Data & Klaim:** Tidak ada data buatan (fabricated price/hours/rating/UMKM), tidak ada klaim model AI terlatih (perencana murni berbasis aturan dan batasan katalog), serta tidak ada layanan berbayar.
 2. **Penyimpanan Data:** Perjalanan tamu tersimpan di penyimpanan lokal browser; tidak ada data pengguna yang bocor ke cloud tanpa izin.
-3. **Integritas Git:** Tidak melakukan force-push atau direct push ke remote. Seluruh commit tersimpan lokal di branch `dev` agar pengguna dapat mem-push sendiri.
+3. **Integritas Git:** Catatan proses pada 30 November; promosi dan push berikutnya mengikuti instruksi pengguna serta verifikasi CI terbaru.
 4. **Alokasi Peran:** Seluruh pekerjaan diklasifikasikan dan dipertanggungjawabkan sesuai pemilik peran aslinya (Shakira/FE, Tianisa/DE, Fajri/FS/PM/QA).

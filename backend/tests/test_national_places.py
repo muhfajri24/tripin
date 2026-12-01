@@ -248,3 +248,52 @@ def test_national_nature_and_history_tags_become_attractions():
         )
         assert place.kind == "attraction"
         assert category in place.categories
+
+
+def test_osm_weekly_hours_are_parsed_without_inventing_unknown_rules():
+    parse = national_places._opening_windows
+    assert len(parse("Mo-Su 08:00-17:00")) == 7
+    assert {w["weekday"] for w in parse("Tu-Su 09:00-16:00; Mo off")} == set(
+        range(1, 7)
+    )
+    assert len(parse("24/7")) == 7
+    assert parse("Mo-Fr 22:00-02:00") is None
+    assert parse("Mo-Fr 09:00-17:00; PH off") is None
+    assert parse("") is None
+
+
+def test_national_convert_hours_staycation_and_indonesian_address():
+    destination_id = "osm--691750_10761910"
+    base = {"type": "node", "id": 199, "lat": -6.9175, "lon": 107.6191}
+    spa = national_places._convert(
+        {
+            **base,
+            "tags": {
+                "name": "Spa Contoh",
+                "amenity": "spa",
+                "opening_hours": "Tu-Su 09:00-16:00; Mo off",
+                "addr:street": "Jalan Contoh",
+                "addr:village": "Cicendo",
+                "addr:district": "Bandung",
+                "addr:postcode": "40171",
+            },
+        },
+        destination_id,
+    )
+    assert spa.kind == "attraction"
+    assert spa.categories == ["staycation"]
+    assert spa.openingEvidence.status == "estimated"
+    assert all(window.weekday != 0 for window in spa.openingWindows)
+    assert spa.address == "Jalan Contoh, Cicendo, Bandung, 40171"
+    for tag in ({"tourism": "chalet"}, {"tourism": "villa"}, {"tourism": "resort"}):
+        hotel = national_places._convert(
+            {**base, "tags": {"name": "Menginap", **tag}}, destination_id
+        )
+        assert hotel.kind == "lodging"
+        assert "staycation" in hotel.categories
+    bath = national_places._convert(
+        {**base, "tags": {"name": "Pemandian", "amenity": "public_bath"}},
+        destination_id,
+    )
+    assert bath.kind == "attraction"
+    assert "staycation" in bath.categories
