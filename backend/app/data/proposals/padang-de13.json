@@ -1,0 +1,2261 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "padang-de13-v0_1_0",
+  "destinationId": "osm--92476_10036326",
+  "places": [
+    {
+      "id": "osm-way-1124471596",
+      "name": "Museum Rumah Kelahiran Bagindo Aziz Chan",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9558014,
+        "lng": 100.3639484
+      },
+      "address": "Jl. Alang Laweh No. 7, Alang Laweh, Padang Selatan, Kota Padang, Sumatera Barat 25133",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://padang.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1124471596",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1124471596",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-123658823",
+      "name": "Museum Bank Indonesia Padang",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.964448,
+        "lng": 100.3582427
+      },
+      "address": "Jl. Batang Arau No. 23, Berok Nipah, Padang Barat, Kota Padang, Sumatera Barat 25119",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "08:30",
+          "closes": "15:30"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:30",
+          "closes": "15:30"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:30",
+          "closes": "15:30"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:30",
+          "closes": "15:30"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:30",
+          "closes": "15:30"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:30",
+          "closes": "15:30"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://www.bi.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://www.bi.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/123658823",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/123658823",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-1110778162",
+      "name": "Benteng Jepang Gunung Pangilun",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9156098,
+        "lng": 100.3642224
+      },
+      "address": "Jl. Gajah Mada, Gunung Pangilun, Padang Utara, Kota Padang, Sumatera Barat 25137",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://disbud.sumbarprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://disbud.sumbarprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1110778162",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1110778162",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-149209729",
+      "name": "Kebudyaan Sumatera Barat",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.948153,
+        "lng": 100.3556496
+      },
+      "address": "Jl. Diponegoro No. 31, Belakang Tangsi, Padang Barat, Kota Padang, Sumatera Barat 25118",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "21:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://disbud.sumbarprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://disbud.sumbarprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/149209729",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/149209729",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-6944680697",
+      "name": "Jembatan Siti Nurbaya",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9651825,
+        "lng": 100.3589268
+      },
+      "address": "Jl. Batang Arau, Seberang Padang, Padang Selatan, Kota Padang, Sumatera Barat 25216",
+      "categories": [
+        "nature",
+        "attraction",
+        "culture"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 1,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 2,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 3,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 4,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 5,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 6,
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://padang.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/6944680697",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/6944680697",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-141598314",
+      "name": "Gedung Joang 45",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9579432,
+        "lng": 100.3536926
+      },
+      "address": "Jl. Samudera No. 8, Belakang Tangsi, Padang Barat, Kota Padang, Sumatera Barat 25118",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://padang.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/141598314",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/141598314",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-123779794",
+      "name": "Masjid Raya Ganting",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9545252,
+        "lng": 100.3694525
+      },
+      "address": "Jl. Ganting No. 10, Ganting Parak Gadang, Padang Timur, Kota Padang, Sumatera Barat 25123",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "04:30",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 1,
+          "opens": "04:30",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 2,
+          "opens": "04:30",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 3,
+          "opens": "04:30",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 4,
+          "opens": "04:30",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 5,
+          "opens": "04:30",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 6,
+          "opens": "04:30",
+          "closes": "21:30"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://padang.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/123779794",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/123779794",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-13368679796",
+      "name": "Pecinan Kota Padang",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9616639,
+        "lng": 100.36296
+      },
+      "address": "Jl. Pondok, Kampung Pondok, Padang Barat, Kota Padang, Sumatera Barat 25119",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.padang.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/13368679796",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/13368679796",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-1110669025",
+      "name": "Monumen Kapal",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9667631,
+        "lng": 100.3570156
+      },
+      "address": "Jl. Batang Arau, Berok Nipah, Padang Barat, Kota Padang, Sumatera Barat 25119",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "18:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://padang.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1110669025",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1110669025",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-1144612201",
+      "name": "Museum Adityawarman",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9550165,
+        "lng": 100.3558608
+      },
+      "address": "Jl. Diponegoro No. 10, Belakang Tangsi, Padang Barat, Kota Padang, Sumatera Barat 25118",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 5000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://disbud.sumbarprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://disbud.sumbarprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1144612201",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1144612201",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-pantai-padang-taplau",
+      "name": "Pantai Padang (Taplau)",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9315,
+        "lng": 100.351
+      },
+      "address": "Jl. Samudera, Purus, Padang Barat, Kota Padang, Sumatera Barat 25115",
+      "categories": [
+        "beach",
+        "nature",
+        "staycation"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.padang.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-pantai-air-manis",
+      "name": "Pantai Air Manis & Batu Malin Kundang",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9906,
+        "lng": 100.3607
+      },
+      "address": "Kel. Air Manis, Kec. Padang Selatan, Kota Padang, Sumatera Barat 25218",
+      "categories": [
+        "beach",
+        "nature",
+        "culture"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "17:30"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 10000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.padang.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-pantai-nirwana-padang",
+      "name": "Pantai Nirwana Padang",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -1.0169,
+        "lng": 100.3863
+      },
+      "address": "Jl. Raya Padang-Painan KM 14, Teluk Bayur, Padang Selatan, Kota Padang, Sumatera Barat 25217",
+      "categories": [
+        "beach",
+        "nature",
+        "staycation"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "18:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-pantai-pasir-jambak",
+      "name": "Pantai Pasir Jambak",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.8195,
+        "lng": 100.3237
+      },
+      "address": "Pasie Nan Tigo, Koto Tangah, Kota Padang, Sumatera Barat 25171",
+      "categories": [
+        "beach",
+        "nature"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "18:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-gunung-padang",
+      "name": "Taman Wisata Gunung Padang",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9679,
+        "lng": 100.3526
+      },
+      "address": "Jl. Batang Arau, Kampung Sebelah, Padang Selatan, Kota Padang, Sumatera Barat 25216",
+      "categories": [
+        "nature",
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-bukit-nobita-padang",
+      "name": "Bukit Nobita Padang",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9587,
+        "lng": 100.409
+      },
+      "address": "Kampung Jua Nan XX, Lubuk Begalung, Kota Padang, Sumatera Barat 25225",
+      "categories": [
+        "nature",
+        "staycation",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-masjid-raya-sumbar",
+      "name": "Masjid Raya Syekh Ahmad Khatib Al-Minangkabawi",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9242,
+        "lng": 100.3624
+      },
+      "address": "Jl. Khatib Sulaiman, Alai Parak Kopi, Padang Utara, Kota Padang, Sumatera Barat 25139",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "04:30",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "04:30",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "04:30",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "04:30",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "04:30",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "04:30",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "04:30",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://sumbarprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://sumbarprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-muaro-lasak-merpati",
+      "name": "Taman Muaro Lasak & Monumen Merpati Perdamaian",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9281,
+        "lng": 100.3496
+      },
+      "address": "Jl. Samudera, Rimbo Kaluang, Padang Barat, Kota Padang, Sumatera Barat 25111",
+      "categories": [
+        "staycation",
+        "beach",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://padang.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-rm-lamun-ombak",
+      "name": "Rumah Makan Lamun Ombak",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9163,
+        "lng": 100.3605
+      },
+      "address": "Jl. Khatib Sulaiman No. 99, Ulak Karang Selatan, Padang Utara, Kota Padang, Sumatera Barat 25134",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-rm-pagi-sore-pondok",
+      "name": "Rumah Makan Pagi Sore Pondok",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9596,
+        "lng": 100.3612
+      },
+      "address": "Jl. Pondok No. 143, Kampung Pondok, Padang Barat, Kota Padang, Sumatera Barat 25119",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "21:30"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-soto-garuda-padang",
+      "name": "Soto Garuda Padang",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.951,
+        "lng": 100.3624
+      },
+      "address": "Jl. S. Parman No. 110, Lolong Belanti, Padang Utara, Kota Padang, Sumatera Barat 25136",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:30",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:30",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:30",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:30",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:30",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:30",
+          "closes": "21:30"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:30",
+          "closes": "21:30"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-martabak-kubang-hayuda",
+      "name": "Martabak Kubang Hayuda",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9557,
+        "lng": 100.3592
+      },
+      "address": "Jl. Prof. M. Yamin SH No. 138B, Belakang Olo, Padang Barat, Kota Padang, Sumatera Barat 25116",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "11:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "11:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "11:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "11:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "11:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "11:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "11:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-padang-es-durian-iko-gantinyo",
+      "name": "Es Durian Iko Gantinyo",
+      "destinationId": "osm--92476_10036326",
+      "coordinates": {
+        "lat": -0.9594,
+        "lng": 100.3609
+      },
+      "address": "Jl. Pulau Karam No. 109, Kampung Pondok, Padang Selatan, Kota Padang, Sumatera Barat 25119",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "10:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.padang.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    }
+  ]
+}

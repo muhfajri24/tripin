@@ -15,7 +15,7 @@ def quality_errors(raw):
     dataset = PilotDataset.model_validate(raw)
     errors = []
     for p in dataset.places:
-        if p.coordinates is not None and not scope(p.coordinates):
+        if p.coordinates is not None and not scope(p.coordinates, p.destinationId):
             errors.append(f"{p.id}: coordinates outside pilot bounds")
         allowed_basis = {"room_night"} if p.kind == "lodging" else {"person", "group"}
         if any(price.basis not in allowed_basis for price in p.prices):
