@@ -42,7 +42,9 @@ def _parse_dates(q: str):
     if iso_matches:
         try:
             start_d = date.fromisoformat(iso_matches[0])
-            end_d = date.fromisoformat(iso_matches[1]) if len(iso_matches) >= 2 else None
+            end_d = (
+                date.fromisoformat(iso_matches[1]) if len(iso_matches) >= 2 else None
+            )
             if end_d and end_d >= start_d:
                 return start_d, end_d, None
             return start_d, None, None
@@ -290,9 +292,18 @@ def parse_brief(text: str):
     )
 
     for pattern, objective in [
-        (r"\b(?:budget[\s-]*friendly|hemat|murah|ekonomis|terjangkau|affordable|irit)\b", "budget"),
-        (r"\b(?:time[\s-]*efficient|terdekat|dekat|efisien|singkat|cepat)\b", "travel_time"),
-        (r"\b(?:explore[\s-]*more|explore|eksplorasi|keliling|lengkap|banyak\s+tempat)\b", "explore"),
+        (
+            r"\b(?:budget[\s-]*friendly|hemat|murah|ekonomis|terjangkau|affordable|irit)\b",
+            "budget",
+        ),
+        (
+            r"\b(?:time[\s-]*efficient|terdekat|dekat|efisien|singkat|cepat)\b",
+            "travel_time",
+        ),
+        (
+            r"\b(?:explore[\s-]*more|explore|eksplorasi|keliling|lengkap|banyak\s+tempat)\b",
+            "explore",
+        ),
         (r"\b(?:seimbang|balance|balanced)\b", "balanced"),
     ]:
         if re.search(pattern, interest_text):

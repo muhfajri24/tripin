@@ -157,7 +157,14 @@ def ledger_for(req, stops, places, lodging):
 
 
 def schedule(
-    req, repo, orders, frozen=None, previous=None, disruption=None, locks=None
+    req,
+    repo,
+    orders,
+    frozen=None,
+    previous=None,
+    disruption=None,
+    locks=None,
+    catalog=None,
 ):
     frozen = frozen or {}
     locks = locks or {}
@@ -187,7 +194,11 @@ def schedule(
             )
             if closure not in state.closures:
                 state.closures.append(closure)
-    places = {p.id: p for p in repo.list_places(req.destinationId)}
+    places = (
+        catalog
+        if catalog is not None
+        else {p.id: p for p in repo.list_places(req.destinationId)}
+    )
     lodging = places.get(req.lodging.placeId) if req.lodging else None
     if req.lodging and (
         not lodging
@@ -205,7 +216,11 @@ def schedule(
     all_stops = []
     for i, w in enumerate(req.dayWindows):
         start = req.arrivalAnchor if (i == 0 or not lodging) else lodging.coordinates
-        end = req.departureAnchor if (i == req.days - 1 or not lodging) else lodging.coordinates
+        end = (
+            req.departureAnchor
+            if (i == req.days - 1 or not lodging)
+            else lodging.coordinates
+        )
         now = at(w.date, w.start)
         deadline = at(w.date, w.end)
         if i == 0 and req.lodging and req.lodging.checkInAt:
@@ -431,8 +446,14 @@ def validate_schedule(itinerary, repo):
     ):
         errors.append("ANCHOR_SCOPE")
     for i, day in enumerate(itinerary.days):
-        expected_start = req.arrivalAnchor if (i == 0 or not lodging) else lodging.coordinates
-        expected_end = req.departureAnchor if (i == req.days - 1 or not lodging) else lodging.coordinates
+        expected_start = (
+            req.arrivalAnchor if (i == 0 or not lodging) else lodging.coordinates
+        )
+        expected_end = (
+            req.departureAnchor
+            if (i == req.days - 1 or not lodging)
+            else lodging.coordinates
+        )
         if day.startAnchor != expected_start or day.endAnchor != expected_end:
             errors.append("ANCHOR_MISMATCH")
         cursor = at(day.date, req.dayWindows[i].start)
@@ -650,8 +671,12 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
             + [s.placeId for s in old if locks.get(s.placeId, s.lock).type != "none"]
         )
     )
+    catalog_places = repo.list_places(req.destinationId)
+    catalog = {p.id: p for p in catalog_places}
     try:
-        result = schedule(req, repo, orders, frozen, previous, disruption, locks)
+        result = schedule(
+            req, repo, orders, frozen, previous, disruption, locks, catalog
+        )
     except Conflict as exc:
         return None, [str(exc)]
     if disruption and disruption.disruption.type == "edit":
@@ -662,7 +687,9 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
             if pid not in frozen_ids:
                 orders[mapping.get(pid, 0)].append(pid)
         try:
-            result = schedule(req, repo, orders, frozen, previous, disruption, locks)
+            result = schedule(
+                req, repo, orders, frozen, previous, disruption, locks, catalog
+            )
             itinerary = Itinerary.model_validate(result)
             errors = validate_schedule(itinerary, repo)
             return (None, errors) if errors else (itinerary, [])
@@ -671,7 +698,7 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
     effective_interests = set(req.interests)
     if "staycation" in effective_interests:
         effective_interests |= {"staycation", "nature", "food", "beach", "culture"}
-    candidates = repo.list_places(req.destinationId)
+    candidates = catalog_places
     candidates = [
         p
         for p in candidates
@@ -684,7 +711,9 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
 
     def score(p):
         relevance = 10 * len(set(p.categories) & effective_interests)
-        if p.kind == "food" and ("food" in req.interests or "staycation" in req.interests):
+        if p.kind == "food" and (
+            "food" in req.interests or "staycation" in req.interests
+        ):
             relevance += 6
         if _LANDMARK_BONUS.search(p.name.casefold()):
             relevance += 5
@@ -728,7 +757,7 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
     candidates = sorted(valid_candidates, key=score)
     if selection is None:
         candidates = _interleave_by_category(candidates, effective_interests)
-    pending = [repo.get_place(x) for x in required if x not in frozen_ids]
+    pending = [catalog.get(x) for x in required if x not in frozen_ids]
     if any(x is None for x in pending):
         return None, ["Mandatory place tidak ditemukan"]
     pending += (
@@ -741,7 +770,7 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
         ]
         if selection is None
         else [
-            repo.get_place(pid)
+            catalog.get(pid)
             for pid in selection
             if pid not in required and pid not in frozen_ids
         ]
@@ -765,7 +794,7 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
                 trial[i].insert(position, p.id)
                 try:
                     value = schedule(
-                        req, repo, trial, frozen, previous, disruption, locks
+                        req, repo, trial, frozen, previous, disruption, locks, catalog
                     )
                     # Fit period preference, then balance day density; distance is a soft objective.
                     stop = next(

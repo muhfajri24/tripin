@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from urllib.parse import parse_qs
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.config import Settings
@@ -24,6 +25,8 @@ def test_indonesian_lookup_catalog_and_plan(monkeypatch):
                     "lat": "-6.91750",
                     "lon": "107.61910",
                     "name": "Bandung",
+                    "category": "boundary",
+                    "type": "administrative",
                     "address": {"country_code": "id"},
                 }
             ]
@@ -105,7 +108,13 @@ def test_lookup_rejects_non_indonesian_result(monkeypatch):
         national_places,
         "_json_request",
         lambda *args, **kwargs: [
-            {"lat": "1", "lon": "103", "address": {"country_code": "sg"}}
+            {
+                "lat": "1",
+                "lon": "103",
+                "category": "place",
+                "type": "city",
+                "address": {"country_code": "sg"},
+            }
         ],
     )
     wrapped = create_app(Settings(_env_file=None))
@@ -118,6 +127,75 @@ def test_lookup_rejects_non_indonesian_result(monkeypatch):
     assert response.json()["error"]["code"] == "DESTINATION_NOT_FOUND"
 
 
+def test_lookup_rejects_foreign_city_and_indonesian_shop_name(monkeypatch):
+    calls = []
+
+    def source(url, data=None, timeout=12):
+        calls.append((url, timeout))
+        if "Paris" in url:
+            return [
+                {
+                    "lat": "48.85",
+                    "lon": "2.35",
+                    "name": "Paris",
+                    "category": "boundary",
+                    "type": "administrative",
+                    "address": {"country_code": "fr"},
+                }
+            ]
+        return [
+            {
+                "lat": "-6.9",
+                "lon": "107.6",
+                "name": "Tokyo",
+                "category": "shop",
+                "type": "watches",
+                "address": {"country_code": "id"},
+            }
+        ]
+
+    monkeypatch.setattr(national_places, "_json_request", source)
+    repo = national_places.NationalPlaceRepository(
+        LocalPlaceRepository(), use_seed=False
+    )
+    for name in ("Paris", "Tokyo"):
+        with pytest.raises(national_places.DestinationNotFound):
+            repo.lookup(name)
+    assert len(calls) == 2
+    assert all("countrycodes" not in url and timeout == 5 for url, timeout in calls)
+
+
+def test_dynamic_lookup_bounds_overpass_requests_and_fails_closed(monkeypatch):
+    timeouts = []
+
+    def source(url, data=None, timeout=12):
+        if "nominatim" in url:
+            return [
+                {
+                    "lat": "-7.15389",
+                    "lon": "112.65611",
+                    "name": "Gresik",
+                    "category": "boundary",
+                    "type": "administrative",
+                    "address": {"country_code": "id"},
+                }
+            ]
+        timeouts.append(timeout)
+        raise national_places.NationalCatalogError("Overpass unavailable")
+
+    monkeypatch.setattr(national_places, "_json_request", source)
+    repo = national_places.NationalPlaceRepository(
+        LocalPlaceRepository(), use_seed=False
+    )
+    with pytest.raises(national_places.NationalCatalogError):
+        repo.lookup("Gresik")
+    assert len(timeouts) == len(national_places.OVERPASS)
+    assert all(0 < timeout <= national_places.OVERPASS_TIMEOUT for timeout in timeouts)
+    with pytest.raises(national_places.NationalCatalogError):
+        repo.lookup("Gresik")
+    assert len(timeouts) == len(national_places.OVERPASS)
+
+
 def test_named_hotel_search_extends_catalog_for_planner(monkeypatch):
     def source(url, data=None, timeout=12):
         if "nominatim" in url:
@@ -126,6 +204,8 @@ def test_named_hotel_search_extends_catalog_for_planner(monkeypatch):
                     "lat": "-6.9175",
                     "lon": "107.6191",
                     "name": "Bandung",
+                    "category": "boundary",
+                    "type": "administrative",
                     "address": {"country_code": "id"},
                 }
             ]
