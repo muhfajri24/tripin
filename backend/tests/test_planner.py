@@ -5,10 +5,11 @@ from datetime import timedelta
 import pytest
 from fastapi.testclient import TestClient
 from app.models import Place, TravelRequest, ReplanRequest
-from app.models.contracts import StopLock
+from app.models.contracts import OpeningWindow, StopLock
 from app.domain.parser import parse_brief
 from app.domain.planner import generate, replan, validate_schedule
 from app.repositories.places import LocalPlaceRepository
+from app.repositories.national_places import _opening_windows
 from app.main import create_app
 from app.config import Settings
 
@@ -205,6 +206,35 @@ def test_opening_and_mandatory():
     req = request()
     req.mustVisitPlaceIds = ["place-0"]
     assert generate(req, repo)[0] is None
+
+
+def test_osm_closed_weekday_blocks_mandatory_stop():
+    repo = Repo()
+    repo.items[0].openingWindows = [
+        OpeningWindow.model_validate(window)
+        for window in _opening_windows("Tu-Su 09:00-16:00; Mo off")
+    ]
+    req = request()
+    req.mustVisitPlaceIds = ["place-0"]
+    assert generate(req, repo)[0] is not None  # Fixture starts on Tuesday.
+    req.startDate = "2026-11-30"
+    req.dayWindows[0].date = "2026-11-30"
+    assert generate(req, repo)[0] is None  # Monday closure is explicit.
+
+
+def test_staycation_activity_is_routable_but_lodging_is_an_anchor():
+    repo = Repo()
+    repo.items[1].categories = ["staycation"]
+    repo.items[-1].categories = ["lodging", "staycation"]
+    req = request()
+    req.interests = ["staycation"]
+    itinerary, errors = generate(req, repo)
+    assert not errors
+    assert itinerary is not None
+    assert any(
+        stop.placeId == "place-1" for day in itinerary.days for stop in day.stops
+    )
+    assert all(stop.placeId != "hotel" for day in itinerary.days for stop in day.stops)
 
 
 def test_scope_and_missing_place():

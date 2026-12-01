@@ -96,6 +96,52 @@ def _estimated(ref):
     }
 
 
+_OSM_DAYS = {day: i for i, day in enumerate(("Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"))}
+_HOURS_RULE = re.compile(
+    r"(?:(Mo|Tu|We|Th|Fr|Sa|Su)(?:-(Mo|Tu|We|Th|Fr|Sa|Su))?\s+)?"
+    r"(off|closed|(?:[01]\d|2[0-3]):[0-5]\d-(?:[01]\d|2[0-3]):[0-5]\d)",
+    re.I,
+)
+
+
+def _opening_windows(raw):
+    """Parse only complete, simple weekly OSM hours; unknown syntax stays unknown."""
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    if raw.strip() == "24/7":
+        return [
+            {"weekday": day, "opens": "00:00", "closes": "23:59"} for day in range(7)
+        ]
+    windows = []
+    for rule in raw.split(";"):
+        rule = rule.strip()
+        match = _HOURS_RULE.fullmatch(rule)
+        if not match:
+            return None
+        first, last, hours = match.groups()
+        if not first:
+            return None
+        start = _OSM_DAYS[first.title()]
+        end = _OSM_DAYS[last.title()] if last else start
+        days = []
+        day = start
+        while True:
+            days.append(day)
+            if day == end:
+                break
+            day = (day + 1) % 7
+        if hours.lower() in {"off", "closed"}:
+            windows = [window for window in windows if window["weekday"] not in days]
+            continue
+        opens, closes = hours.split("-")
+        if opens >= closes:
+            return None  # Overnight rules need a separate date-aware representation.
+        windows.extend(
+            {"weekday": weekday, "opens": opens, "closes": closes} for weekday in days
+        )
+    return windows or []
+
+
 def _convert(element, destination_id):
     tags = element.get("tags") or {}
     name = tags.get("name")
@@ -112,10 +158,25 @@ def _convert(element, destination_id):
     natural = tags.get("natural", "")
     historic = tags.get("historic", "")
     leisure = tags.get("leisure", "")
-    if tourism in {"hotel", "guest_house", "hostel", "motel"}:
-        kind, categories, duration, basis = "lodging", ["lodging"], 1, "room_night"
+    if tourism in {
+        "hotel",
+        "guest_house",
+        "hostel",
+        "motel",
+        "chalet",
+        "resort",
+        "villa",
+    }:
+        categories = (
+            ["lodging", "staycation"]
+            if tourism in {"chalet", "resort", "villa"}
+            else ["lodging"]
+        )
+        kind, duration, basis = "lodging", 1, "room_night"
     elif amenity in {"restaurant", "cafe", "fast_food"}:
         kind, categories, duration, basis = "food", ["food"], 60, "person"
+    elif amenity in {"spa", "public_bath"} or leisure == "resort":
+        kind, categories, duration, basis = "attraction", ["staycation"], 90, "person"
     elif (
         tourism
         in {
@@ -159,11 +220,21 @@ def _convert(element, destination_id):
     if osm_type not in {"node", "way", "relation"} or not isinstance(osm_id, int):
         return None
     ref = f"https://www.openstreetmap.org/{osm_type}/{osm_id}"
-    address = (
-        tags.get("addr:full")
-        or ", ".join(filter(None, [tags.get("addr:street"), tags.get("addr:city")]))
-        or None
-    )
+    address_parts = [
+        tags.get(key)
+        for key in (
+            "addr:housenumber",
+            "addr:street",
+            "addr:village",
+            "addr:subdistrict",
+            "addr:district",
+            "addr:city",
+            "addr:postcode",
+        )
+        if isinstance(tags.get(key), str) and tags.get(key).strip()
+    ]
+    address = tags.get("addr:full") or ", ".join(dict.fromkeys(address_parts)) or None
+    hours = _opening_windows(tags.get("opening_hours"))
     try:
         return Place.model_validate(
             {
@@ -181,10 +252,10 @@ def _convert(element, destination_id):
                 "durationEvidence": _estimated(
                     "Planning estimate; not an OSM visit duration"
                 ),
-                "openingWindows": None,
+                "openingWindows": hours,
                 "dateExceptions": [],
                 "prices": [{"amountIdr": None, "basis": basis, "evidence": _unknown()}],
-                "openingEvidence": _unknown(),
+                "openingEvidence": _estimated(ref) if hours is not None else _unknown(),
                 "locationEvidence": _estimated(ref),
                 "identityEvidence": _estimated(ref),
                 "isLocalBusiness": None,
@@ -319,7 +390,9 @@ class NationalPlaceRepository:
                     f'nwr{around}[name][historic~"^(monument|memorial|castle|ruins|archaeological_site|fort|temple)$"];out center 40;'
                     f'nwr{around}[name][leisure~"^(park|garden)$"];out center 40;'
                     f'nwr{around}[name][amenity~"^(restaurant|cafe|fast_food)$"];out center 50;'
-                    f'nwr{around}[name][tourism~"^(hotel|guest_house|hostel|motel)$"];out center 40;'
+                    f'nwr{around}[name][tourism~"^(hotel|guest_house|hostel|motel|chalet|resort|villa)$"];out center 40;'
+                    f'nwr{around}[name][amenity~"^(spa|public_bath)$"];out center 30;'
+                    f"nwr{around}[name][leisure=resort];out center 20;"
                 )
                 last_error = None
                 for endpoint in OVERPASS:
