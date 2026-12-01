@@ -21,11 +21,18 @@ Dependencies did not change from foundation. Full tested dependency snapshot is 
 ## API
 
 - GET `/api/v1/health`: liveness, not verified data readiness.
+- POST `/api/v1/itineraries/progress`: accepts a saved itinerary, optional
+  `visitedStopIds`, and an optional device position
+  `{coordinates,accuracyMeters,capturedAt}`. Returns each stop as `visited`,
+  `nearby`, or `not_visited`, plus remaining count. Proximity never marks a
+  visit complete; only a user-confirmed stop ID or an itinerary stop already
+  marked completed does. Positions older than two minutes or less accurate
+  than 100 m are ignored. The endpoint is stateless and stores no GPS trail.
 - GET `/api/v1/places?destinationId=yogyakarta&q=...&kind=food&routable=true`:
   `{places,datasetVersion,warnings}`; query/kind/routable optional.
 - GET `/api/v1/places/{id}`: canonical Place or 404.
 - GET `/api/v1/destinations/lookup?q=Bandung`: resolves a user-entered Indonesian
-  area and returns its destination ID, center and route candidates. Twelve area
+  area and returns its destination ID, center and route candidates. Thirteen area
   snapshots are bundled for offline use, including Semarang. Other areas use Nominatim and Overpass
   on demand; provider failure returns 503 rather than substituting another city.
 - GET `/api/v1/demo/places?area=Depok&kind=attraction&q=Situ`: separate

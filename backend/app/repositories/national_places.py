@@ -239,6 +239,9 @@ def _convert(element, destination_id):
     ]
     address = tags.get("addr:full") or ", ".join(dict.fromkeys(address_parts)) or None
     hours = _opening_windows(tags.get("opening_hours"))
+    # OSM's explicit fee=no is evidence of free admission for attractions only.
+    # A missing fee tag (or a generic fee=yes) never implies an exact price.
+    free_admission = kind == "attraction" and tags.get("fee") == "no"
     try:
         return Place.model_validate(
             {
@@ -258,7 +261,13 @@ def _convert(element, destination_id):
                 ),
                 "openingWindows": hours,
                 "dateExceptions": [],
-                "prices": [{"amountIdr": None, "basis": basis, "evidence": _unknown()}],
+                "prices": [
+                    {
+                        "amountIdr": 0 if free_admission else None,
+                        "basis": basis,
+                        "evidence": _estimated(ref) if free_admission else _unknown(),
+                    }
+                ],
                 "openingEvidence": _estimated(ref) if hours is not None else _unknown(),
                 "locationEvidence": _estimated(ref),
                 "identityEvidence": _estimated(ref),

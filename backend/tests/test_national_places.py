@@ -14,6 +14,32 @@ from app.repositories.places import LocalPlaceRepository
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_osm_explicit_free_admission_and_hours_keep_source_evidence():
+    element = {
+        "type": "node",
+        "id": 123,
+        "lat": -8.7,
+        "lon": 115.2,
+        "tags": {
+            "name": "Pantai Contoh",
+            "natural": "beach",
+            "fee": "no",
+            "opening_hours": "Mo-Su 06:00-18:00",
+        },
+    }
+    place = national_places._convert(element, "osm--870000_11520000")
+    assert place.categories == ["beach", "nature"]
+    assert place.prices[0].amountIdr == 0
+    assert place.prices[0].evidence.status == "estimated"
+    assert len(place.openingWindows) == 7
+    assert place.openingEvidence.sourceRef.endswith("/node/123")
+    element["tags"]["fee"] = "yes"
+    assert (
+        national_places._convert(element, "osm--870000_11520000").prices[0].amountIdr
+        is None
+    )
+
+
 def test_indonesian_lookup_catalog_and_plan(monkeypatch):
     calls = []
 
