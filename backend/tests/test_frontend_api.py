@@ -45,6 +45,19 @@ def test_destination_must_be_a_whole_word(client):
     assert "destinationName" in result["missingFields"]
 
 
+def test_dashboard_gresik_prompt_preserves_supplied_fields(client):
+    result = client.post(
+        "/api/v1/requests/parse",
+        json={"text": "saya mau ke gresik, 2 hari, kuliner dan alam"},
+    ).json()
+    assert result["draft"]["destinationName"] == "Gresik"
+    assert result["draft"]["days"] == 2
+    assert result["draft"]["interests"] == ["food", "nature"]
+    assert "days" not in result["missingFields"]
+    assert "interests" not in result["missingFields"]
+    assert "budgetAmountIdr" in result["missingFields"]
+
+
 @pytest.mark.parametrize(
     "text,destination,interests",
     [

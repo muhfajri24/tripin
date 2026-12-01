@@ -18,6 +18,10 @@ from app.domain.planner import scope
 
 USER_AGENT = "TripinTravelPlanner/1.0 (https://github.com/muhfajri24/tripin)"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
+# Leave enough time for an API response before the 30-second browser lookup timeout.
+GEOCODE_TIMEOUT = 5
+OVERPASS_TIMEOUT = 5
+OVERPASS_BUDGET = 13
 OVERPASS = (
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
@@ -274,6 +278,7 @@ class NationalPlaceRepository:
         self.base = base
         self.version = base.version
         self._cache = {}
+        self._source_failures = {}
         self._lock = Lock()
         self._geocode_cache = {}
         self._last_geocode = 0.0
@@ -345,16 +350,35 @@ class NationalPlaceRepository:
                 query = urlencode(
                     {
                         "q": name,
-                        "countrycodes": "id",
                         "format": "jsonv2",
                         "addressdetails": 1,
                         "limit": 1,
                     }
                 )
-                data = _json_request(f"{NOMINATIM}?{query}")
+                data = _json_request(f"{NOMINATIM}?{query}", timeout=GEOCODE_TIMEOUT)
                 result = data[0] if isinstance(data, list) and data else None
                 self._geocode_cache[key] = result
-        if not result or result.get("address", {}).get("country_code") != "id":
+        if (
+            not result
+            or result.get("address", {}).get("country_code") != "id"
+            or result.get("category") not in {"place", "boundary"}
+            or result.get("type")
+            not in {
+                "administrative",
+                "city",
+                "town",
+                "village",
+                "hamlet",
+                "island",
+                "archipelago",
+                "county",
+                "state",
+                "suburb",
+                "neighbourhood",
+                "quarter",
+                "municipality",
+            }
+        ):
             raise DestinationNotFound("Daerah tidak ditemukan di Indonesia.")
         lat, lng = float(result["lat"]), float(result["lon"])
         destination_id = f"osm-{round(lat * 100000)}_{round(lng * 100000)}"
@@ -382,6 +406,10 @@ class NationalPlaceRepository:
             if cached and cached[0] > time.monotonic():
                 places = cached[1]
             else:
+                if self._source_failures.get(destination_id, 0) > time.monotonic():
+                    raise NationalCatalogError(
+                        "Katalog daerah sedang tidak tersedia. Coba lagi sebentar."
+                    )
                 around = f"(around:20000,{lat:.5f},{lng:.5f})"
                 osm_query = (
                     "[out:json][timeout:18];"
@@ -395,19 +423,27 @@ class NationalPlaceRepository:
                     f"nwr{around}[name][leisure=resort];out center 20;"
                 )
                 last_error = None
+                data = None
+                deadline = time.monotonic() + OVERPASS_BUDGET
                 for endpoint in OVERPASS:
+                    remaining = deadline - time.monotonic()
+                    if remaining < 1:
+                        break
                     try:
                         self._check_live_budget()
                         data = _json_request(
                             endpoint,
                             urlencode({"data": osm_query}).encode(),
-                            timeout=23,
+                            timeout=min(OVERPASS_TIMEOUT, remaining),
                         )
                         break
                     except NationalCatalogError as exc:
                         last_error = exc
-                else:
-                    raise last_error
+                if data is None:
+                    self._source_failures[destination_id] = time.monotonic() + 60
+                    raise last_error or NationalCatalogError(
+                        "Katalog daerah belum tersedia."
+                    )
                 if not isinstance(data, dict) or not isinstance(
                     data.get("elements"), list
                 ):
