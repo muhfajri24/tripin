@@ -73,3 +73,20 @@ test('Settings language toggle switches UI immediately between Bahasa Indonesia 
     container.remove();
   }
 });
+
+test('Landing page uses stored English for primary sections and controls', async () => {
+  localStorage.setItem('tripin_user_settings', JSON.stringify({ language: 'English' }));
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  try {
+    await act(async () => root.render(<App />));
+    expect(container.textContent).toContain('See How It Works');
+    expect(container.textContent).toContain('From an Idea to a Practical Route');
+    expect(container.querySelector('[aria-label="TRIPIN Home"]')).not.toBeNull();
+  } finally {
+    await act(async () => root.unmount());
+    container.remove();
+    localStorage.clear();
+  }
+});

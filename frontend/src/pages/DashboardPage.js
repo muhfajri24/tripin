@@ -1097,13 +1097,15 @@ function NextTripCard({ trip, isDemo, now, reduced }) {
                       </span>
                     )}
                   </div>
-                  <button
-                    type="button"
-                    onClick={(e) => handleMarkVisited(e, stop.id)}
-                    className="shrink-0 text-[10.5px] font-semibold text-[#0B4F5C] hover:text-emerald-700 hover:underline px-1"
-                  >
-                    {t('Tandai', 'Mark')}
-                  </button>
+                  {stop.id !== (nearbyStop || nextStop)?.id && (
+                    <button
+                      type="button"
+                      onClick={(e) => handleMarkVisited(e, stop.id)}
+                      className="shrink-0 text-[10.5px] font-semibold text-[#0B4F5C] hover:text-emerald-700 hover:underline px-1"
+                    >
+                      {t('Tandai', 'Mark')}
+                    </button>
+                  )}
                 </div>
               ))}
             </div>

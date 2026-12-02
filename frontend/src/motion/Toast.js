@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, AlertCircle, Info, Sparkles, X } from 'lucide-react';
 import { useReducedMotion } from './useReducedMotion';
+import { useLanguage } from '../services/i18n';
 
 let toastSubscriber = null;
 
@@ -28,6 +29,7 @@ export const toast = {
 export function ToastContainer() {
   const [toasts, setToasts] = useState([]);
   const prefersReduced = useReducedMotion();
+  const { t } = useLanguage();
 
   useEffect(() => {
     toastSubscriber = (newToast) => {
@@ -83,22 +85,22 @@ export function ToastContainer() {
       className="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none select-none"
     >
       <AnimatePresence mode="popLayout">
-        {toasts.map((t) => (
+        {toasts.map((toastItem) => (
           <motion.div
-            key={t.id}
+            key={toastItem.id}
             layout
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 15, scale: 0.95 }}
             transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-            className={`pointer-events-auto flex items-center gap-3 px-4 py-3 bg-white/95 backdrop-blur-md text-charcoal rounded-xl border shadow-xl ${getBorderColor(t.type)}`}
+            className={`pointer-events-auto flex items-center gap-3 px-4 py-3 bg-white/95 backdrop-blur-md text-charcoal rounded-xl border shadow-xl ${getBorderColor(toastItem.type)}`}
           >
-            <div className="flex-shrink-0">{getIcon(t.type)}</div>
-            <p className="text-xs sm:text-sm font-semibold flex-1 leading-snug">{t.message}</p>
+            <div className="flex-shrink-0">{getIcon(toastItem.type)}</div>
+            <p className="text-xs sm:text-sm font-semibold flex-1 leading-snug">{toastItem.message}</p>
             <button
-              onClick={() => removeToast(t.id)}
+              onClick={() => removeToast(toastItem.id)}
               className="text-gray-400 hover:text-charcoal p-1 transition-colors rounded-lg focus:outline-none"
-              aria-label="Tutup notifikasi"
+              aria-label={t('Tutup notifikasi', 'Close notification')}
             >
               <X size={15} />
             </button>

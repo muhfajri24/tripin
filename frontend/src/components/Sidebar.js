@@ -124,7 +124,7 @@ function SidebarContent({
           <button
             onClick={() => navigate('/')}
             className="flex items-center focus:outline-none transition-transform active:scale-95"
-            aria-label="Kembali ke Beranda"
+            aria-label={t('Kembali ke Beranda', 'Back to Home')}
           >
             <img
               src={logoFull}
@@ -137,7 +137,7 @@ function SidebarContent({
             onClick={() => navigate('/')}
             className="flex items-center justify-center p-1 focus:outline-none transition-transform active:scale-95"
             title="TRIPIN"
-            aria-label="Kembali ke Beranda"
+            aria-label={t('Kembali ke Beranda', 'Back to Home')}
           >
             <img
               src={logoIcon}

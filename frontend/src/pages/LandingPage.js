@@ -1587,7 +1587,7 @@ export default function LandingPage() {
           {/* Logo */}
           <Link
             to="/"
-            aria-label="Beranda TRIPIN"
+            aria-label={readLandingEn ? 'TRIPIN Home' : 'Beranda TRIPIN'}
             className="group flex items-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2EC4B6]"
           >
             <img
@@ -1662,7 +1662,7 @@ export default function LandingPage() {
                 <svg
                   viewBox="0 0 800 380"
                   role="img"
-                  aria-label="Peta Kepulauan Indonesia dari Sabang sampai Merauke"
+                  aria-label={readLandingEn ? 'Map of the Indonesian archipelago from Sabang to Merauke' : 'Peta Kepulauan Indonesia dari Sabang sampai Merauke'}
                   className="w-full h-auto"
                 >
                   <defs>
@@ -1796,7 +1796,7 @@ export default function LandingPage() {
               <span className="hero-scroll-ring absolute inline-flex h-full w-full rounded-full bg-[#2EC4B6]" />
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#2EC4B6]" />
             </span>
-            <span>Lihat Cara Kerja</span>
+            <span>{readLandingEn ? 'See How It Works' : 'Lihat Cara Kerja'}</span>
             <ChevronDown size={14} strokeWidth={1.5} className="hero-scroll-chevron text-[#F4A261]" />
           </button>
         </div>
@@ -1817,12 +1817,12 @@ export default function LandingPage() {
             <div className="flex flex-wrap items-end justify-between gap-2.5 sm:gap-4 mb-3.5 sm:mb-5 lg:mb-7">
               <div>
                 <span className="font-mono text-[10px] sm:text-[10.5px] lg:text-xs font-medium tracking-[0.14em] uppercase text-[#2EC4B6] block mb-1">
-                  Cara Kerja
+                  {readLandingEn ? 'How It Works' : 'Cara Kerja'}
                 </span>
                 <h2 className="font-display text-[clamp(1.2rem,3.2vw,2.5rem)] font-bold text-[#FBF5E9] tracking-[-0.03em]">
-                  Dari Ide ke Rute Terukur
+                  {readLandingEn ? 'From an Idea to a Practical Route' : 'Dari Ide ke Rute Terukur'}
                 </h2>
-                <p className="mt-1 text-[11px] sm:text-xs lg:text-sm text-[#FBF5E9]/70">Contoh alur dan biaya ilustratif; rute serta tarif kunjungan belum diverifikasi.</p>
+                <p className="mt-1 text-[11px] sm:text-xs lg:text-sm text-[#FBF5E9]/70">{readLandingEn ? 'Illustrative flow and costs; routes and admission fees are not yet verified.' : 'Contoh alur dan biaya ilustratif; rute serta tarif kunjungan belum diverifikasi.'}</p>
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 lg:gap-2 font-mono text-[9.5px] sm:text-[10.5px] lg:text-xs font-medium">
@@ -1831,21 +1831,21 @@ export default function LandingPage() {
                   onClick={() => handleJumpToStage(3.45)}
                   className="ck-stage-pill-1 px-2 py-1 sm:px-2.5 lg:px-3.5 lg:py-1.5 rounded-[4px] bg-[#0B4F5C] text-[#FBF5E9] border border-[#2EC4B6]/40 cursor-pointer hover:border-[#2EC4B6] transition-colors"
                 >
-                  1. Ceritakan
+                  {readLandingEn ? '1. Describe' : '1. Ceritakan'}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleJumpToStage(7.85)}
                   className="ck-stage-pill-2 px-2 py-1 sm:px-2.5 lg:px-3.5 lg:py-1.5 rounded-[4px] bg-[#0B4F5C] text-[#FBF5E9] border border-[#2EC4B6]/40 cursor-pointer hover:border-[#2EC4B6] transition-colors"
                 >
-                  2. AI menyusun
+                  {readLandingEn ? '2. AI plans' : '2. AI menyusun'}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleJumpToStage(10.9)}
                   className="ck-stage-pill-3 px-2 py-1 sm:px-2.5 lg:px-3.5 lg:py-1.5 rounded-[4px] bg-[#0B4F5C] text-[#FBF5E9] border border-[#2EC4B6]/40 cursor-pointer hover:border-[#2EC4B6] transition-colors"
                 >
-                  3. Siap dijalankan
+                  {readLandingEn ? '3. Ready to go' : '3. Siap dijalankan'}
                 </button>
               </div>
             </div>
@@ -2020,12 +2020,12 @@ export default function LandingPage() {
         <div className="max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-10">
           <div className="text-center mb-4 sm:mb-6 lg:mb-8">
             <span className="text-[11px] sm:text-xs lg:text-sm font-medium text-[#2EC4B6] block mb-1 lg:mb-1.5">
-              Dengan TRIPIN, kamu dapat mencoba memilih gaya perjalanan
+              {readLandingEn ? 'With TRIPIN, explore different travel styles' : 'Dengan TRIPIN, kamu dapat mencoba memilih gaya perjalanan'}
             </span>
             <h2 className="font-display text-[clamp(1.2rem,3.2vw,2.5rem)] font-bold text-[#FBF5E9] tracking-[-0.03em]">
-              Pilih Gaya Perjalananmu
+              {readLandingEn ? 'Choose Your Travel Style' : 'Pilih Gaya Perjalananmu'}
             </h2>
-            <p className="mt-1.5 text-[11px] sm:text-xs lg:text-sm xl:text-base text-[#FBF5E9]/75 editorial-body">Ilustrasi cara kerja mode di Yogyakarta. Angka biaya dan waktu di bawah adalah contoh.</p>
+            <p className="mt-1.5 text-[11px] sm:text-xs lg:text-sm xl:text-base text-[#FBF5E9]/75 editorial-body">{readLandingEn ? 'How the modes work in Yogyakarta. Costs and times below are illustrative.' : 'Ilustrasi cara kerja mode di Yogyakarta. Angka biaya dan waktu di bawah adalah contoh.'}</p>
           </div>
 
           <div className="bg-[#0a2325]/95 border border-[#2EC4B6]/20 rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-7 xl:p-8">
