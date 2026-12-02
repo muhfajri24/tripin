@@ -1,21 +1,18 @@
 """Export reviewed national snapshot as small, owner-run Supabase SQL batches."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
 from app.models import Place
+from app.repositories.national_places import national_snapshot_version
 
 SNAPSHOT = Path(__file__).resolve().parents[1] / "app/data/national-osm-snapshot.json"
 
 
 def export(output_dir: Path) -> tuple[str, int]:
     entries = json.loads(SNAPSHOT.read_text(encoding="utf-8"))["destinations"]
-    canonical = json.dumps(
-        entries, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-    )
-    version = "national_osm_" + hashlib.sha256(canonical.encode()).hexdigest()[:16]
+    version = national_snapshot_version(entries)
     output_dir.mkdir(parents=True, exist_ok=True)
     seen = set()
     count = 0

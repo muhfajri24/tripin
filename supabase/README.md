@@ -81,10 +81,10 @@ TRPIN_PLACE_SOURCE=supabase
 TRPIN_SUPABASE_URL=https://PROJECT.supabase.co
 TRPIN_SUPABASE_ANON_KEY=PUBLIC_READ_KEY
 TRPIN_SUPABASE_PLACES_VIEW=tripin_places_api
-TRPIN_SUPABASE_DATASET_VERSION=yogyakarta-v0_4_0
+TRPIN_SUPABASE_DATASET_VERSION=national_osm_762f81bd8984fa5f
 ```
 
-5. Restart backend, lalu dari backend jalankan `.venv/Scripts/python -m scripts.check_place_source`. Harus melaporkan `source=supabase`, `rows=9`, `liveRead=true`. Key tidak dicetak. Setelah itu ulangi HTTP smoke dan browser QA. Jangan menganggap migration sukses sebagai bukti PostgREST/RLS/HTTP sudah berfungsi.
+5. Restart backend, lalu dari backend jalankan `.venv/Scripts/python -m scripts.check_place_source`. Harus melaporkan `source=supabase`, `rows=1290`, `yogyakartaRows=9`, `nationalRows=1281`, `liveRead=true`. Key tidak dicetak. Setelah itu ulangi HTTP smoke dan browser QA. Jangan menganggap migration sukses sebagai bukti PostgREST/RLS/HTTP sudah berfungsi.
 6. Jika gagal/kuota pause: pilih eksplisit `TRPIN_PLACE_SOURCE=local` dan restart untuk demo. Tidak ada silent fallback atau mixing. `TRPIN_SERVE_FRONTEND=true` tetap dapat melayani build pada satu origin.
 
 Untuk membandingkan isi live/local, jalankan `.venv/Scripts/python -m scripts.check_place_source --compare-local`. Pemeriksaan membandingkan versi dan SHA-256 canonical JSON yang diurutkan berdasarkan ID; berbeda isi pada versi sama dianggap gagal. Quality gate lokal: `.venv/Scripts/python -m scripts.check_catalog_quality`.
@@ -105,9 +105,9 @@ Yogyakarta, lalu dari direktori `backend` jalankan
 Jalankan 13 berkas SQL hasilnya secara berurutan memakai akses pemilik project.
 Versi yang dicetak harus `national_osm_762f81bd8984fa5f` dan jumlahnya 1.281.
 Verifikasi `select count(*) from public.tripin_places_api` = 1.290, serta
-uji API dengan publishable/anon key. `TRPIN_SUPABASE_DATASET_VERSION` tetap
-`yogyakarta-v0_4_0` karena variabel itu menamai katalog dasar Yogyakarta;
-versi snapshot nasional dipatok oleh migration. Saat snapshot diperbarui,
+uji API dengan publishable/anon key. `TRPIN_SUPABASE_DATASET_VERSION` memakai
+versi snapshot nasional. Backend tetap mengembalikan versi khusus Yogyakarta
+untuk respons tujuan Yogyakarta. Saat snapshot diperbarui,
 buat migration versi baru dan ganti versi aktif pada view/RLS dalam satu rilis.
 
 Katalog aktif `backend/app/data/yogyakarta-v0.4.0.json` dan migration
