@@ -73,7 +73,7 @@ Nama baru dipilih karena schema/isi `public.saved_places` belum tersedia; tabel 
 
 1. Pastikan project adalah milik tim dan plan Free; jangan mengaktifkan paid compute/add-on. Catat project URL serta publishable/anon read key dalam `backend/.env` lokal, jangan commit atau tempel secret di chat.
 2. Untuk project baru saja, jalankan `migrations/20261124090138_tripin_read_only_catalog.sql`, kemudian `seed.sql` setelah meninjau riwayat migration. Keduanya transaction-based. Jangan jalankan ulang migration pada project tim yang sudah memilikinya; migration sengaja gagal jika nama objek sudah ada. Seed identik boleh diulang; perubahan existing record pada versi sama ditolak.
-3. Jalankan `tests/read_only_checks.sql`. Setelah snapshot nasional diimpor, expected count 1.290, kedua tabel RLS=true, security_invoker=true; SELECT=true, INSERT/UPDATE/DELETE=false untuk anon dan authenticated, termasuk view insert=false. Script inspeksi ini read-only, tidak menguji write pada produksi.
+3. Jalankan `tests/read_only_checks.sql`. Setelah snapshot nasional diimpor, expected count 4.103, kedua tabel RLS=true, security_invoker=true; SELECT=true, INSERT/UPDATE/DELETE=false untuk anon dan authenticated, termasuk view insert=false. Script inspeksi ini read-only, tidak menguji write pada produksi.
 4. Konfigurasi backend:
 
 ```dotenv
@@ -81,10 +81,10 @@ TRPIN_PLACE_SOURCE=supabase
 TRPIN_SUPABASE_URL=https://PROJECT.supabase.co
 TRPIN_SUPABASE_ANON_KEY=PUBLIC_READ_KEY
 TRPIN_SUPABASE_PLACES_VIEW=tripin_places_api
-TRPIN_SUPABASE_DATASET_VERSION=national_osm_762f81bd8984fa5f
+TRPIN_SUPABASE_DATASET_VERSION=national_osm_337915cddec5a0f2
 ```
 
-5. Restart backend, lalu dari backend jalankan `.venv/Scripts/python -m scripts.check_place_source`. Harus melaporkan `source=supabase`, `rows=1290`, `yogyakartaRows=9`, `nationalRows=1281`, `liveRead=true`. Key tidak dicetak. Setelah itu ulangi HTTP smoke dan browser QA. Jangan menganggap migration sukses sebagai bukti PostgREST/RLS/HTTP sudah berfungsi.
+5. Restart backend, lalu dari backend jalankan `.venv/Scripts/python -m scripts.check_place_source`. Harus melaporkan `source=supabase`, `rows=4103`, `yogyakartaRows=9`, `nationalRows=4094`, `liveRead=true`. Key tidak dicetak. Setelah itu ulangi HTTP smoke dan browser QA. Jangan menganggap migration sukses sebagai bukti PostgREST/RLS/HTTP sudah berfungsi.
 6. Jika gagal/kuota pause: pilih eksplisit `TRPIN_PLACE_SOURCE=local` dan restart untuk demo. Tidak ada silent fallback atau mixing. `TRPIN_SERVE_FRONTEND=true` tetap dapat melayani build pada satu origin.
 
 Untuk membandingkan isi live/local, jalankan `.venv/Scripts/python -m scripts.check_place_source --compare-local`. Pemeriksaan membandingkan versi dan SHA-256 canonical JSON yang diurutkan berdasarkan ID; berbeda isi pada versi sama dianggap gagal. Quality gate lokal: `.venv/Scripts/python -m scripts.check_catalog_quality`.
@@ -94,7 +94,7 @@ Untuk membandingkan isi live/local, jalankan `.venv/Scripts/python -m scripts.ch
 Migration `20261202030701_national_place_catalog.sql` dan
 `20261202030942_allow_curated_national_place_ids.sql` menambah katalog publik
 read-only nasional dan memperluas `tripin_places_api`. Katalog saat ini berisi
-1.281 tempat pada 13 tujuan, selain 9 tempat Yogyakarta. Ini belum mencakup
+4.094 tempat pada 15 tujuan, selain 9 tempat Yogyakarta. Ini belum mencakup
 seluruh Indonesia; daerah lain masih dicari dari OSM saat diminta dan dapat
 gagal jika penyedia sedang tidak tersedia. Harga/jam buka yang belum diverifikasi
 tetap unknown.
@@ -103,8 +103,8 @@ Untuk menyiapkan project baru, terapkan kedua migration setelah migration
 Yogyakarta, lalu dari direktori `backend` jalankan
 `python -m scripts.export_national_supabase_seed <direktori-output>`.
 Jalankan 13 berkas SQL hasilnya secara berurutan memakai akses pemilik project.
-Versi yang dicetak harus `national_osm_762f81bd8984fa5f` dan jumlahnya 1.281.
-Verifikasi `select count(*) from public.tripin_places_api` = 1.290, serta
+Versi yang dicetak harus `national_osm_337915cddec5a0f2` dan jumlahnya 4.094.
+Verifikasi `select count(*) from public.tripin_places_api` = 4.103, serta
 uji API dengan publishable/anon key. `TRPIN_SUPABASE_DATASET_VERSION` memakai
 versi snapshot nasional. Backend tetap mengembalikan versi khusus Yogyakarta
 untuk respons tujuan Yogyakarta. Saat snapshot diperbarui,
