@@ -23,6 +23,7 @@ import { initialForm, parseBudgetInput, toRequest } from "../components/Preferen
 import { rupiah } from "../components/GuestUI";
 import TripView from "../components/TripView";
 import { extractDestinationFromQuery } from "../services/regionService";
+import { useLanguage } from "../services/i18n";
 
 function destinationFromBrief(value) {
   const text = String(value || "").trim();
@@ -57,6 +58,62 @@ function rememberRecommendations(destinationId, ids, reset = false) {
   } catch {
     // Storage is optional; itinerary generation still works.
   }
+}
+
+function getQuickUserLocation(timeoutMs = 1500) {
+  if (typeof navigator === "undefined" || !navigator.geolocation) {
+    return Promise.resolve(null);
+  }
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = (value) => {
+      if (settled) return;
+      settled = true;
+      resolve(value);
+    };
+    const timer = setTimeout(() => done(null), timeoutMs);
+    try {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          clearTimeout(timer);
+          const lat = pos?.coords?.latitude;
+          const lng = pos?.coords?.longitude;
+          if (Number.isFinite(lat) && Number.isFinite(lng)) {
+            done({ lat, lng });
+          } else {
+            done(null);
+          }
+        },
+        () => {
+          clearTimeout(timer);
+          done(null);
+        },
+        { enableHighAccuracy: false, maximumAge: 60000, timeout: timeoutMs },
+      );
+    } catch {
+      clearTimeout(timer);
+      done(null);
+    }
+  });
+}
+
+function isWithinDestinationScope(coords, destinationId) {
+  if (!coords || !Number.isFinite(coords.lat) || !Number.isFinite(coords.lng)) return false;
+  if (destinationId === "yogyakarta") {
+    return coords.lat >= -8.3 && coords.lat <= -7.3 && coords.lng >= 110.0 && coords.lng <= 110.9;
+  }
+  const match = /^osm-(-?\d+)_(-?\d+)$/.exec(String(destinationId || ""));
+  if (!match) return false;
+  const centerLat = Number(match[1]) / 100000;
+  const centerLng = Number(match[2]) / 100000;
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const dLat = toRad(centerLat - coords.lat);
+  const dLng = toRad(centerLng - coords.lng);
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(coords.lat)) * Math.cos(toRad(centerLat)) * Math.sin(dLng / 2) ** 2;
+  const meters = 6371000 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h)));
+  return meters <= 30000;
 }
 
 function jakartaDate(offsetDays = 0) {
@@ -207,7 +264,7 @@ function TasteIllustration({ id, active, reduced }) {
         viewBox="0 0 120 84"
         fill="none"
         aria-hidden="true"
-        className="w-24 h-16 mx-auto"
+        className="w-11 h-8 sm:w-14 sm:h-10 lg:w-20 lg:h-14 mx-auto"
       >
         <motion.g
           animate={
@@ -233,7 +290,7 @@ function TasteIllustration({ id, active, reduced }) {
         viewBox="0 0 120 84"
         fill="none"
         aria-hidden="true"
-        className="w-24 h-16 mx-auto"
+        className="w-11 h-8 sm:w-14 sm:h-10 lg:w-20 lg:h-14 mx-auto"
       >
         <motion.path
           d="M18 66 L44 28 L66 54 L82 36 L102 66 Z"
@@ -254,7 +311,7 @@ function TasteIllustration({ id, active, reduced }) {
         viewBox="0 0 120 84"
         fill="none"
         aria-hidden="true"
-        className="w-24 h-16 mx-auto"
+        className="w-11 h-8 sm:w-14 sm:h-10 lg:w-20 lg:h-14 mx-auto"
       >
         <motion.g
           animate={reduced ? {} : active ? { rotate: [0, 3, -3, 0] } : { rotate: 0 }}
@@ -278,7 +335,7 @@ function TasteIllustration({ id, active, reduced }) {
         viewBox="0 0 120 84"
         fill="none"
         aria-hidden="true"
-        className="w-20 h-14 mx-auto"
+        className="w-11 h-8 sm:w-14 sm:h-10 lg:w-20 lg:h-14 mx-auto"
       >
         <circle cx="84" cy="24" r="7" stroke={active ? "#F4A261" : "#FBF5E9"} strokeWidth="2.2" />
         <motion.path
@@ -298,7 +355,7 @@ function TasteIllustration({ id, active, reduced }) {
         viewBox="0 0 120 84"
         fill="none"
         aria-hidden="true"
-        className="w-24 h-16 mx-auto"
+        className="w-11 h-8 sm:w-14 sm:h-10 lg:w-20 lg:h-14 mx-auto"
       >
         <motion.path
           d="M60 12 L68 32 L90 34 L73 48 L78 69 L60 58 L42 69 L47 48 L30 34 L52 32 Z"
@@ -318,7 +375,7 @@ function TasteIllustration({ id, active, reduced }) {
         viewBox="0 0 120 84"
         fill="none"
         aria-hidden="true"
-        className="w-24 h-16 mx-auto"
+        className="w-11 h-8 sm:w-14 sm:h-10 lg:w-20 lg:h-14 mx-auto"
       >
         <motion.g
           animate={reduced ? {} : active ? { y: [0, -2, 0] } : { y: 0 }}
@@ -650,10 +707,10 @@ export function ComposingCanvas({
       ? "Permintaan rencana belum sesuai"
       : "Layanan perencana belum bisa dihubungi"
     : emptyResult
-    ? "Belum ada tempat yang cocok"
-    : hasResult
-    ? "Rute siap"
-    : CREATION_STATUSES[statusIdx];
+      ? "Belum ada tempat yang cocok"
+      : hasResult
+        ? "Rute siap"
+        : CREATION_STATUSES[statusIdx];
 
   const handleBack = onBackToReview || onEditInput;
 
@@ -677,8 +734,8 @@ export function ComposingCanvas({
             reduced
               ? {}
               : hasResult
-              ? { scale: 1.12, x: 18, y: -14 }
-              : { scale: 1, x: 0, y: 0 }
+                ? { scale: 1.12, x: 18, y: -14 }
+                : { scale: 1, x: 0, y: 0 }
           }
           transition={{ duration: reduced ? 0 : 1.2, ease: EASE }}
           style={{ transformOrigin: "345px 262px" }}
@@ -732,11 +789,11 @@ export function ComposingCanvas({
                 reduced
                   ? { duration: 0 }
                   : {
-                      delay: idx * 0.35,
-                      type: "spring",
-                      stiffness: 340,
-                      damping: 16,
-                    }
+                    delay: idx * 0.35,
+                    type: "spring",
+                    stiffness: 340,
+                    damping: 16,
+                  }
               }
               style={{ transformOrigin: `${pt.cx}px ${pt.cy}px` }}
             >
@@ -944,6 +1001,7 @@ export default function CreateItineraryPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const reduced = useReducedMotion();
+  const { t } = useLanguage();
   const incomingBrief = location.state?.promptText?.trim() ||
     (location.state?.destination ? `ke ${location.state.destination}` : "");
 
@@ -967,8 +1025,8 @@ export default function CreateItineraryPage() {
     location.state?.resumePhase === 2
       ? "prompt"
       : savedSession?.viewMode === "result" && savedSession?.resultTrip
-      ? "result"
-      : "prompt",
+        ? "result"
+        : "prompt",
   );
   const [wizardStep, setWizardStep] = useState(0);
   const [companionId, setCompanionId] = useState(savedSession?.companionId || "");
@@ -1179,7 +1237,38 @@ export default function CreateItineraryPage() {
     setLookupBusy(true);
     setError("");
     try {
-      const nextForm = await lookupDestination(destinationFromBrief(rawQuery) || rawQuery, form);
+      let draftWithHints = form;
+      if (rawQuery.includes(",") || rawQuery.split(/\s+/).length >= 2) {
+        try {
+          const parsed = await api("/requests/parse", { text: rawQuery });
+          const d = parsed?.draft || {};
+          if (Array.isArray(d.interests) && d.interests.length > 0) {
+            draftWithHints = { ...draftWithHints, interests: d.interests };
+          }
+          if (d.days) {
+            setDaysProvided(true);
+            draftWithHints = {
+              ...draftWithHints,
+              days: d.days,
+              endDate: addDaysIso(draftWithHints.date || suggestedTripDate(), Math.max(0, d.days - 1)),
+            };
+          }
+          if (d.budgetAmountIdr) {
+            draftWithHints = {
+              ...draftWithHints,
+              budget: String(d.budgetAmountIdr),
+              basis: d.budgetBasis || draftWithHints.basis,
+            };
+          }
+          if (d.objective && d.objective !== "balanced") {
+            setPriorityProvided(true);
+            draftWithHints = { ...draftWithHints, objective: d.objective };
+          }
+        } catch {
+          // Optional NLP hint failure still allows destination lookup
+        }
+      }
+      const nextForm = await lookupDestination(destinationFromBrief(rawQuery) || rawQuery, draftWithHints);
       if (advanceOnSuccess) {
         advanceToNextMissing(nextForm, {
           destinationResolved: true,
@@ -1258,24 +1347,52 @@ export default function CreateItineraryPage() {
       const minDelay = new Promise((resolve) =>
         setTimeout(resolve, reduced ? 0 : 2500),
       );
+      const userGps = await getQuickUserLocation(1500);
+      const anchorOverride =
+        !nextForm.lodging && isWithinDestinationScope(userGps, nextForm.destinationId)
+          ? {
+              lat: userGps.lat,
+              lng: userGps.lng,
+              endLat: userGps.lat,
+              endLng: userGps.lng,
+            }
+          : {};
       const request = toRequest({
         ...nextForm,
+        ...anchorOverride,
         destinationName: nextForm.destinationName || destinationName,
         objective: nextForm.objective || "explore",
       });
       const recent = recommendationHistory(request.destinationId)
         .filter((id) => !request.mustVisitPlaceIds.includes(id));
+      const hasInterests = Array.isArray(request.interests) && request.interests.length > 0;
+      const nonLodgingCatalog = places.filter((p) => p.kind !== "lodging");
+      const remainingCategoryMatches = nonLodgingCatalog.filter(
+        (p) =>
+          !recent.includes(p.id) &&
+          (!hasInterests || (p.categories || []).some((cat) => request.interests.includes(cat))),
+      );
+      const safeExcluded =
+        nonLodgingCatalog.length === 0 ||
+        remainingCategoryMatches.length >= Math.max(2, Number(nextForm.days) * 2)
+          ? recent
+          : [];
       const [first] = await Promise.all([
-        api("/itineraries/plan", { request: { ...request, excludedPlaceIds: recent } }),
+        api("/itineraries/plan", { request: { ...request, excludedPlaceIds: safeExcluded } }),
         minDelay,
       ]);
       const countStops = (answer) => (answer.itinerary?.days || []).reduce(
         (sum, d) => sum + (d.stops?.length || 0),
         0,
       );
+      const usedCategoryFallback = (answer) =>
+        (answer.itinerary?.uncertainties || []).some((u) => /Kategori pilihan/i.test(u));
       let result = first;
       let resetHistory = false;
-      if (recent.length && countStops(first) < Math.min(2, Number(nextForm.days))) {
+      if (
+        safeExcluded.length &&
+        (countStops(first) < Math.min(2, Number(nextForm.days)) || usedCategoryFallback(first))
+      ) {
         result = await api("/itineraries/plan", { request });
         resetHistory = true;
       }
@@ -1407,9 +1524,15 @@ export default function CreateItineraryPage() {
         objective: (d.objective && d.objective !== "balanced" ? d.objective : baseForm.objective) || "explore",
         budget: d.budgetAmountIdr ? String(d.budgetAmountIdr) : baseForm.budget,
         basis: d.budgetBasis ?? baseForm.basis,
-        interests: Array.from(
-          new Set([...(baseForm.interests || []), ...(d.interests || [])]),
-        ),
+        interests:
+          d.interests?.length &&
+          (/\b(?:saja|aja|khusus|fokus|ganti|ubah|pindah ke)\b/i.test(trimmed) ||
+            Boolean(mentionedDestination)) &&
+          !/\b(?:tambah|plus|sekalian|campur)\b/i.test(trimmed)
+            ? d.interests
+            : Array.from(
+                new Set([...(baseForm.interests || []), ...(d.interests || [])]),
+              ),
         periodPreferences: d.periodPreferences?.length ? d.periodPreferences : baseForm.periodPreferences,
       };
       setForm(merged);
@@ -1430,20 +1553,47 @@ export default function CreateItineraryPage() {
     form.endDate || addDaysIso(form.date || suggestedTripDate(), Math.max(0, Number(form.days || 1) - 1));
 
   const wizardTitles = [
-    "Mau liburan ke kota mana?",
-    `Kapan & berapa hari di ${destinationName || "tujuanmu"}?`,
-    `Tempat seperti apa yang mau kamu kunjungi di ${destinationName || "tujuanmu"}?`,
-    "Liburan ini bersama siapa?",
-    "Berapa biaya yang ingin kamu keluarkan untuk liburan ini?",
-    "Apa prioritas utama perjalananmu?",
+    t("Mau liburan ke kota mana?", "Which city would you like to visit?"),
+    t(
+      `Kapan & berapa hari di ${destinationName || "tujuanmu"}?`,
+      `When & how many days in ${destinationName || "your destination"}?`,
+    ),
+    t(
+      `Tempat seperti apa yang mau kamu kunjungi di ${destinationName || "tujuanmu"}?`,
+      `What kind of places do you want to visit in ${destinationName || "your destination"}?`,
+    ),
+    t("Liburan ini bersama siapa?", "Who are you traveling with?"),
+    t(
+      "Berapa biaya yang ingin kamu keluarkan untuk liburan ini?",
+      "What is your budget for this trip?",
+    ),
+    t("Apa prioritas utama perjalananmu?", "What is your top trip priority?"),
   ];
   const wizardSubtitles = [
-    "Langkah 1 dari 6 · Pilih atau ketik kota tujuanmu di Indonesia.",
-    "Langkah 2 dari 6 · Range tanggal memastikan tempat yang tutup otomatis disesuaikan.",
-    `Langkah 3 dari 6 · Pilih kategori perjalanan di ${destinationName || "tujuanmu"}.`,
-    "Langkah 4 dari 6 · Biar rekomendasi & kapasitas tempat pas dengan rombonganmu.",
-    "Langkah 5 dari 6 · Tetapkan batas biaya untuk perjalanan ini.",
-    "Langkah 6 dari 6 · Tentukan fokus utama saat menyusun itinerary.",
+    t(
+      "Langkah 1 dari 6 · Pilih atau ketik kota tujuanmu di Indonesia.",
+      "Step 1 of 6 · Choose or type your destination city in Indonesia.",
+    ),
+    t(
+      "Langkah 2 dari 6 · Range tanggal memastikan tempat yang tutup otomatis disesuaikan.",
+      "Step 2 of 6 · Date ranges adjust automatically for closed venues.",
+    ),
+    t(
+      `Langkah 3 dari 6 · Pilih kategori perjalanan di ${destinationName || "tujuanmu"}.`,
+      `Step 3 of 6 · Select travel categories in ${destinationName || "your destination"}.`,
+    ),
+    t(
+      "Langkah 4 dari 6 · Biar rekomendasi & kapasitas tempat pas dengan rombonganmu.",
+      "Step 4 of 6 · Matches spots and capacity to your group size.",
+    ),
+    t(
+      "Langkah 5 dari 6 · Tetapkan batas biaya untuk perjalanan ini.",
+      "Step 5 of 6 · Set a budget ceiling for this itinerary.",
+    ),
+    t(
+      "Langkah 6 dari 6 · Tentukan fokus utama saat menyusun itinerary.",
+      "Step 6 of 6 · Choose what matters most while building your route.",
+    ),
   ];
   const currentTitle = wizardTitles[wizardStep] || wizardTitles[0];
   const currentSubtitle = wizardSubtitles[wizardStep] || wizardSubtitles[0];
@@ -1456,14 +1606,14 @@ export default function CreateItineraryPage() {
     wizardStep === 0
       ? destinationName.trim().length >= 2
       : wizardStep === 1
-      ? Boolean(form.date) && Number(form.days) >= 1 && Number(form.days) <= 14
-      : wizardStep === 2
-      ? form.interests.length > 0
-      : wizardStep === 3
-      ? Boolean(adultsProvided || companionId) && Number(form.adults) >= 1
-      : wizardStep === 4
-      ? parsedBudgetAmount > 0
-      : Boolean(form.objective);
+        ? Boolean(form.date) && Number(form.days) >= 1 && Number(form.days) <= 14
+        : wizardStep === 2
+          ? form.interests.length > 0
+          : wizardStep === 3
+            ? Boolean(adultsProvided || companionId) && Number(form.adults) >= 1
+            : wizardStep === 4
+              ? parsedBudgetAmount > 0
+              : Boolean(form.objective);
 
   async function handleWizardNext() {
     if (wizardStep === 0) {
@@ -1531,24 +1681,24 @@ export default function CreateItineraryPage() {
     phase === -1
       ? 0.08
       : phase === 1
-      ? (wizardStep + 1) / 7
-      : viewMode === "prompt"
-      ? 0.88
-      : viewMode === "composing"
-      ? 0.94
-      : 1;
+        ? (wizardStep + 1) / 7
+        : viewMode === "prompt"
+          ? 0.88
+          : viewMode === "composing"
+            ? 0.94
+            : 1;
 
   return (
-    <div className="relative min-h-[100dvh] flex flex-col justify-between text-[#FBF5E9] overflow-x-hidden">
+    <div className="relative min-h-[100dvh] flex flex-col justify-between text-[#FBF5E9] overflow-x-clip">
       {/* Live region untuk pembaca layar */}
       <p className="sr-only" aria-live="polite">
         {phase === 1
           ? currentTitle
           : viewMode === "composing"
-          ? "Menyusun rute"
-          : viewMode === "result"
-          ? `Hasil siap: ${totalResultStops} tempat`
-          : "Fase konfirmasi dan permintaan tambahan"}
+            ? "Menyusun rute"
+            : viewMode === "result"
+              ? `Hasil siap: ${totalResultStops} tempat`
+              : "Fase konfirmasi dan permintaan tambahan"}
       </p>
 
       {/* Latar sesuai langkah & fase */}
@@ -1564,7 +1714,7 @@ export default function CreateItineraryPage() {
 
       {/* Indikator progres tipis di tepi atas */}
       <div className="relative z-20 w-full">
-        <div className="h-1 w-full bg-white/10">
+        <div className="h-[2px] w-full bg-white/10">
           <motion.div
             className="h-full bg-[#2EC4B6] origin-left"
             initial={false}
@@ -1572,9 +1722,9 @@ export default function CreateItineraryPage() {
             transition={{ duration: reduced ? 0 : 0.45, ease: EASE }}
           />
         </div>
-        <div className="grid grid-cols-3 items-center px-5 sm:px-8 pt-4">
+        <div className="grid grid-cols-3 items-center px-4 sm:px-8 pt-3.5">
           <div />
-          <div className="flex items-center justify-center gap-2">
+          <div className="flex items-center justify-center gap-1.5">
             {[0, 1, 2, 3, 4, 5, 6].map((dot) => {
               const currentIdx = phase === -1 ? 0 : phase === 1 ? wizardStep : 6;
               const active = currentIdx === dot;
@@ -1592,13 +1742,12 @@ export default function CreateItineraryPage() {
                     setWizardStep(dot);
                   }}
                   aria-label={`Tahap ${dot + 1}`}
-                  className={`h-2 rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] ${
-                    active
-                      ? "w-7 bg-[#2EC4B6]"
-                      : done
-                      ? "w-2.5 bg-[#F4A261]"
-                      : "w-2.5 bg-white/25"
-                  } ${clickable ? "cursor-pointer" : "cursor-default"}`}
+                  className={`h-[3px] rounded-[2px] transition-all focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] ${active
+                    ? "w-7 bg-[#2EC4B6]"
+                    : done
+                      ? "w-3 bg-[#F4A261]"
+                      : "w-2 bg-white/25"
+                    } ${clickable ? "cursor-pointer" : "cursor-default"}`}
                 />
               );
             })}
@@ -1609,14 +1758,18 @@ export default function CreateItineraryPage() {
                 type="button"
                 disabled={savedResult}
                 onClick={handleSaveResult}
-                className="sticky top-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold min-h-[40px] transition-colors focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] disabled:opacity-90 disabled:cursor-default"
+                className="sticky top-4 inline-flex items-center gap-1 sm:gap-1.5 lg:gap-2 px-2.5 py-1 sm:px-3.5 sm:py-1.5 lg:px-5 lg:py-2.5 rounded-full text-[11px] sm:text-xs lg:text-sm font-bold min-h-[30px] sm:min-h-[36px] lg:min-h-[42px] transition-colors focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] disabled:opacity-90 disabled:cursor-default"
                 style={{
                   background: savedResult ? "#2EC4B6" : "#F4A261",
                   color: "#0B3B45",
                 }}
               >
-                {savedResult ? <Check size={14} /> : <Bookmark size={14} />}
-                <span>{savedResult ? "Tersimpan" : "Simpan"}</span>
+                {savedResult ? (
+                  <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 lg:w-4 lg:h-4" />
+                ) : (
+                  <Bookmark className="w-3 h-3 sm:w-3.5 sm:h-3.5 lg:w-4 lg:h-4" />
+                )}
+                <span>{savedResult ? t("Tersimpan", "Saved") : t("Simpan", "Save")}</span>
               </button>
             )}
           </div>
@@ -1644,15 +1797,15 @@ export default function CreateItineraryPage() {
             className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-6 py-6"
           >
             <div className="max-w-4xl w-full text-center space-y-6">
-              <div className="space-y-3">
-                <p className="text-sm sm:text-base font-semibold tracking-wide text-[#2EC4B6]">
+              <div className="space-y-2.5">
+                <p className="font-mono text-xs tracking-wide text-[#2EC4B6]">
                   {currentSubtitle}
                 </p>
                 <h1
                   ref={headingRef}
                   tabIndex={-1}
                   style={{ outline: "none" }}
-                  className="text-3xl sm:text-5xl lg:text-[48px] font-extrabold leading-[1.12] tracking-tight text-[#FBF5E9] outline-none"
+                  className="editorial-title text-xl sm:text-2xl lg:text-[1.85rem] font-bold leading-[1.12] text-[#FBF5E9] outline-none"
                 >
                   {currentTitleWords.map((word, idx) => (
                     <motion.span
@@ -1674,11 +1827,11 @@ export default function CreateItineraryPage() {
 
               {wizardStep === 0 && (
                 <div className="max-w-3xl mx-auto space-y-5">
-                  <div className="rounded-3xl bg-[#0B4F5C]/90 border-2 border-[#2EC4B6]/45 p-5 sm:p-6 space-y-4 text-left shadow-xl">
-                    <label htmlFor="first-destination" className="block text-sm font-bold text-[#FBF5E9]">
+                  <div className="rounded-[8px] sm:rounded-tl-[24px] sm:rounded-br-[24px] bg-[#0B4F5C]/90 border border-[#2EC4B6]/40 p-4 sm:p-6 space-y-4 text-left">
+                    <label htmlFor="first-destination" className="block text-xs sm:text-sm lg:text-base font-bold text-[#FBF5E9]">
                       Kota atau daerah tujuan di Indonesia
                     </label>
-                    <div className="flex flex-col sm:flex-row gap-3">
+                    <div className="flex flex-row items-center gap-2 sm:gap-3">
                       <input
                         id="first-destination"
                         type="search"
@@ -1696,15 +1849,15 @@ export default function CreateItineraryPage() {
                         }}
                         placeholder="Contoh: Padang, Yogyakarta, Bali"
                         autoComplete="address-level2"
-                        className="w-full min-w-0 rounded-xl bg-[#FBF5E9] text-[#0A1A1C] px-4 py-3 text-base font-semibold"
+                        className="flex-1 min-w-0 rounded-xl bg-[#FBF5E9] text-[#0A1A1C] px-3 py-1.5 sm:px-3.5 sm:py-2.5 lg:px-4 lg:py-3 text-xs sm:text-sm lg:text-base font-semibold"
                       />
                       <button
                         type="button"
                         disabled={lookupBusy || destinationName.trim().length < 2}
                         onClick={() => resolveDestination(destinationName, false)}
-                        className="shrink-0 rounded-xl bg-[#F4A261] text-[#0B3B45] px-5 py-3 font-bold min-h-[48px] disabled:opacity-50"
+                        className="shrink-0 rounded-xl bg-[#F4A261] text-[#0B3B45] px-3 py-1.5 sm:px-4 sm:py-2.5 lg:px-5 lg:py-3 text-[11px] sm:text-sm lg:text-base font-bold min-h-[34px] sm:min-h-[42px] lg:min-h-[48px] whitespace-nowrap disabled:opacity-50"
                       >
-                        {lookupBusy ? "Mencari tempat..." : "Cari daerah"}
+                        {lookupBusy ? "Mencari..." : "Cari daerah"}
                       </button>
                     </div>
                     {destinationResolved && (
@@ -1719,7 +1872,7 @@ export default function CreateItineraryPage() {
                     )}
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 lg:gap-3">
                     {QUICK_DESTINATIONS.map((city) => {
                       const active = destinationResolved && destinationName.toLowerCase() === city.toLowerCase();
                       return (
@@ -1734,17 +1887,16 @@ export default function CreateItineraryPage() {
                           }}
                           whileHover={reduced ? {} : { y: -2 }}
                           whileTap={reduced ? {} : { scale: 0.97 }}
-                          className={`rounded-2xl p-3.5 text-center border-2 transition-colors min-h-[54px] flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] ${
-                            active
-                              ? "bg-[#0B4F5C]/90 border-[#2EC4B6] shadow-[0_0_24px_rgba(46,196,182,0.25)]"
-                              : "bg-[#0A1A1C]/55 border-white/15 hover:border-white/35"
-                          }`}
+                          className={`rounded-xl px-2.5 py-2 sm:px-3 sm:py-2.5 lg:p-3.5 text-center border transition-colors min-h-[38px] sm:min-h-[42px] lg:min-h-[48px] flex items-center justify-center gap-1.5 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] ${active
+                            ? "bg-[#0B4F5C]/90 border-[#2EC4B6] shadow-[0_0_24px_rgba(46,196,182,0.25)]"
+                            : "bg-[#0A1A1C]/55 border-white/15 hover:border-white/35"
+                            }`}
                         >
-                          <MapPin size={16} className={active ? "text-[#F4A261]" : "text-[#2EC4B6]"} />
-                          <span className="text-sm sm:text-base font-bold text-[#FBF5E9]">{city}</span>
+                          <MapPin size={13} className={active ? "text-[#F4A261]" : "text-[#2EC4B6]"} />
+                          <span className="text-[11.5px] sm:text-xs lg:text-sm font-bold text-[#FBF5E9] truncate">{city}</span>
                           {active && (
-                            <span className="w-4 h-4 rounded-full bg-[#2EC4B6] text-[#0A1A1C] inline-flex items-center justify-center">
-                              <Check size={11} strokeWidth={3} />
+                            <span className="w-4 h-4 rounded-full bg-[#2EC4B6] text-[#0A1A1C] inline-flex items-center justify-center flex-shrink-0">
+                              <Check size={10} strokeWidth={3} />
                             </span>
                           )}
                         </motion.button>
@@ -1756,7 +1908,7 @@ export default function CreateItineraryPage() {
 
               {wizardStep === 1 && (
                 <div className="max-w-3xl mx-auto space-y-5">
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 lg:gap-3">
                     {[
                       { days: 2, label: "2 Hari", subtitle: "Singkat & padat" },
                       { days: 3, label: "3 Hari", subtitle: "Akhir pekan panjang" },
@@ -1780,31 +1932,30 @@ export default function CreateItineraryPage() {
                           }}
                           whileHover={reduced ? {} : { y: -2 }}
                           whileTap={reduced ? {} : { scale: 0.97 }}
-                          className={`rounded-3xl p-4 text-center border-2 transition-colors min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] space-y-1 ${
-                            active
-                              ? "bg-[#0B4F5C]/90 border-[#2EC4B6] shadow-[0_0_24px_rgba(46,196,182,0.25)]"
-                              : "bg-[#0A1A1C]/55 border-white/15 hover:border-white/35"
-                          }`}
+                          className={`rounded-xl sm:rounded-2xl p-2.5 sm:p-3 lg:p-4 text-center border transition-colors min-h-[42px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] space-y-0.5 sm:space-y-1 ${active
+                            ? "bg-[#0B4F5C]/90 border-[#2EC4B6] shadow-[0_0_24px_rgba(46,196,182,0.25)]"
+                            : "bg-[#0A1A1C]/55 border-white/15 hover:border-white/35"
+                            }`}
                         >
                           <div className="flex items-center justify-center gap-1.5">
-                            <span className="text-lg sm:text-xl font-extrabold text-[#FBF5E9]">
+                            <span className="text-xs sm:text-sm lg:text-base font-extrabold text-[#FBF5E9]">
                               {preset.label}
                             </span>
                             {active && (
-                              <span className="w-5 h-5 rounded-full bg-[#2EC4B6] text-[#0A1A1C] inline-flex items-center justify-center">
-                                <Check size={12} strokeWidth={3} />
+                              <span className="w-4 h-4 rounded-full bg-[#2EC4B6] text-[#0A1A1C] inline-flex items-center justify-center">
+                                <Check size={11} strokeWidth={3} />
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-[#FBF5E9]/75">{preset.subtitle}</p>
+                          <p className="text-[10px] sm:text-xs text-[#FBF5E9]/75">{preset.subtitle}</p>
                         </motion.button>
                       );
                     })}
                   </div>
 
-                  <div className="rounded-3xl bg-[#0B4F5C]/90 border-2 border-[#2EC4B6]/45 p-5 sm:p-6 space-y-5 text-left shadow-xl">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <label htmlFor="wizard-start-date" className="text-sm font-bold text-[#FBF5E9] flex flex-col gap-2">
+                  <div className="rounded-2xl sm:rounded-3xl bg-[#0B4F5C]/90 border-2 border-[#2EC4B6]/45 p-3.5 sm:p-5 lg:p-6 space-y-3 sm:space-y-4 lg:space-y-5 text-left shadow-xl">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
+                      <label htmlFor="wizard-start-date" className="text-xs sm:text-sm lg:text-base font-bold text-[#FBF5E9] flex flex-col gap-1 sm:gap-2">
                         <span>Tanggal berangkat</span>
                         <input
                           id="wizard-start-date"
@@ -1820,10 +1971,10 @@ export default function CreateItineraryPage() {
                               endDate: addDaysIso(nextStart, Math.max(0, Number(f.days || 1) - 1)),
                             }));
                           }}
-                          className="rounded-xl bg-[#FBF5E9] text-[#0A1A1C] px-4 py-2.5 font-semibold"
+                          className="rounded-xl bg-[#FBF5E9] text-[#0A1A1C] px-3 py-1.5 sm:px-3.5 sm:py-2 lg:px-4 lg:py-2.5 text-xs sm:text-sm lg:text-base font-semibold"
                         />
                       </label>
-                      <label htmlFor="wizard-end-date" className="text-sm font-bold text-[#FBF5E9] flex flex-col gap-2">
+                      <label htmlFor="wizard-end-date" className="text-xs sm:text-sm lg:text-base font-bold text-[#FBF5E9] flex flex-col gap-1 sm:gap-2">
                         <span>Tanggal pulang</span>
                         <input
                           id="wizard-end-date"
@@ -1843,19 +1994,19 @@ export default function CreateItineraryPage() {
                               days: computedDays,
                             }));
                           }}
-                          className="rounded-xl bg-[#FBF5E9] text-[#0A1A1C] px-4 py-2.5 font-semibold"
+                          className="rounded-xl bg-[#FBF5E9] text-[#0A1A1C] px-3 py-1.5 sm:px-3.5 sm:py-2 lg:px-4 lg:py-2.5 text-xs sm:text-sm lg:text-base font-semibold"
                         />
                       </label>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-white/15">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pt-2.5 sm:pt-3 border-t border-white/15">
                       <div>
-                        <p className="text-sm font-bold text-[#FBF5E9]">Jumlah hari perjalanan</p>
-                        <p className="text-xs text-[#FBF5E9]/75">
+                        <p className="text-xs sm:text-sm lg:text-base font-bold text-[#FBF5E9]">Jumlah hari perjalanan</p>
+                        <p className="text-[10.5px] sm:text-xs lg:text-sm text-[#FBF5E9]/75">
                           {formatIndoShortDate(form.date)} – {formatIndoShortDate(resolvedEndDate)}
                         </p>
                       </div>
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2 sm:gap-3">
                         <button
                           type="button"
                           aria-label="Kurangi durasi"
@@ -1869,11 +2020,11 @@ export default function CreateItineraryPage() {
                               endDate: addDaysIso(f.date || suggestedTripDate(), nextDays - 1),
                             }));
                           }}
-                          className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-[#FBF5E9] flex items-center justify-center"
+                          className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-white/15 hover:bg-white/25 text-[#FBF5E9] flex items-center justify-center"
                         >
-                          <Minus size={15} />
+                          <Minus size={14} />
                         </button>
-                        <span className="font-extrabold text-lg min-w-[4.5rem] text-center">
+                        <span className="font-extrabold text-sm sm:text-base lg:text-lg min-w-[3.5rem] sm:min-w-[4.5rem] text-center">
                           {form.days || 1} hari
                         </span>
                         <button
@@ -1889,9 +2040,9 @@ export default function CreateItineraryPage() {
                               endDate: addDaysIso(f.date || suggestedTripDate(), nextDays - 1),
                             }));
                           }}
-                          className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-[#FBF5E9] flex items-center justify-center"
+                          className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-white/15 hover:bg-white/25 text-[#FBF5E9] flex items-center justify-center"
                         >
-                          <Plus size={15} />
+                          <Plus size={14} />
                         </button>
                       </div>
                     </div>
@@ -1900,7 +2051,7 @@ export default function CreateItineraryPage() {
               )}
 
               {wizardStep === 2 && (
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
+                <div className="flex flex-wrap justify-center gap-2 sm:gap-3 lg:gap-4 max-w-4xl mx-auto">
                   {TASTE_OPTIONS.map((opt) => {
                     const active = form.interests.includes(opt.id);
                     const nonLodgingPlaces = places.filter((p) => p.kind !== "lodging");
@@ -1909,8 +2060,8 @@ export default function CreateItineraryPage() {
                     );
                     const catCount = hasCategoryData
                       ? nonLodgingPlaces.filter((p) =>
-                          Array.isArray(p.categories) && p.categories.includes(opt.id),
-                        ).length
+                        Array.isArray(p.categories) && p.categories.includes(opt.id),
+                      ).length
                       : null;
                     return (
                       <motion.button
@@ -1922,30 +2073,28 @@ export default function CreateItineraryPage() {
                         whileTap={reduced ? {} : { scale: 0.97 }}
                         animate={reduced ? {} : { scale: active ? 1.02 : 1 }}
                         transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                        className={`group relative rounded-3xl p-5 text-center border-2 transition-colors min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] ${
-                          active
-                            ? "bg-[#0B4F5C]/90 border-[#2EC4B6] shadow-[0_0_28px_rgba(46,196,182,0.25)]"
-                            : "bg-[#0A1A1C]/55 border-white/15 hover:border-white/35"
-                        }`}
+                        className={`w-[calc(50%-0.25rem)] sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(33.333%-0.67rem)] group relative rounded-2xl lg:rounded-3xl p-2.5 sm:p-3.5 lg:p-5 text-center border transition-colors min-h-[42px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] ${active
+                          ? "bg-[#0B4F5C]/90 border-[#2EC4B6] shadow-[0_0_24px_rgba(46,196,182,0.22)]"
+                          : "bg-[#0A1A1C]/55 border-white/15 hover:border-white/35"
+                          }`}
                       >
                         <TasteIllustration id={opt.id} active={active} reduced={reduced} />
-                        <div className="mt-3 space-y-1">
-                          <div className="flex items-center justify-center gap-2">
-                            <span className="text-xl font-extrabold text-[#FBF5E9]">
+                        <div className="mt-1.5 sm:mt-2 lg:mt-3 space-y-0.5 lg:space-y-1">
+                          <div className="flex items-center justify-center gap-1.5">
+                            <span className="text-xs sm:text-sm lg:text-lg font-extrabold text-[#FBF5E9] leading-tight">
                               {opt.label}
                             </span>
                             {active && (
-                              <span className="w-5 h-5 rounded-full bg-[#2EC4B6] text-[#0A1A1C] inline-flex items-center justify-center">
-                                <Check size={13} strokeWidth={3} />
+                              <span className="w-4 h-4 lg:w-5 lg:h-5 rounded-full bg-[#2EC4B6] text-[#0A1A1C] inline-flex items-center justify-center flex-shrink-0">
+                                <Check size={11} strokeWidth={3} />
                               </span>
                             )}
                           </div>
-                          <p className="text-sm text-[#FBF5E9]/75">{opt.subtitle}</p>
+                          <p className="text-[10px] sm:text-xs lg:text-sm text-[#FBF5E9]/75 leading-snug line-clamp-2">{opt.subtitle}</p>
                           {catCount !== null && (
                             <p
-                              className={`text-xs font-medium pt-0.5 ${
-                                catCount > 0 ? "text-[#2EC4B6]" : "text-[#FBF5E9]/50"
-                              }`}
+                              className={`text-[10px] sm:text-[11px] lg:text-xs font-medium pt-0.5 ${catCount > 0 ? "text-[#2EC4B6]" : "text-[#FBF5E9]/50"
+                                }`}
                             >
                               {catCount > 0
                                 ? `${catCount} tempat tersedia`
@@ -1960,8 +2109,8 @@ export default function CreateItineraryPage() {
               )}
 
               {wizardStep === 3 && (
-                <div className="space-y-5 max-w-4xl mx-auto">
-                  <div className="flex flex-wrap justify-center gap-4">
+                <div className="space-y-4 sm:space-y-5 max-w-4xl lg:max-w-6xl mx-auto">
+                  <div className="flex flex-wrap justify-center gap-2 sm:gap-3 lg:gap-4">
                     {COMPANION_OPTIONS.map((opt) => {
                       const active = companionId === opt.id;
                       return (
@@ -1978,24 +2127,23 @@ export default function CreateItineraryPage() {
                           whileTap={reduced ? {} : { scale: 0.97 }}
                           animate={reduced ? {} : { scale: active ? 1.02 : 1 }}
                           transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                          className={`w-full sm:w-[240px] rounded-3xl p-5 text-center border-2 transition-colors min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] space-y-1.5 ${
-                            active
-                              ? "bg-[#0B4F5C]/90 border-[#2EC4B6] shadow-[0_0_28px_rgba(46,196,182,0.25)]"
-                              : "bg-[#0A1A1C]/55 border-white/15 hover:border-white/35"
-                          }`}
+                          className={`w-[calc(50%-0.25rem)] sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(20%-0.8rem)] rounded-2xl lg:rounded-3xl p-2.5 sm:p-3.5 lg:p-5 text-center border transition-colors min-h-[42px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] space-y-0.5 sm:space-y-1 ${active
+                            ? "bg-[#0B4F5C]/90 border-[#2EC4B6] shadow-[0_0_24px_rgba(46,196,182,0.22)]"
+                            : "bg-[#0A1A1C]/55 border-white/15 hover:border-white/35"
+                            }`}
                         >
-                          <div className="flex items-center justify-center gap-2">
-                            <span className="text-xl font-extrabold text-[#FBF5E9]">
+                          <div className="flex items-center justify-center gap-1.5">
+                            <span className="text-xs sm:text-sm lg:text-lg font-extrabold text-[#FBF5E9]">
                               {opt.label}
                             </span>
                             {active && (
-                              <span className="w-5 h-5 rounded-full bg-[#2EC4B6] text-[#0A1A1C] inline-flex items-center justify-center">
-                                <Check size={13} strokeWidth={3} />
+                              <span className="w-4 h-4 lg:w-5 lg:h-5 rounded-full bg-[#2EC4B6] text-[#0A1A1C] inline-flex items-center justify-center flex-shrink-0">
+                                <Check size={11} strokeWidth={3} />
                               </span>
                             )}
                           </div>
-                          <p className="text-sm text-[#FBF5E9]/75">{opt.subtitle}</p>
-                          <p className="text-xs font-semibold text-[#2EC4B6]">
+                          <p className="text-[10px] sm:text-xs lg:text-sm text-[#FBF5E9]/75 leading-snug">{opt.subtitle}</p>
+                          <p className="text-[10px] sm:text-[11px] lg:text-xs font-semibold text-[#2EC4B6]">
                             {opt.adults} orang
                           </p>
                         </motion.button>
@@ -2003,12 +2151,12 @@ export default function CreateItineraryPage() {
                     })}
                   </div>
 
-                  <div className="max-w-md mx-auto rounded-2xl bg-[#0B4F5C]/90 border border-[#2EC4B6]/45 px-5 py-3.5 flex items-center justify-between gap-4">
-                    <div className="text-left">
-                      <p className="text-sm font-bold text-[#FBF5E9]">Jumlah tepat peserta</p>
-                      <p className="text-xs text-[#FBF5E9]/75">Sesuaikan antara 1 hingga 20 orang</p>
+                  <div className="max-w-md lg:max-w-lg mx-auto rounded-2xl bg-[#0B4F5C]/90 border border-[#2EC4B6]/45 px-3.5 py-2.5 sm:px-5 sm:py-3.5 lg:px-6 lg:py-4 flex items-center justify-between gap-2.5 sm:gap-4">
+                    <div className="text-left min-w-0">
+                      <p className="text-xs sm:text-sm lg:text-base font-bold text-[#FBF5E9] leading-tight">Jumlah tepat peserta</p>
+                      <p className="text-[10.5px] sm:text-xs lg:text-sm text-[#FBF5E9]/75 leading-snug">Sesuaikan antara 1 hingga 20 orang</p>
                     </div>
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                       <button
                         type="button"
                         aria-label="Kurangi jumlah orang"
@@ -2018,11 +2166,11 @@ export default function CreateItineraryPage() {
                           setCompanionId(inferCompanionId(nextAdults));
                           setForm((f) => ({ ...f, adults: nextAdults }));
                         }}
-                        className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-[#FBF5E9] flex items-center justify-center"
+                        className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-white/15 hover:bg-white/25 text-[#FBF5E9] flex items-center justify-center"
                       >
                         <Minus size={14} />
                       </button>
-                      <span className="font-extrabold text-base min-w-[4.5rem] text-center">
+                      <span className="font-extrabold text-xs sm:text-sm lg:text-base min-w-[3.5rem] sm:min-w-[4.5rem] text-center whitespace-nowrap">
                         {form.adults || 1} orang
                       </span>
                       <button
@@ -2034,7 +2182,7 @@ export default function CreateItineraryPage() {
                           setCompanionId(inferCompanionId(nextAdults));
                           setForm((f) => ({ ...f, adults: nextAdults }));
                         }}
-                        className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-[#FBF5E9] flex items-center justify-center"
+                        className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-white/15 hover:bg-white/25 text-[#FBF5E9] flex items-center justify-center"
                       >
                         <Plus size={14} />
                       </button>
@@ -2044,8 +2192,8 @@ export default function CreateItineraryPage() {
               )}
 
               {wizardStep === 4 && (
-                <div className="space-y-5 max-w-3xl mx-auto">
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="space-y-4 sm:space-y-5 max-w-3xl mx-auto">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 lg:gap-3">
                     {BUDGET_TIERS.map((tier) => {
                       const active = budgetTierId === tier.id || parsedBudgetAmount === tier.amount;
                       return (
@@ -2059,14 +2207,13 @@ export default function CreateItineraryPage() {
                           }}
                           whileHover={reduced ? {} : { y: -2 }}
                           whileTap={reduced ? {} : { scale: 0.97 }}
-                          className={`rounded-3xl p-4 text-center border-2 transition-colors min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] space-y-1 ${
-                            active
-                              ? "bg-[#0B4F5C]/90 border-[#2EC4B6] shadow-[0_0_24px_rgba(46,196,182,0.25)]"
-                              : "bg-[#0A1A1C]/55 border-white/15 hover:border-white/35"
-                          }`}
+                          className={`rounded-xl sm:rounded-2xl p-2.5 sm:p-3 lg:p-4 text-center border transition-colors min-h-[42px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] space-y-0.5 sm:space-y-1 ${active
+                            ? "bg-[#0B4F5C]/90 border-[#2EC4B6] shadow-[0_0_24px_rgba(46,196,182,0.25)]"
+                            : "bg-[#0A1A1C]/55 border-white/15 hover:border-white/35"
+                            }`}
                         >
                           <div className="flex items-center justify-center gap-1.5">
-                            <span className="text-base sm:text-lg font-extrabold text-[#FBF5E9]">
+                            <span className="text-xs sm:text-sm lg:text-base font-extrabold text-[#FBF5E9]">
                               {tier.label}
                             </span>
                             {active && (
@@ -2075,14 +2222,14 @@ export default function CreateItineraryPage() {
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-[#FBF5E9]/75">{tier.subtitle}</p>
+                          <p className="text-[10px] sm:text-xs text-[#FBF5E9]/75">{tier.subtitle}</p>
                         </motion.button>
                       );
                     })}
                   </div>
 
-                  <div className="max-w-xl mx-auto rounded-3xl bg-[#0B4F5C]/90 border-2 border-[#2EC4B6]/45 p-5 sm:p-6 space-y-4 text-left shadow-xl">
-                    <label htmlFor="wizard-budget" className="block text-sm font-bold text-[#FBF5E9]">
+                  <div className="max-w-xl mx-auto rounded-2xl sm:rounded-3xl bg-[#0B4F5C]/90 border-2 border-[#2EC4B6]/45 p-3.5 sm:p-5 lg:p-6 space-y-2.5 sm:space-y-4 text-left shadow-xl">
+                    <label htmlFor="wizard-budget" className="block text-xs sm:text-sm lg:text-base font-bold text-[#FBF5E9]">
                       Atau masukkan nominal biaya (Rp)
                     </label>
                     <input
@@ -2095,9 +2242,9 @@ export default function CreateItineraryPage() {
                         setForm((f) => ({ ...f, budget: e.target.value }));
                       }}
                       placeholder="Contoh: 8.000.000"
-                      className="w-full rounded-xl bg-[#FBF5E9] text-[#0A1A1C] px-4 py-3 text-lg font-bold"
+                      className="w-full rounded-xl bg-[#FBF5E9] text-[#0A1A1C] px-3 py-1.5 sm:px-3.5 sm:py-2.5 lg:px-4 lg:py-3 text-xs sm:text-sm lg:text-base font-bold"
                     />
-                    <div className="flex flex-wrap gap-2" aria-label="Basis biaya">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2" aria-label="Basis biaya">
                       {[
                         { id: "person", label: "Per orang" },
                         { id: "group", label: "Total rombongan" },
@@ -2107,7 +2254,7 @@ export default function CreateItineraryPage() {
                           type="button"
                           aria-pressed={form.basis === option.id}
                           onClick={() => setForm((f) => ({ ...f, basis: option.id }))}
-                          className={`rounded-full px-4 py-2 text-sm font-bold ${
+                          className={`rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs lg:text-sm font-bold whitespace-nowrap ${
                             form.basis === option.id
                               ? "bg-[#F4A261] text-[#0B3B45]"
                               : "bg-white/10 text-[#FBF5E9]"
@@ -2118,7 +2265,7 @@ export default function CreateItineraryPage() {
                       ))}
                     </div>
                     {parsedBudgetAmount > 0 && (
-                      <p className="text-sm text-[#2EC4B6] font-semibold">
+                      <p className="text-[11px] sm:text-xs lg:text-sm text-[#2EC4B6] font-semibold">
                         Batas biaya: {rupiah(parsedBudgetAmount)}{" "}
                         {form.basis === "person"
                           ? `per orang · total ${rupiah(parsedBudgetAmount * Number(form.adults || 1))}`
@@ -2130,7 +2277,7 @@ export default function CreateItineraryPage() {
               )}
 
               {wizardStep === 5 && (
-                <div className="grid sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 lg:gap-4 max-w-4xl mx-auto">
                   {PLAN_PRIORITIES.map((opt) => {
                     const Icon = opt.icon;
                     const active = form.objective === opt.id;
@@ -2147,29 +2294,27 @@ export default function CreateItineraryPage() {
                         whileTap={reduced ? {} : { scale: 0.97 }}
                         animate={reduced ? {} : { scale: active ? 1.02 : 1 }}
                         transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                        className={`rounded-3xl p-6 text-center border-2 transition-colors min-h-[150px] flex flex-col items-center justify-center gap-3 focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] ${
-                          active
-                            ? "bg-[#0B4F5C]/90 border-[#2EC4B6] shadow-[0_0_28px_rgba(46,196,182,0.25)]"
-                            : "bg-[#0A1A1C]/55 border-white/15 hover:border-white/35"
-                        }`}
+                        className={`rounded-2xl lg:rounded-3xl p-3 sm:p-4 lg:p-5 text-center border transition-colors min-h-[104px] sm:min-h-[124px] lg:min-h-[144px] flex flex-col items-center justify-center gap-2 lg:gap-3 last:col-span-2 sm:last:col-span-1 focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] ${active
+                          ? "bg-[#0B4F5C]/90 border-[#2EC4B6] shadow-[0_0_24px_rgba(46,196,182,0.22)]"
+                          : "bg-[#0A1A1C]/55 border-white/15 hover:border-white/35"
+                          }`}
                       >
-                        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
-                          active ? "bg-[#F4A261] text-[#0B3B45]" : "bg-[#2EC4B6]/15 text-[#2EC4B6]"
-                        }`}>
-                          <Icon size={24} />
+                        <div className={`w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-xl lg:rounded-2xl flex items-center justify-center ${active ? "bg-[#F4A261] text-[#0B3B45]" : "bg-[#2EC4B6]/15 text-[#2EC4B6]"
+                          }`}>
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
                         </div>
-                        <div className="space-y-1">
-                          <div className="flex items-center justify-center gap-2">
-                            <span className="text-xl font-extrabold text-[#FBF5E9]">
+                        <div className="space-y-0.5 lg:space-y-1">
+                          <div className="flex items-center justify-center gap-1.5">
+                            <span className="text-xs sm:text-sm lg:text-lg font-extrabold text-[#FBF5E9]">
                               {opt.label}
                             </span>
                             {active && (
-                              <span className="w-5 h-5 rounded-full bg-[#2EC4B6] text-[#0A1A1C] inline-flex items-center justify-center">
-                                <Check size={13} strokeWidth={3} />
+                              <span className="w-4 h-4 lg:w-5 lg:h-5 rounded-full bg-[#2EC4B6] text-[#0A1A1C] inline-flex items-center justify-center flex-shrink-0">
+                                <Check size={11} strokeWidth={3} />
                               </span>
                             )}
                           </div>
-                          <p className="text-sm text-[#FBF5E9]/75">{opt.detail}</p>
+                          <p className="text-[10px] sm:text-xs lg:text-sm text-[#FBF5E9]/75 leading-snug">{opt.detail}</p>
                         </div>
                       </motion.button>
                     );
@@ -2187,13 +2332,12 @@ export default function CreateItineraryPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: -14 }}
             transition={{ duration: reduced ? 0 : 0.45, ease: EASE }}
-            className={`relative z-10 flex-1 flex flex-col items-center px-4 sm:px-6 ${
-              viewMode === "prompt"
-                ? "justify-end pt-6 pb-2"
-                : viewMode === "composing"
+            className={`relative z-10 flex-1 flex flex-col items-center px-4 sm:px-6 ${viewMode === "prompt"
+              ? "justify-end pt-6 pb-2"
+              : viewMode === "composing"
                 ? "justify-center py-6"
                 : "justify-start py-6 pb-20"
-            }`}
+              }`}
           >
             {viewMode === "composing" && (
               <div className="w-full max-w-4xl mx-auto space-y-5">
@@ -2293,17 +2437,17 @@ export default function CreateItineraryPage() {
                   savedSuccess={savedResult}
                 />
 
-                <div className="sticky bottom-3 sm:static z-20 flex flex-wrap gap-3 justify-center pt-2">
+                <div className="sticky bottom-3 sm:static z-20 flex flex-wrap gap-2.5 sm:gap-3 justify-center pt-2">
                   <button type="button" onClick={() => executePlan(form)}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm bg-[#F4A261] text-[#0B3B45] shadow-lg min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]">
-                    <RotateCcw size={15} /> Susun alternatif
+                    className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm bg-[#F4A261] text-[#0B3B45] shadow-lg min-h-[38px] sm:min-h-[42px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]">
+                    <RotateCcw size={14} /> Susun alternatif
                   </button>
                   <button
                     type="button"
                     onClick={performReset}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm bg-[#0A2F37]/95 border border-white/25 text-[#FBF5E9] hover:border-[#2EC4B6] shadow-lg min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm bg-[#0A2F37]/95 border border-white/25 text-[#FBF5E9] hover:border-[#2EC4B6] shadow-lg min-h-[38px] sm:min-h-[42px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
                   >
-                    <RotateCcw size={15} />
+                    <RotateCcw size={14} />
                     <span>Mulai lagi</span>
                   </button>
                 </div>
@@ -2313,14 +2457,14 @@ export default function CreateItineraryPage() {
             {viewMode === "prompt" && (
               <div className="w-full max-w-[760px] mx-auto flex flex-col items-center gap-6 my-auto py-4">
                 <div className="space-y-2 text-center">
-                  <p className="text-sm font-semibold tracking-wide text-[#2EC4B6]">
+                  <p className="font-mono text-xs tracking-wide text-[#2EC4B6]">
                     Ringkasan siap · Permintaan tambahan
                   </p>
                   <h1
                     ref={headingRef}
                     tabIndex={-1}
                     style={{ outline: "none" }}
-                    className="text-3xl sm:text-4xl font-extrabold tracking-tight text-center text-[#FBF5E9] outline-none"
+                    className="editorial-title text-xl sm:text-2xl lg:text-[1.85rem] font-bold text-center text-[#FBF5E9] outline-none"
                   >
                     Rancang perjalanan di {destinationName || "Indonesia"}
                   </h1>
@@ -2390,15 +2534,15 @@ export default function CreateItineraryPage() {
                 </div>
 
                 {/* Tombol utama tanpa tambahan */}
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => executePlan(form)}
-                  className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-extrabold text-base sm:text-lg bg-[#F4A261] text-[#0B3B45] shadow-xl hover:brightness-95 transition-all min-h-[54px] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] disabled:opacity-50"
-                >
-                  <span>Susun dengan data yang ada</span>
-                  <ArrowRight size={19} />
-                </button>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => executePlan(form)}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-6 sm:py-2.5 lg:px-7 lg:py-3 rounded-full font-bold text-xs sm:text-sm lg:text-base bg-[#F4A261] text-[#0B3B45] shadow-lg hover:brightness-95 transition-all min-h-[38px] sm:min-h-[42px] lg:min-h-[46px] whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] disabled:opacity-50"
+                  >
+                    <span>{t("Susun dengan data yang ada", "Build itinerary")}</span>
+                    <ArrowRight size={15} />
+                  </button>
 
                 {/* Pesan ramah jika layanan gagal */}
                 {error && (
@@ -2421,15 +2565,15 @@ export default function CreateItineraryPage() {
                 )}
 
                 {/* Kolom Ketik Additional sesuai Gambar 5 */}
-                <div className="w-full space-y-2.5">
-                  <p className="text-sm text-center text-[#FBF5E9]/85">
-                    Opsional: tambahkan permintaan atau catatan khusus di bawah lalu tekan panah. Jika tidak ada tambahan, tekan tombol “Susun dengan data yang ada” di atas.
+                <div className="w-full max-w-[330px] sm:max-w-md lg:max-w-xl mx-auto space-y-2">
+                  <p className="text-[11px] sm:text-xs lg:text-sm text-center text-[#FBF5E9]/85 leading-snug">
+                    Opsional: tambahkan permintaan atau catatan khusus.
                   </p>
-                  <div className="relative overflow-hidden rounded-[28px] bg-[#FBF5E9] text-[#0A1A1C] shadow-2xl ring-2 ring-transparent focus-within:ring-[#2EC4B6] transition-all">
+                  <div className="relative overflow-hidden rounded-2xl sm:rounded-[20px] bg-[#FBF5E9] text-[#0A1A1C] shadow-xl ring-2 ring-transparent focus-within:ring-[#2EC4B6] transition-all">
                     <textarea
                       ref={textareaRef}
                       data-hide-cursor="true"
-                      rows={3}
+                      rows={2}
                       disabled={busy}
                       value={text}
                       onChange={(e) => setText(e.target.value)}
@@ -2442,16 +2586,17 @@ export default function CreateItineraryPage() {
                       placeholder="Contoh: utamakan kuliner lokal legendaris, hindari jalan yang jauh, atau tambah wisata keluarga..."
                       aria-label="Ceritakan rencana perjalananmu"
                       style={{ outline: "none", border: "none", boxShadow: "none" }}
-                      className="w-full bg-transparent border-0 px-6 pt-5 pb-14 text-base sm:text-lg leading-relaxed text-[#0A1A1C] placeholder:text-[#0B3B45]/50 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none resize-none"
+                      className={`w-full bg-transparent border-0 pl-3 py-2 sm:pl-4 sm:py-2.5 lg:pl-5 lg:py-3 ${text.trim() ? "pr-20 sm:pr-24 lg:pr-24" : "pr-11 sm:pr-12 lg:pr-14"
+                        } text-[11px] sm:text-xs lg:text-sm leading-snug text-[#0A1A1C] placeholder:text-[#0B3B45]/50 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none resize-none`}
                     />
                     {text.trim() && (
                       <button
                         type="button"
                         onClick={() => setText("")}
                         aria-label="Hapus catatan"
-                        className="absolute right-18 bottom-4 w-9 h-9 rounded-full bg-[#0B3B45]/10 text-[#0B3B45] hover:bg-[#0B3B45]/20 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
+                        className="absolute right-11 sm:right-12 lg:right-14 top-1/2 -translate-y-1/2 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#0B3B45]/10 text-[#0B3B45] hover:bg-[#0B3B45]/20 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
                       >
-                        <X size={15} />
+                        <X className="w-3.5 h-3.5" />
                       </button>
                     )}
                     <button
@@ -2459,9 +2604,9 @@ export default function CreateItineraryPage() {
                       disabled={busy}
                       onClick={submitAdditionalAndPlan}
                       aria-label="Kirim permintaan"
-                      className="absolute right-3.5 bottom-3.5 w-12 h-12 rounded-full flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] bg-[#F4A261] text-[#0B3B45] hover:brightness-95 shadow-md disabled:opacity-50"
+                      className="absolute right-2 sm:right-2.5 lg:right-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] bg-[#F4A261] text-[#0B3B45] hover:brightness-95 shadow-md disabled:opacity-50"
                     >
-                      <ArrowRight size={20} />
+                      <ArrowRight className="w-4 h-4 sm:w-[17px] sm:h-[17px]" />
                     </button>
                   </div>
                 </div>
@@ -2472,7 +2617,7 @@ export default function CreateItineraryPage() {
       </AnimatePresence>
 
       {/* Navigasi bawah: Kembali di kiri bawah, Lanjut di kanan bawah */}
-      <div className="relative z-20 w-full px-5 sm:px-8 pb-6 pt-2 flex items-center justify-between">
+      <div className="sticky bottom-0 sm:static z-20 w-full px-4 sm:px-8 py-3 sm:py-6 bg-[#072930]/92 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-t border-white/10 sm:border-0 flex items-center justify-between gap-3">
         <div>
           {((phase === 2 && viewMode === "prompt") || (phase === 1 && wizardStep > 0)) && (
             <button
@@ -2486,9 +2631,9 @@ export default function CreateItineraryPage() {
                   setWizardStep((s) => Math.max(0, s - 1));
                 }
               }}
-              className="text-sm font-semibold text-[#FBF5E9]/85 hover:text-[#FBF5E9] min-h-[48px] px-3 focus:outline-none focus:underline"
+              className="text-xs sm:text-sm font-semibold text-[#FBF5E9]/85 hover:text-[#FBF5E9] min-h-[40px] px-3 focus:outline-none focus:underline"
             >
-              Kembali
+              {t("Kembali", "Back")}
             </button>
           )}
         </div>
@@ -2499,10 +2644,16 @@ export default function CreateItineraryPage() {
               type="button"
               disabled={!canProceedCurrentStep || lookupBusy}
               onClick={handleWizardNext}
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-bold text-base bg-[#F4A261] text-[#0B3B45] min-h-[48px] hover:brightness-95 transition-all focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] shadow-md disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2 sm:px-7 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm lg:text-base bg-[#F4A261] text-[#0B3B45] min-h-[40px] sm:min-h-[44px] hover:brightness-95 transition-all focus:outline-none focus:ring-2 focus:ring-[#2EC4B6] shadow-md disabled:opacity-50"
             >
-              <span>{lookupBusy ? "Mencari tempat..." : wizardStep === 5 ? "Lanjut ke review" : "Lanjut"}</span>
-              <ArrowRight size={17} />
+              <span>
+                {lookupBusy
+                  ? t("Mencari tempat...", "Finding places...")
+                  : wizardStep === 5
+                    ? t("Lanjut ke review", "Continue to review")
+                    : t("Lanjut", "Next")}
+              </span>
+              <ArrowRight size={15} />
             </button>
           )}
         </div>

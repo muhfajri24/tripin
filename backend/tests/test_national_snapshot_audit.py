@@ -168,7 +168,7 @@ def test_national_snapshot_passes_audit_and_five_day_smoke_plan():
     snapshot = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
     report = audit(snapshot, smoke_days=5)
     assert report["errors"] == []
-    assert report["auditTotals"]["totalAreas"] == 13
+    assert report["auditTotals"]["totalAreas"] == 15
     for area in report["areas"]:
         assert area["minimumCandidateMix"] is True
         assert area["categorySufficiency"] is True

@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
-
 /* Leaflet map */
 @import 'leaflet/dist/leaflet.css';
 
@@ -25,17 +23,33 @@
   --charcoal-light: #3D4F57;
   --charcoal-lighter: #6B7E85;
 
-  /* Typography */
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  /* Editorial Nusantara Brand Tokens (Original Cream + Ocean Teal + Warm Amber) */
+  --brand-teal: #0B4F5C;
+  --brand-teal-deep: #0d2221;
+  --brand-cream: #FFF9F0;
+  --surface-paper: #FFFFFF;
+  --surface-sand: #EAF4F4;
+  --brand-sand: #EAF4F4;
+  --brand-amber: #F4A261;
+  --brand-mint: #2EC4B6;
+  --brand-terracotta: #C8553D;
+  --ink-primary: #0A1A1C;
+  --ink-body: #0B3B45;
+  --ink-muted: #6B7E85;
 
-  /* Shadows */
-  --shadow-soft: 0 4px 20px rgba(37,50,56,0.08);
-  --shadow-card: 0 8px 30px rgba(37,50,56,0.12);
-  --shadow-hover: 0 20px 40px rgba(23,107,103,0.18);
-  --shadow-teal: 0 8px 24px rgba(23,107,103,0.3);
-  --shadow-coral: 0 8px 24px rgba(255,107,94,0.25);
-  --shadow-glow-teal: 0 0 30px rgba(23,107,103,0.4);
+  /* Typography */
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layered Subtle Shadows */
+  --shadow-soft: 0 1px 2px rgba(13, 34, 33, 0.04), 0 8px 22px -12px rgba(11, 79, 92, 0.08);
+  --shadow-card: 0 1px 3px rgba(13, 34, 33, 0.05), 0 12px 28px -14px rgba(11, 79, 92, 0.1);
+  --shadow-hover: 0 4px 12px rgba(13, 34, 33, 0.06), 0 18px 34px -16px rgba(11, 79, 92, 0.14);
+  --shadow-teal: 0 6px 18px -6px rgba(23, 107, 103, 0.25);
+  --shadow-coral: 0 6px 18px -6px rgba(255, 107, 94, 0.22);
+  --shadow-glow-teal: 0 4px 16px -4px rgba(23, 107, 103, 0.28);
 
   /* Radius */
   --radius-sm: 8px;
@@ -89,13 +103,28 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-body);
   background-color: var(--cream);
-  color: var(--charcoal);
+  color: var(--ink-body);
+  line-height: 1.6;
   margin: 0;
   padding: 0;
+  overflow-x: clip;
+  overscroll-behavior-y: contain;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tactile paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.022;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
 /* ===== SCROLLBAR ===== */
@@ -493,9 +522,90 @@ body {
 
 /* ===== FOCUS RING ===== */
 *:focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--brand-mint);
   outline-offset: 2px;
   border-radius: 8px;
+}
+
+/* ===== MOBILE-FIRST ERGONOMICS & ATMOSPHERIC SURFACE ===== */
+.heading-balance {
+  text-wrap: balance;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.aurora-teal-bg {
+  background-color: #0B4F5C;
+}
+
+/* ===== NUSANTARA MONOGRAPH EDITORIAL SURFACES ===== */
+.editorial-paper {
+  background: var(--surface-paper);
+  border: 1px solid rgba(11, 79, 92, 0.12);
+  box-shadow: 0 1px 2px rgba(13, 34, 33, 0.04), 0 10px 26px -14px rgba(11, 79, 92, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-paper:hover {
+  border-color: rgba(11, 79, 92, 0.24);
+  box-shadow: 0 2px 6px rgba(13, 34, 33, 0.05), 0 14px 30px -14px rgba(11, 79, 92, 0.12);
+}
+
+.editorial-frame-asym {
+  border-radius: 14px 4px 14px 4px;
+}
+
+@media (min-width: 640px) {
+  .editorial-frame-asym {
+    border-radius: 22px 4px 22px 4px;
+  }
+}
+
+.editorial-rule {
+  border-color: rgba(11, 79, 92, 0.12);
+}
+
+.editorial-body {
+  line-height: 1.65;
+}
+
+.bento-card {
+  background: var(--surface-paper);
+  border: 1px solid rgba(11, 79, 92, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(13, 34, 33, 0.04), 0 10px 26px -14px rgba(11, 79, 92, 0.08);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.bento-card:hover {
+  box-shadow: 0 2px 6px rgba(13, 34, 33, 0.05), 0 14px 30px -14px rgba(11, 79, 92, 0.12);
+  border-color: rgba(11, 79, 92, 0.24);
+}
+
+.editorial-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.mono-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid rgba(11, 79, 92, 0.16);
+  border-radius: 4px;
+}
+
+.glass-dark {
+  background: rgba(13, 34, 33, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* ===== SMOOTH IMAGE TRANSITION ===== */
@@ -518,7 +628,7 @@ img {
  .btn-primary { @apply inline-flex items-center justify-center bg-coral text-white rounded-xl px-5 py-3 font-bold hover:bg-coral-dark disabled:opacity-50 disabled:cursor-not-allowed; }
  .btn-secondary { @apply inline-flex items-center justify-center bg-sky text-teal rounded-xl px-4 py-2 font-semibold hover:bg-teal hover:text-white disabled:opacity-50 disabled:cursor-not-allowed; }
  .field { @apply flex flex-col gap-2 text-sm font-semibold min-w-0; }
- input:not([type=checkbox]), select, textarea { @apply border border-gray-300 rounded-lg px-3 py-2 text-charcoal bg-white max-w-full; }
- input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #176B67; outline-offset: 3px; }
+ input:not([type=checkbox]), select, textarea { @apply border border-gray-300 rounded-lg px-3 py-1.5 lg:py-2 text-xs sm:text-[13px] lg:text-sm text-charcoal bg-white max-w-full; }
+ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #2EC4B6; outline-offset: 2px; }
  th { @apply py-2 pr-3; }
 }

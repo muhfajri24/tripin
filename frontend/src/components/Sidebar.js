@@ -10,13 +10,14 @@ import logoFull from '../assets/logo-full.png';
 import logoIcon from '../assets/logo-icon.png';
 import { loadTrips } from '../services/itineraryStorage';
 import { AnimatedIcon, MagneticButton, useReducedMotion } from '../motion';
+import { useLanguage } from '../services/i18n';
 
 const navItems = [
-  { label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard', anim: 'bounce' },
-  { label: 'Local Discovery', icon: Compass, path: '/discovery', anim: 'rotate' },
-  { label: 'My Itineraries', icon: BookOpen, path: '/my-itineraries', dynamicBadge: 'trips', anim: 'scale' },
-  { label: 'Saved Places', icon: Heart, path: '/saved', anim: 'pulse' },
-  { label: 'Settings', icon: Settings, path: '/settings', anim: 'rotate' },
+  { id: 'Dashboard', en: 'Dashboard', icon: LayoutDashboard, path: '/dashboard', anim: 'bounce' },
+  { id: 'Eksplorasi Lokal', en: 'Local Discovery', icon: Compass, path: '/discovery', anim: 'rotate' },
+  { id: 'Rencana Saya', en: 'My Itineraries', icon: BookOpen, path: '/my-itineraries', dynamicBadge: 'trips', anim: 'scale' },
+  { id: 'Tempat Tersimpan', en: 'Saved Places', icon: Heart, path: '/saved', anim: 'pulse' },
+  { id: 'Pengaturan', en: 'Settings', icon: Settings, path: '/settings', anim: 'rotate' },
 ];
 
 function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onMobileClose }) {
@@ -53,13 +54,9 @@ function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onMobileClose }) {
           ease: [0.22, 1, 0.36, 1],
         }}
         className={clsx(
-          'hidden lg:flex flex-col text-white relative z-20 flex-shrink-0 select-none border-r',
-          collapsed ? 'w-[72px]' : 'w-[240px]'
+          'hidden lg:flex flex-col text-[#FFF9F0] relative z-20 flex-shrink-0 select-none bg-[#0d2221] border-r border-white/10',
+          collapsed ? 'w-[68px]' : 'w-[232px]'
         )}
-        style={{
-          background: '#0d2221',
-          borderColor: 'rgba(255, 255, 255, 0.06)',
-        }}
       >
         <SidebarContent
           collapsed={collapsed}
@@ -83,8 +80,7 @@ function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onMobileClose }) {
               stiffness: 280,
             }}
             aria-hidden={!mobileOpen}
-            className="flex lg:hidden flex-col text-white fixed left-0 top-0 h-full z-40 w-[260px] select-none shadow-2xl"
-            style={{ background: '#0d2221' }}
+            className="flex lg:hidden flex-col text-[#FFF9F0] fixed left-0 top-0 h-full z-40 w-[264px] select-none bg-[#0d2221] border-r border-white/10"
           >
             <SidebarContent
               collapsed={false}
@@ -112,6 +108,7 @@ function SidebarContent({
   prefersReduced,
 }) {
   const [hoveredItem, setHoveredItem] = useState(null);
+  const { t } = useLanguage();
 
   return (
     <div className="flex flex-col h-full py-4 px-3">
@@ -154,8 +151,8 @@ function SidebarContent({
           <button
             onClick={onToggleCollapse}
             className="w-6 h-6 rounded-lg flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors focus:outline-none"
-            title={collapsed ? 'Perluas Menu' : 'Ciutkan Menu'}
-            aria-label={collapsed ? 'Perluas Menu' : 'Ciutkan Menu'}
+            title={collapsed ? t('Perluas Menu', 'Expand Menu') : t('Ciutkan Menu', 'Collapse Menu')}
+            aria-label={collapsed ? t('Perluas Menu', 'Expand Menu') : t('Ciutkan Menu', 'Collapse Menu')}
           >
             {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
           </button>
@@ -163,7 +160,7 @@ function SidebarContent({
           <button
             onClick={onClose}
             className="w-7 h-7 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 focus:outline-none"
-            aria-label="Tutup menu"
+            aria-label={t('Tutup menu', 'Close menu')}
           >
             <X size={16} />
           </button>
@@ -178,30 +175,25 @@ function SidebarContent({
               navigate('/create');
               if (isMobile && onClose) onClose();
             }}
-            className="w-full flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-bold text-xs shadow-md group relative overflow-hidden"
-            style={{
-              background: '#F4A261',
-              color: '#0B3B45',
-            }}
-            aria-label="AI Trip Planner"
+            className="w-full flex items-center justify-center gap-2 rounded-[6px] px-3.5 py-2.5 font-semibold text-xs bg-[#F4A261] hover:bg-[#ef944c] text-[#0B3B45] transition-colors group relative overflow-hidden"
+            aria-label={t('Perencana AI', 'AI Trip Planner')}
           >
             <AnimatedIcon icon={Sparkles} size={15} animation="bounce" />
-            <span className="tracking-wide">AI Trip Planner</span>
+            <span className="tracking-tight">{t('Perencana AI', 'AI Trip Planner')}</span>
           </MagneticButton>
         ) : (
           <div className="relative group flex justify-center">
             <MagneticButton
               onClick={() => navigate('/create')}
-              className="w-11 h-11 flex items-center justify-center rounded-xl transition-all shadow-md"
-              style={{ background: '#F4A261', color: '#0B3B45' }}
-              aria-label="AI Trip Planner"
+              className="w-10 h-10 flex items-center justify-center rounded-[6px] bg-[#F4A261] hover:bg-[#ef944c] text-[#0B3B45] transition-colors"
+              aria-label={t('Perencana AI', 'AI Trip Planner')}
             >
-              <Sparkles size={16} />
+              <Sparkles size={15} strokeWidth={1.6} />
             </MagneticButton>
 
             {/* Collapsed Tooltip */}
             <div className="absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden group-hover:flex items-center px-2.5 py-1.5 rounded-lg bg-[#1a3836] border border-white/15 text-white text-xs font-semibold whitespace-nowrap shadow-xl z-50 pointer-events-none">
-              AI Trip Planner
+              {t('Perencana AI', 'AI Trip Planner')}
             </div>
           </div>
         )}
@@ -210,6 +202,7 @@ function SidebarContent({
       {/* Nav Items with Shared Layout Pill Transition */}
       <nav className="flex-1 space-y-1 relative">
         {navItems.map((item) => {
+          const itemLabel = t(item.id, item.en);
           let countBadge = null;
           if (item.dynamicBadge === 'trips' && tripCount > 0) countBadge = tripCount;
 
@@ -222,14 +215,14 @@ function SidebarContent({
             >
               <NavLink
                 to={item.path}
-                aria-label={item.label}
-                title={collapsed ? item.label : ''}
+                aria-label={itemLabel}
+                title={collapsed ? itemLabel : ''}
                 onClick={() => {
                   if (isMobile && onClose) onClose();
                 }}
                 className={({ isActive }) =>
                   clsx(
-                    'flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold relative transition-colors group z-10',
+                    'flex items-center gap-3 rounded-xl px-3 py-2.5 min-h-[44px] text-xs font-semibold relative transition-colors group z-10',
                     collapsed ? 'justify-center px-2' : '',
                     isActive
                       ? 'text-white font-bold'
@@ -248,16 +241,10 @@ function SidebarContent({
                             ? { duration: 0 }
                             : { type: 'spring', stiffness: 350, damping: 28 }
                         }
-                        className="absolute inset-0 rounded-xl bg-white/10 border border-white/10 shadow-inner z-[-1]"
+                        className="absolute inset-0 rounded-[6px] bg-white/10 border border-white/10 z-[-1]"
                       >
-                        {/* Glowing left edge indicator */}
-                        <div
-                          className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full"
-                          style={{
-                            background: 'linear-gradient(to bottom, #2EC4B6, #176B67)',
-                            boxShadow: '0 0 8px rgba(46, 196, 182, 0.6)',
-                          }}
-                        />
+                        {/* Crisp 2px edge rule */}
+                        <div className="absolute left-0 top-1.5 bottom-1.5 w-[2px] bg-[#2EC4B6]" />
                       </motion.div>
                     )}
 
@@ -275,7 +262,7 @@ function SidebarContent({
                     />
 
                     {!collapsed && (
-                      <span className="flex-1 text-left truncate">{item.label}</span>
+                      <span className="flex-1 text-left truncate">{itemLabel}</span>
                     )}
 
                     {!collapsed && countBadge !== null && (
@@ -296,7 +283,7 @@ function SidebarContent({
                   transition={{ duration: 0.15 }}
                   className="absolute left-full ml-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#143230] border border-white/15 text-white text-xs font-semibold whitespace-nowrap shadow-2xl z-50 pointer-events-none"
                 >
-                  <span>{item.label}</span>
+                  <span>{itemLabel}</span>
                   {countBadge !== null && (
                     <span className="bg-white/20 text-[10px] px-1 rounded-full">
                       {countBadge}

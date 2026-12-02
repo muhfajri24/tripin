@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import logoFull from '../assets/logo-full.png';
 import { mockLocalBusinesses, mockDestinations } from '../data/mockData';
+import { useLanguage } from '../services/i18n';
 
 // Register GSAP plugins once at module initialization (guard ScrollTrigger in JSDOM without matchMedia)
 if (typeof window === 'undefined' || typeof window.matchMedia === 'function') {
@@ -102,31 +103,37 @@ const exploreHdImages = {
   'lb-sum-2': '/images/explore/sumatra-3-rendang.jpg',
   'dest-sum-2': '/images/explore/sumatra-4-ngarai.jpg',
   'ex-sum-5': '/images/explore/sumatra-5-belitung.jpg',
+  'ex-sum-6': '/images/hero/hero-ampera.jpg',
   'dest-jaw-1': '/images/explore/jawa-1-bromo.jpg',
   'lb-jaw-2': '/images/explore/jawa-2-gudeg.jpg',
   'lb-jaw-1': '/images/explore/jawa-3-angklung.jpg',
   'dest-jaw-2': '/images/explore/jawa-4-prambanan.jpg',
   'ex-jaw-5': '/images/explore/jawa-5-ijen.jpg',
+  'ex-jaw-6': '/images/hero/hero-malioboro.jpg',
   'dest-ntt-1': '/images/explore/balinusra-1-padar.jpg',
   'lb-bali-2': '/images/explore/balinusra-2-celuk.jpg',
   'lb-bali-1': '/images/explore/balinusra-3-nasiayam.jpg',
   'dest-bali-1': '/images/explore/balinusra-4-uluwatu.jpg',
   'lb-ntb-2': '/images/explore/balinusra-5-sade.jpg',
+  'dest-bali-2': '/images/hero/hero-bali.jpg',
   'dest-kal-1': '/images/explore/kalimantan-1-tanjungputing.jpg',
   'lb-kal-1': '/images/explore/kalimantan-2-sotobanjar.jpg',
   'ex-kal-3': '/images/explore/kalimantan-3-derawan.jpg',
   'ex-kal-4': '/images/explore/kalimantan-4-terapung.jpg',
   'ex-kal-5': '/images/explore/kalimantan-5-dayak.jpg',
+  'ex-kal-6': 'https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&q=80',
   'dest-sul-1': '/images/explore/sulawesi-1-ketekesu.jpg',
   'lb-sul-1': '/images/explore/sulawesi-2-kopitoraja.jpg',
   'lb-sul-2': '/images/explore/sulawesi-3-pinisi.jpg',
   'ex-sul-4': '/images/explore/sulawesi-4-bunaken.jpg',
   'ex-sul-5': '/images/explore/sulawesi-5-wakatobi.jpg',
+  'ex-sul-6': 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',
   'dest-pap-2': '/images/explore/malukupapua-1-piaynemo.jpg',
   'lb-mal-1': '/images/explore/malukupapua-2-pala.jpg',
   'lb-pap-2': '/images/explore/malukupapua-3-noken.jpg',
   'dest-mal-1': '/images/explore/malukupapua-4-belgica.jpg',
   'ex-mp-5': '/images/explore/malukupapua-5-baliem.jpg',
+  'ex-mp-6': '/images/hero/hero-bandaneira.jpg',
 };
 
 const fallbackHeroByRegion = {
@@ -203,6 +210,46 @@ const exploreExtraPlaces = [
     isHiddenGem: true,
     isExample: true,
   },
+  {
+    id: 'ex-sum-6',
+    name: 'Jembatan Ampera & Sungai Musi Palembang',
+    region: 'sumatra',
+    isUMKM: false,
+    isHiddenGem: false,
+    isExample: true,
+  },
+  {
+    id: 'ex-jaw-6',
+    name: 'Kawasan Heritage Malioboro Yogyakarta',
+    region: 'jawa',
+    isUMKM: false,
+    isHiddenGem: false,
+    isExample: true,
+  },
+  {
+    id: 'ex-kal-6',
+    name: 'Hutan Hujan Betung Kerihun Kalimantan',
+    region: 'kalimantan',
+    isUMKM: false,
+    isHiddenGem: true,
+    isExample: true,
+  },
+  {
+    id: 'ex-sul-6',
+    name: 'Kepulauan Togean Sulawesi Tengah',
+    region: 'sulawesi',
+    isUMKM: false,
+    isHiddenGem: true,
+    isExample: true,
+  },
+  {
+    id: 'ex-mp-6',
+    name: 'Teluk & Gunung Api Banda Neira',
+    region: 'maluku-papua',
+    isUMKM: false,
+    isHiddenGem: true,
+    isExample: true,
+  },
 ];
 
 const exploreCatalogMap = new Map([
@@ -243,7 +290,7 @@ const exploreIslandDefs = [
     id: 'sumatra',
     name: 'Sumatra',
     centroid: { x: 138, y: 155 },
-    placeIds: ['dest-sum-1', 'lb-sum-1', 'lb-sum-2', 'dest-sum-2', 'ex-sum-5'],
+    placeIds: ['dest-sum-1', 'lb-sum-1', 'lb-sum-2', 'dest-sum-2', 'ex-sum-5', 'ex-sum-6'],
     shapes: (
       <>
         <circle cx="50" cy="45" r="4" />
@@ -259,7 +306,7 @@ const exploreIslandDefs = [
     id: 'jawa',
     name: 'Jawa',
     centroid: { x: 280, y: 274 },
-    placeIds: ['dest-jaw-1', 'lb-jaw-2', 'lb-jaw-1', 'dest-jaw-2', 'ex-jaw-5'],
+    placeIds: ['dest-jaw-1', 'lb-jaw-2', 'lb-jaw-1', 'dest-jaw-2', 'ex-jaw-5', 'ex-jaw-6'],
     shapes: (
       <>
         <path d="M 213 260 L 245 256 L 285 264 L 320 272 L 341 284 L 336 293 L 302 288 L 274 285 L 240 276 L 214 268 Z" />
@@ -271,7 +318,7 @@ const exploreIslandDefs = [
     id: 'bali-nusra',
     name: 'Bali & Nusa Tenggara',
     centroid: { x: 432, y: 300 },
-    placeIds: ['dest-ntt-1', 'lb-bali-2', 'lb-bali-1', 'dest-bali-1', 'lb-ntb-2'],
+    placeIds: ['dest-ntt-1', 'lb-bali-2', 'lb-bali-1', 'dest-bali-1', 'lb-ntb-2', 'dest-bali-2'],
     shapes: (
       <>
         <ellipse cx="357" cy="294" rx="10" ry="4.5" />
@@ -287,7 +334,7 @@ const exploreIslandDefs = [
     id: 'kalimantan',
     name: 'Kalimantan',
     centroid: { x: 326, y: 148 },
-    placeIds: ['dest-kal-1', 'lb-kal-1', 'ex-kal-3', 'ex-kal-4', 'ex-kal-5'],
+    placeIds: ['dest-kal-1', 'lb-kal-1', 'ex-kal-3', 'ex-kal-4', 'ex-kal-5', 'ex-kal-6'],
     shapes: (
       <path d="M 265 152 L 286 122 L 322 110 L 356 80 L 378 94 L 370 126 L 385 150 L 366 176 L 342 208 L 310 212 L 278 198 L 263 174 Z" />
     ),
@@ -296,7 +343,7 @@ const exploreIslandDefs = [
     id: 'sulawesi',
     name: 'Sulawesi',
     centroid: { x: 452, y: 176 },
-    placeIds: ['dest-sul-1', 'lb-sul-1', 'lb-sul-2', 'ex-sul-4', 'ex-sul-5'],
+    placeIds: ['dest-sul-1', 'lb-sul-1', 'lb-sul-2', 'ex-sul-4', 'ex-sul-5', 'ex-sul-6'],
     shapes: (
       <path d="M 426 144 L 464 128 L 502 122 L 504 131 L 468 139 L 444 155 L 456 168 L 488 164 L 486 174 L 452 180 L 456 202 L 478 232 L 466 236 L 444 208 L 434 214 L 424 240 L 414 236 L 418 202 L 416 174 Z" />
     ),
@@ -305,7 +352,7 @@ const exploreIslandDefs = [
     id: 'maluku-papua',
     name: 'Maluku & Papua',
     centroid: { x: 648, y: 202 },
-    placeIds: ['dest-pap-2', 'lb-mal-1', 'lb-pap-2', 'dest-mal-1', 'ex-mp-5'],
+    placeIds: ['dest-pap-2', 'lb-mal-1', 'lb-pap-2', 'dest-mal-1', 'ex-mp-5', 'ex-mp-6'],
     shapes: (
       <>
         <path d="M 532 128 L 548 124 L 544 142 L 558 148 L 542 162 L 534 150 Z" />
@@ -324,13 +371,14 @@ const exploreRegions = exploreIslandDefs.map((island) => {
 
   return {
     ...island,
-    places: places.slice(0, 5),
+    places: places.slice(0, 6),
     sampleCount: island.placeIds.length,
   };
 });
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const { isEn: readLandingEn } = useLanguage();
 
   const heroScopeRef = useRef(null);
   const headlineRef = useRef(null);
@@ -380,12 +428,12 @@ export default function LandingPage() {
 
       mm.add(
         {
-          isDesktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
-          isMobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
+          noMotionPref: '(prefers-reduced-motion: no-preference)',
+          finePointer: '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
           reduceMotion: '(prefers-reduced-motion: reduce)',
         },
         (context) => {
-          const { isDesktop, isMobile, reduceMotion } = context.conditions;
+          const { finePointer, reduceMotion } = context.conditions;
           const scopeEl = heroScopeRef.current;
 
           if (reduceMotion) {
@@ -447,88 +495,101 @@ export default function LandingPage() {
             });
           }
 
-          // Mobile fallback: static 2D map without route animation or parallax
-          if (isMobile) {
-            gsap.set(['.hero-pin', '.hero-pin-label'], { opacity: 1, scale: 1 });
-            if (routeMaskRef.current) {
-              gsap.set(routeMaskRef.current, { drawSVG: '100%' });
-            }
-          } else {
-            // 2. Curved dashed route drawing (DrawSVG on mask) & pins appearing sequentially
-            if (routeMaskRef.current) {
-              tl.fromTo(
-                routeMaskRef.current,
-                { drawSVG: '0%' },
-                { drawSVG: '100%', duration: 2.1, ease: 'power2.inOut' },
-                0.25
-              );
-            }
-
+          // 2. Curved dashed route drawing (DrawSVG on mask) & pins appearing sequentially on ALL viewports
+          if (routeMaskRef.current) {
             tl.fromTo(
-              '.hero-pin',
-              { scale: 0, opacity: 0, transformOrigin: 'center center' },
-              {
-                scale: 1,
-                opacity: 1,
-                duration: 0.45,
-                stagger: 0.24,
-                ease: 'back.out(1.7)',
-              },
-              0.2
-            );
-
-            tl.fromTo(
-              '.hero-pin-label',
-              { opacity: 0, y: 6 },
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.35,
-                stagger: 0.24,
-                ease: 'power2.out',
-              },
-              0.35
+              routeMaskRef.current,
+              { drawSVG: '0%' },
+              { drawSVG: '100%', duration: 2.1, ease: 'power2.inOut' },
+              0.25
             );
           }
 
-          // 3. Desktop-only subtle cursor parallax on map (mobile stays static 2D without parallax)
-          let handleMouseMove = null;
-          let handleMouseLeave = null;
+          tl.fromTo(
+            '.hero-pin',
+            { scale: 0, opacity: 0, transformOrigin: 'center center' },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.45,
+              stagger: 0.24,
+              ease: 'back.out(1.7)',
+            },
+            0.2
+          );
 
-          if (isDesktop && scopeEl && mapParallaxRef.current) {
-            const xTo = gsap.quickTo(mapParallaxRef.current, 'x', {
-              duration: 0.6,
-              ease: 'power3.out',
-            });
-            const yTo = gsap.quickTo(mapParallaxRef.current, 'y', {
-              duration: 0.6,
-              ease: 'power3.out',
-            });
+          tl.fromTo(
+            '.hero-pin-label',
+            { opacity: 0, y: 6 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.35,
+              stagger: 0.24,
+              ease: 'power2.out',
+            },
+            0.35
+          );
 
-            handleMouseMove = (e) => {
-              const rect = scopeEl.getBoundingClientRect();
-              const normX = (e.clientX - rect.left) / rect.width - 0.5;
-              const normY = (e.clientY - rect.top) / rect.height - 0.5;
-              xTo(normX * 22);
-              yTo(normY * 14);
-            };
+          // Gentle ambient pulse on map pins across all devices (mobile, tablet, laptop)
+          gsap.to('.hero-pin-glow', {
+            scale: 1.55,
+            opacity: 0.08,
+            transformOrigin: 'center center',
+            stagger: { each: 0.22, repeat: -1, yoyo: true },
+            duration: 1.4,
+            ease: 'sine.inOut',
+            delay: 2.2,
+          });
 
-            handleMouseLeave = () => {
-              xTo(0);
-              yTo(0);
-            };
+          // 3. Pointer parallax on map: cursor tracking on fine pointers + subtle breathing drift on touch viewports
+          let handlePointerMove = null;
+          let handlePointerLeave = null;
 
-            scopeEl.addEventListener('mousemove', handleMouseMove, { passive: true });
-            scopeEl.addEventListener('mouseleave', handleMouseLeave);
+          if (scopeEl && mapParallaxRef.current) {
+            if (finePointer) {
+              const xTo = gsap.quickTo(mapParallaxRef.current, 'x', {
+                duration: 0.6,
+                ease: 'power3.out',
+              });
+              const yTo = gsap.quickTo(mapParallaxRef.current, 'y', {
+                duration: 0.6,
+                ease: 'power3.out',
+              });
+
+              handlePointerMove = (e) => {
+                const rect = scopeEl.getBoundingClientRect();
+                const normX = (e.clientX - rect.left) / rect.width - 0.5;
+                const normY = (e.clientY - rect.top) / rect.height - 0.5;
+                xTo(normX * 20);
+                yTo(normY * 12);
+              };
+
+              handlePointerLeave = () => {
+                xTo(0);
+                yTo(0);
+              };
+
+              scopeEl.addEventListener('pointermove', handlePointerMove, { passive: true });
+              scopeEl.addEventListener('pointerleave', handlePointerLeave);
+            } else {
+              gsap.to(mapParallaxRef.current, {
+                y: -4,
+                repeat: -1,
+                yoyo: true,
+                duration: 2.8,
+                ease: 'sine.inOut',
+              });
+            }
           }
 
           return () => {
             if (split) split.revert();
-            if (scopeEl && handleMouseMove) {
-              scopeEl.removeEventListener('mousemove', handleMouseMove);
+            if (scopeEl && handlePointerMove) {
+              scopeEl.removeEventListener('pointermove', handlePointerMove);
             }
-            if (scopeEl && handleMouseLeave) {
-              scopeEl.removeEventListener('mouseleave', handleMouseLeave);
+            if (scopeEl && handlePointerLeave) {
+              scopeEl.removeEventListener('pointerleave', handlePointerLeave);
             }
           };
         }
@@ -539,7 +600,7 @@ export default function LandingPage() {
     { scope: heroScopeRef }
   );
 
-  // GSAP "Cara Kerja" Section: Pinned ScrollTrigger (desktop) + 3-step vertical scroll reveal (mobile)
+  // GSAP "Cara Kerja" Section: Unified Interactive Timeline across phone, tablet, and laptop
   useGSAP(
     () => {
       if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -547,15 +608,15 @@ export default function LandingPage() {
       }
 
       const mm = gsap.matchMedia();
+      let observer = null;
 
       mm.add(
         {
-          isDesktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
-          isMobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
+          noMotionPref: '(prefers-reduced-motion: no-preference)',
           reduceMotion: '(prefers-reduced-motion: reduce)',
         },
         (context) => {
-          const { isDesktop, isMobile, reduceMotion } = context.conditions;
+          const { reduceMotion } = context.conditions;
 
           if (reduceMotion) {
             if (demoTypedRef.current) demoTypedRef.current.textContent = caraKerjaPrompt;
@@ -571,7 +632,7 @@ export default function LandingPage() {
           }
 
           // Pulsing AI dots & blinking typing caret purely via GSAP transform + opacity
-          gsap.to('.ck-ai-dot, .ck-ai-dot-mobile', {
+          gsap.to('.ck-ai-dot', {
             opacity: 0.25,
             scale: 0.7,
             stagger: { each: 0.16, repeat: -1, yoyo: true },
@@ -587,24 +648,7 @@ export default function LandingPage() {
             ease: 'power1.inOut',
           });
 
-          if (isMobile) {
-            gsap.utils.toArray('.ck-mobile-step').forEach((step) => {
-              gsap.from(step, {
-                y: 26,
-                opacity: 0,
-                duration: 0.6,
-                ease: 'power3.out',
-                scrollTrigger: {
-                  trigger: step,
-                  start: 'top 86%',
-                  once: true,
-                },
-              });
-            });
-            return;
-          }
-
-          if (isDesktop && caraKerjaPinRef.current) {
+          if (caraKerjaPinRef.current) {
             if (demoTypedRef.current) demoTypedRef.current.textContent = '';
             gsap.set('.ck-stage-pill-1', { opacity: 1, scale: 1 });
             gsap.set(['.ck-stage-pill-2', '.ck-stage-pill-3'], { opacity: 0.4, scale: 0.96 });
@@ -617,20 +661,46 @@ export default function LandingPage() {
             gsap.set('.ck-total-est', { opacity: 0, y: 12 });
             gsap.set('.ck-route-mask-seg', { drawSVG: '0%', opacity: 0 });
 
-            // Play once when scrolled into view; never reverse/hide when scrolling back up
+            // Play once when scrolled into view across ALL viewports
             const tl = gsap.timeline({ paused: true });
             caraKerjaTlRef.current = tl;
 
+            const startCaraKerjaTl = () => {
+              if (tl.progress() === 0 && !tl.isActive()) {
+                tl.play();
+              }
+            };
+
             ScrollTrigger.create({
               trigger: caraKerjaPinRef.current,
-              start: 'top 70%',
+              start: 'top 92%',
               once: true,
-              onEnter: () => {
-                if (tl.progress() === 0 && !tl.isActive()) {
-                  tl.play();
-                }
-              },
+              onEnter: startCaraKerjaTl,
+              onEnterBack: startCaraKerjaTl,
             });
+
+            if (typeof IntersectionObserver !== 'undefined') {
+              observer = new IntersectionObserver(
+                (entries) => {
+                  if (entries.some((entry) => entry.isIntersecting)) {
+                    startCaraKerjaTl();
+                    if (observer) {
+                      observer.disconnect();
+                      observer = null;
+                    }
+                  }
+                },
+                { threshold: 0.05 }
+              );
+              observer.observe(caraKerjaPinRef.current);
+            }
+
+            if (typeof window !== 'undefined' && caraKerjaPinRef.current.getBoundingClientRect) {
+              const rect = caraKerjaPinRef.current.getBoundingClientRect();
+              if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
+                startCaraKerjaTl();
+              }
+            }
 
             // Stage 1: Auto-type prompt in input (3.4s)
             tl.to(
@@ -749,10 +819,17 @@ export default function LandingPage() {
                 10.4
               );
           }
+
+          return () => {
+            if (observer) {
+              observer.disconnect();
+              observer = null;
+            }
+          };
         }
       );
 
-      // Refresh ScrollTrigger once images and fonts settle so pin positions never shift
+      // Refresh ScrollTrigger once images, fonts, or viewport dimensions change
       const lenis = window.__lenis;
       const onLenisScroll = () => ScrollTrigger.update();
       if (lenis && typeof lenis.on === 'function') {
@@ -763,6 +840,12 @@ export default function LandingPage() {
         ScrollTrigger.refresh();
       };
 
+      let resizeTimer = null;
+      const handleResize = () => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(handleRefresh, 150);
+      };
+
       const imgs = Array.from(document.querySelectorAll('img'));
       const pendingImgs = imgs.filter((img) => !img.complete);
       pendingImgs.forEach((img) => {
@@ -771,20 +854,29 @@ export default function LandingPage() {
       });
 
       window.addEventListener('load', handleRefresh);
+      window.addEventListener('resize', handleResize);
+      window.addEventListener('orientationchange', handleResize);
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(handleRefresh).catch(() => {});
+        document.fonts.ready.then(handleRefresh).catch(() => { });
       }
       const rafId = requestAnimationFrame(handleRefresh);
 
       return () => {
         cancelAnimationFrame(rafId);
+        if (resizeTimer) clearTimeout(resizeTimer);
         window.removeEventListener('load', handleRefresh);
+        window.removeEventListener('resize', handleResize);
+        window.removeEventListener('orientationchange', handleResize);
         pendingImgs.forEach((img) => {
           img.removeEventListener('load', handleRefresh);
           img.removeEventListener('error', handleRefresh);
         });
         if (lenis && typeof lenis.off === 'function') {
           lenis.off('scroll', onLenisScroll);
+        }
+        if (observer) {
+          observer.disconnect();
+          observer = null;
         }
         caraKerjaTlRef.current = null;
         mm.revert();
@@ -805,6 +897,7 @@ export default function LandingPage() {
       }
 
       const mm = gsap.matchMedia();
+      let modeObserver = null;
 
       mm.add(
         {
@@ -847,21 +940,59 @@ export default function LandingPage() {
           };
 
           renderInitStats();
-          modeCounterTweenRef.current = gsap.to(initProxy, {
+          let modeCountStarted = false;
+          const initTween = gsap.to(initProxy, {
             cost: initialMode.cost,
             hours: initialMode.hours,
             places: initialMode.places,
             duration: 0.9,
             ease: 'power2.out',
+            paused: true,
             onUpdate: renderInitStats,
-            scrollTrigger: {
-              trigger: modeScopeRef.current,
-              start: 'top 78%',
-              once: true,
-            },
           });
+          modeCounterTweenRef.current = initTween;
+
+          const startModeCountUp = () => {
+            if (modeCountStarted) return;
+            modeCountStarted = true;
+            initTween.play();
+            if (modeObserver) {
+              modeObserver.disconnect();
+              modeObserver = null;
+            }
+          };
+
+          if (modeScopeRef.current) {
+            ScrollTrigger.create({
+              trigger: modeScopeRef.current,
+              start: 'top 92%',
+              once: true,
+              onEnter: startModeCountUp,
+              onEnterBack: startModeCountUp,
+            });
+
+            if (typeof IntersectionObserver !== 'undefined') {
+              modeObserver = new IntersectionObserver(
+                (entries) => {
+                  if (entries.some((entry) => entry.isIntersecting)) {
+                    startModeCountUp();
+                  }
+                },
+                { threshold: 0.05 }
+              );
+              modeObserver.observe(modeScopeRef.current);
+            }
+
+            if (modeScopeRef.current.getBoundingClientRect) {
+              const rect = modeScopeRef.current.getBoundingClientRect();
+              if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
+                startModeCountUp();
+              }
+            }
+          }
 
           modeAnimateFnRef.current = ({ modeIdx, currentMode, prevState }) => {
+            modeCountStarted = true;
             if (modeTabIndicatorRef.current) {
               gsap.to(modeTabIndicatorRef.current, {
                 xPercent: modeIdx * 100,
@@ -916,10 +1047,21 @@ export default function LandingPage() {
               onUpdate: renderStats,
             });
           };
+
+          return () => {
+            if (modeObserver) {
+              modeObserver.disconnect();
+              modeObserver = null;
+            }
+          };
         }
       );
 
       return () => {
+        if (modeObserver) {
+          modeObserver.disconnect();
+          modeObserver = null;
+        }
         modeAnimateFnRef.current = null;
         if (modeFlipTlRef.current) {
           modeFlipTlRef.current.kill();
@@ -998,7 +1140,7 @@ export default function LandingPage() {
     gsap.killTweensOf(window);
     document.documentElement.style.scrollBehavior = 'auto';
     gsap.to(window, {
-      scrollTo: { y: '#cara-kerja', offsetY: 0, autoKill: false },
+      scrollTo: { y: '#cara-kerja', offsetY: 56, autoKill: false },
       duration: prefersReduced ? 0 : 0.8,
       ease: 'power2.inOut',
       overwrite: 'auto',
@@ -1069,8 +1211,10 @@ export default function LandingPage() {
               return;
             }
 
-            const clampedX = Math.max(12, Math.min(rect.width - 196, rawX));
-            const clampedY = Math.max(12, Math.min(rect.height - 68, rawY));
+            const tooltipW = tooltip.offsetWidth || 168;
+            const tooltipH = tooltip.offsetHeight || 52;
+            const clampedX = Math.max(8, Math.min(Math.max(8, rect.width - tooltipW - 8), rawX));
+            const clampedY = Math.max(8, Math.min(Math.max(8, rect.height - tooltipH - 8), rawY));
 
             if (reduceMotion) {
               gsap.set(tooltip, { x: clampedX, y: clampedY });
@@ -1082,13 +1226,40 @@ export default function LandingPage() {
 
           const groups = gsap.utils.toArray('.explore-island-group');
           const cleanups = [];
+          let touchTooltipTimer = null;
+
+          const hideTooltip = (islandId, group) => {
+            if (hoveredIslandRef.current === islandId) hoveredIslandRef.current = null;
+            setHoveredIsland((prev) => (prev === islandId ? null : prev));
+            gsap.to(tooltip, {
+              opacity: 0,
+              scale: 0.94,
+              duration: reduceMotion ? 0 : 0.16,
+              ease: 'power2.in',
+              overwrite: 'auto',
+            });
+            const glow = group?.querySelector('.explore-island-glow');
+            if (glow) {
+              const isSelected = group.getAttribute('data-selected') === 'true';
+              gsap.to(glow, {
+                opacity: isSelected ? 0.55 : 0,
+                duration: reduceMotion ? 0 : 0.22,
+                ease: 'power2.out',
+                overwrite: 'auto',
+              });
+            }
+          };
 
           groups.forEach((group) => {
             const islandId = group.getAttribute('data-island-id');
             const islandMeta = exploreRegions.find((r) => r.id === islandId);
             const glow = group.querySelector('.explore-island-glow');
 
-            const onEnter = (e) => {
+            const showTooltip = (e, autoHide = false) => {
+              if (touchTooltipTimer) {
+                clearTimeout(touchTooltipTimer);
+                touchTooltipTimer = null;
+              }
               hoveredIslandRef.current = islandId;
               setHoveredIsland(islandId);
               positionTooltipAtClient(
@@ -1111,31 +1282,25 @@ export default function LandingPage() {
                   overwrite: 'auto',
                 });
               }
+              if (autoHide) {
+                touchTooltipTimer = setTimeout(() => {
+                  hideTooltip(islandId, group);
+                }, 2200);
+              }
             };
+
+            const onEnter = (e) => showTooltip(e, false);
 
             const onMove = (e) => {
               positionTooltipAtClient(e.clientX, e.clientY, islandMeta?.centroid);
             };
 
             const onLeave = () => {
-              if (hoveredIslandRef.current === islandId) hoveredIslandRef.current = null;
-              setHoveredIsland((prev) => (prev === islandId ? null : prev));
-              gsap.to(tooltip, {
-                opacity: 0,
-                scale: 0.94,
-                duration: reduceMotion ? 0 : 0.16,
-                ease: 'power2.in',
-                overwrite: 'auto',
-              });
-              if (glow) {
-                const isSelected = group.getAttribute('data-selected') === 'true';
-                gsap.to(glow, {
-                  opacity: isSelected ? 0.55 : 0,
-                  duration: reduceMotion ? 0 : 0.22,
-                  ease: 'power2.out',
-                  overwrite: 'auto',
-                });
-              }
+              hideTooltip(islandId, group);
+            };
+
+            const onClick = () => {
+              showTooltip(null, true);
             };
 
             group.addEventListener('mouseenter', onEnter);
@@ -1143,6 +1308,7 @@ export default function LandingPage() {
             group.addEventListener('mouseleave', onLeave);
             group.addEventListener('focus', onEnter);
             group.addEventListener('blur', onLeave);
+            group.addEventListener('click', onClick);
 
             cleanups.push(() => {
               group.removeEventListener('mouseenter', onEnter);
@@ -1150,10 +1316,14 @@ export default function LandingPage() {
               group.removeEventListener('mouseleave', onLeave);
               group.removeEventListener('focus', onEnter);
               group.removeEventListener('blur', onLeave);
+              group.removeEventListener('click', onClick);
             });
           });
 
-          return () => cleanups.forEach((fn) => fn());
+          return () => {
+            if (touchTooltipTimer) clearTimeout(touchTooltipTimer);
+            cleanups.forEach((fn) => fn());
+          };
         }
       );
 
@@ -1162,7 +1332,7 @@ export default function LandingPage() {
     { scope: jelajahiScopeRef }
   );
 
-  // GSAP "Jelajahi Indonesia": Selected island glow sync, 3-card asymmetric entrance, 3D tilt & hover zoom
+  // GSAP "Jelajahi Indonesia": Selected island glow sync, 5-card entrance across all viewports, 3D hover tilt on fine pointers
   useGSAP(
     () => {
       if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -1173,12 +1343,12 @@ export default function LandingPage() {
 
       mm.add(
         {
-          isDesktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
-          isMobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
+          noMotionPref: '(prefers-reduced-motion: no-preference)',
+          finePointer: '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
           reduceMotion: '(prefers-reduced-motion: reduce)',
         },
         (context) => {
-          const { isDesktop, reduceMotion } = context.conditions;
+          const { finePointer, reduceMotion } = context.conditions;
 
           // Sync persistent selected glow vs hover state on SVG map
           gsap.utils.toArray('.explore-island-group').forEach((group) => {
@@ -1213,7 +1383,7 @@ export default function LandingPage() {
             );
           }
 
-          if (!isDesktop) return;
+          if (!finePointer) return;
 
           const cleanups = [];
           cards.forEach((card) => {
@@ -1265,7 +1435,7 @@ export default function LandingPage() {
     { scope: jelajahiScopeRef, dependencies: [selectedIsland], revertOnUpdate: true }
   );
 
-  // GSAP Closing CTA: Magnetic cursor pull on primary CTA button
+  // GSAP Closing CTA: Scroll entrance across all viewports + magnetic cursor pull on fine pointers
   useGSAP(
     () => {
       if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -1273,52 +1443,147 @@ export default function LandingPage() {
       }
 
       const mm = gsap.matchMedia();
+      let ctaObserver = null;
 
-      mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-        const btn = magneticBtnRef.current;
-        if (!btn) return;
+      mm.add(
+        {
+          noMotionPref: '(prefers-reduced-motion: no-preference)',
+          finePointer: '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+        },
+        (context) => {
+          const { finePointer, noMotionPref } = context.conditions;
 
-        const xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
-        const yTo = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
+          if (noMotionPref && ctaScopeRef.current) {
+            let ctaRevealed = false;
+            const revealTween = gsap.fromTo(
+              '.cta-reveal-item',
+              { opacity: 0, y: 18 },
+              {
+                opacity: 1,
+                y: 0,
+                stagger: 0.1,
+                duration: 0.55,
+                ease: 'power3.out',
+                paused: true,
+                clearProps: 'opacity,transform',
+              }
+            );
 
-        const onMove = (e) => {
-          const r = btn.getBoundingClientRect();
-          const dx = e.clientX - (r.left + r.width / 2);
-          const dy = e.clientY - (r.top + r.height / 2);
-          xTo(Math.max(-18, Math.min(18, dx * 0.35)));
-          yTo(Math.max(-14, Math.min(14, dy * 0.35)));
-        };
+            const startCtaReveal = () => {
+              if (ctaRevealed) return;
+              ctaRevealed = true;
+              revealTween.play();
+              if (ctaObserver) {
+                ctaObserver.disconnect();
+                ctaObserver = null;
+              }
+            };
 
-        const onLeave = () => {
-          gsap.to(btn, {
-            x: 0,
-            y: 0,
-            duration: 0.6,
-            ease: 'elastic.out(1, 0.45)',
-            overwrite: 'auto',
-          });
-        };
+            ScrollTrigger.create({
+              trigger: ctaScopeRef.current,
+              start: 'top 95%',
+              once: true,
+              onEnter: startCtaReveal,
+              onEnterBack: startCtaReveal,
+            });
 
-        btn.addEventListener('mousemove', onMove);
-        btn.addEventListener('mouseleave', onLeave);
+            if (typeof IntersectionObserver !== 'undefined') {
+              ctaObserver = new IntersectionObserver(
+                (entries) => {
+                  if (entries.some((entry) => entry.isIntersecting)) {
+                    startCtaReveal();
+                  }
+                },
+                { threshold: 0.05 }
+              );
+              ctaObserver.observe(ctaScopeRef.current);
+            }
 
-        return () => {
-          btn.removeEventListener('mousemove', onMove);
-          btn.removeEventListener('mouseleave', onLeave);
-        };
-      });
+            if (ctaScopeRef.current.getBoundingClientRect) {
+              const rect = ctaScopeRef.current.getBoundingClientRect();
+              if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+                startCtaReveal();
+              }
+            }
+          }
 
-      return () => mm.revert();
+          if (!finePointer) {
+            return () => {
+              if (ctaObserver) {
+                ctaObserver.disconnect();
+                ctaObserver = null;
+              }
+            };
+          }
+
+          const btn = magneticBtnRef.current;
+          if (!btn) {
+            return () => {
+              if (ctaObserver) {
+                ctaObserver.disconnect();
+                ctaObserver = null;
+              }
+            };
+          }
+
+          const xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
+          const yTo = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
+
+          const onMove = (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = e.clientX - (r.left + r.width / 2);
+            const dy = e.clientY - (r.top + r.height / 2);
+            xTo(Math.max(-18, Math.min(18, dx * 0.35)));
+            yTo(Math.max(-14, Math.min(14, dy * 0.35)));
+          };
+
+          const onLeave = () => {
+            gsap.to(btn, {
+              x: 0,
+              y: 0,
+              duration: 0.6,
+              ease: 'elastic.out(1, 0.45)',
+              overwrite: 'auto',
+            });
+          };
+
+          btn.addEventListener('mousemove', onMove);
+          btn.addEventListener('mouseleave', onLeave);
+
+          return () => {
+            if (ctaObserver) {
+              ctaObserver.disconnect();
+              ctaObserver = null;
+            }
+            btn.removeEventListener('mousemove', onMove);
+            btn.removeEventListener('mouseleave', onLeave);
+          };
+        }
+      );
+
+      return () => {
+        if (ctaObserver) {
+          ctaObserver.disconnect();
+          ctaObserver = null;
+        }
+        mm.revert();
+      };
     },
     { scope: ctaScopeRef }
   );
 
   return (
-    <div className="min-h-screen bg-[#071211] text-[#FBF5E9] font-sans selection:bg-[#F4A261] selection:text-[#07353E] overflow-x-clip">
+    <div
+      className="min-h-screen text-[#FBF5E9] font-sans selection:bg-[#F4A261] selection:text-[#07353E] overflow-x-clip"
+      style={{
+        background:
+          'linear-gradient(180deg, #071211 0%, #0a1615 14%, #0b1f1e 28%, #0b3a44 46%, #0B4F5C 54%, #0a2427 68%, #0a1c1d 78%, #0B4F5C 90%, #071312 96%, #050d0c 100%)',
+      }}
+    >
       {/* ─── Navbar ───────────────────────────────────────────────────────────── */}
       <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-        <div className="absolute inset-0 bg-[#0a1615]/85 backdrop-blur-md border-b border-white/[0.08]" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#071211]/88 via-[#071211]/50 to-transparent backdrop-blur-[6px]" />
+        <div className="relative w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-3 sm:py-3.5 lg:py-4 min-h-[56px] sm:min-h-[64px] lg:min-h-[72px] flex items-center justify-between gap-3">
           {/* Logo */}
           <Link
             to="/"
@@ -1328,78 +1593,77 @@ export default function LandingPage() {
             <img
               src={logoFull}
               alt="TRIPIN"
-              className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-5 sm:h-7 lg:h-9 xl:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </Link>
 
-          {/* Dashboard Nav Action */}
+          {/* Nav Actions */}
           <button
+            type="button"
             onClick={() => navigate('/dashboard')}
-            className="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-[#F4A261] hover:bg-[#ef944c] text-[#07353E] shadow-lg shadow-black/25 transition-all hover:scale-[1.03] active:scale-95 cursor-pointer"
+            className="min-h-[32px] sm:min-h-[36px] lg:min-h-[40px] px-3 sm:px-3.5 lg:px-5 py-1 sm:py-1.5 lg:py-2 rounded-[6px] text-[11px] sm:text-xs lg:text-sm font-semibold bg-[#F4A261] hover:bg-[#ef944c] text-[#07353E] transition-colors active:scale-95 cursor-pointer"
           >
             Dashboard
           </button>
         </div>
       </header>
 
-      {/* ─── Hero Section: One Idea, One Input + GSAP Stylized Nusantara Map ─── */}
+      {/* ─── Hero Section: Connected Editorial Spread + GSAP Nusantara Map ─── */}
       <section
         ref={heroScopeRef}
-        className="relative min-h-[92vh] lg:min-h-screen flex flex-col justify-center pt-24 pb-16 md:pb-24 overflow-hidden"
-        style={{
-          background: 'linear-gradient(180deg, #071211 0%, #0a1615 55%, #0b1c1b 100%)',
-        }}
+        className="relative min-h-[auto] md:min-h-[76vh] lg:min-h-[92vh] flex flex-col justify-center pt-20 sm:pt-24 lg:pt-28 pb-8 sm:pb-10 lg:pb-16 overflow-hidden"
       >
-        {/* Subtle dark teal atmospheric glow faded cleanly away from section edges */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(circle at 75% 46%, rgba(11,79,92,0.38) 0%, rgba(11,79,92,0.12) 42%, transparent 72%)',
-            WebkitMaskImage:
-              'linear-gradient(180deg, transparent 0%, black 15%, black 80%, transparent 100%)',
-            maskImage:
-              'linear-gradient(180deg, transparent 0%, black 15%, black 80%, transparent 100%)',
-          }}
-        />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-            {/* Left Side: Headline, Supporting Sentence (<=15 words), Single Input + CTA */}
-            <div className="lg:col-span-6 space-y-6">
+        <div className="relative z-10 max-w-6xl xl:max-w-[1440px] 2xl:max-w-[1560px] mx-auto px-3.5 sm:px-6 lg:px-10 xl:px-14 w-full">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 lg:gap-10 xl:gap-14 items-center">
+            {/* Left Side: Editorial Statement */}
+            <div className="md:col-span-6 lg:col-span-6 space-y-2.5 sm:space-y-3.5 lg:space-y-5 text-center md:text-left">
               <h1
                 ref={headlineRef}
-                className="font-display text-[2.5rem] sm:text-[3.25rem] xl:text-[3.9rem] font-extrabold text-[#FBF5E9] leading-[1.2] tracking-[-0.02em]"
+                className="font-display heading-balance text-[clamp(1.45rem,4.4vw,3.85rem)] font-bold text-[#FBF5E9] leading-[1.12] lg:leading-[1.06] tracking-[-0.03em]"
               >
-                Rencanakan perjalanan.{' '}
-                <span className="text-[#F4A261]">Hidupkan ekonomi lokal.</span>
+                {readLandingEn ? (
+                  <>
+                    Plan your trip.{' '}
+                    <span className="text-[#F4A261]">Empower local businesses.</span>
+                  </>
+                ) : (
+                  <>
+                    Rencanakan perjalanan.{' '}
+                    <span className="text-[#F4A261]">Hidupkan ekonomi lokal.</span>
+                  </>
+                )}
               </h1>
 
-              <p className="text-[#FBF5E9]/80 text-base sm:text-lg leading-relaxed max-w-xl font-medium">
-                Susun rencana perjalanan di Indonesia berdasarkan tujuan, minat, jarak, dan budgetmu.
+              <p className="text-[#FBF5E9]/80 text-xs sm:text-[13.5px] lg:text-base xl:text-lg leading-relaxed max-w-md lg:max-w-xl mx-auto md:mx-0 font-normal">
+                {readLandingEn
+                  ? 'Build realistic itineraries across Indonesia tailored to your destination, interests, distance, and budget.'
+                  : 'Susun rencana perjalanan di Indonesia berdasarkan tujuan, minat, jarak, dan budgetmu.'}
               </p>
 
               {/* Single Hero CTA */}
-              <div className="pt-2">
+              <div className="pt-1 flex justify-center md:justify-start">
                 <button
                   type="button"
                   onClick={() => navigate('/create')}
-                  className="w-full sm:w-auto px-7 py-4 rounded-xl bg-[#F4A261] hover:bg-[#ef944c] text-[#07353E] font-extrabold text-base flex items-center justify-center gap-2.5 shadow-lg shadow-black/25 transition-all hover:scale-[1.02] active:scale-95 whitespace-nowrap cursor-pointer min-h-[48px]"
+                  className="inline-flex px-4 py-2 sm:px-5 sm:py-2.5 lg:px-7 lg:py-3.5 rounded-[6px] bg-[#F4A261] hover:bg-[#ef944c] text-[#07353E] font-semibold text-xs sm:text-sm lg:text-base items-center justify-center gap-2 transition-colors active:scale-95 whitespace-nowrap cursor-pointer min-h-[38px] sm:min-h-[42px] lg:min-h-[48px]"
                 >
-                  Susun Perjalanan
-                  <ArrowRight size={18} />
+                  {readLandingEn ? 'Plan a Trip' : 'Susun Perjalanan'}
+                  <ArrowRight size={15} strokeWidth={1.6} />
                 </button>
               </div>
             </div>
 
-            {/* Right Side: Stylized Indonesian Archipelago SVG Map with GSAP DrawSVG & Pins */}
-            <div className="lg:col-span-6 relative">
-              <div ref={mapParallaxRef} className="w-full will-change-transform">
+            {/* Right Side: Unboxed Floating Nusantara Map */}
+            <div className="md:col-span-6 lg:col-span-6 relative">
+              <div
+                ref={mapParallaxRef}
+                className="w-full max-w-[360px] sm:max-w-[440px] md:max-w-none mx-auto will-change-transform"
+              >
                 <svg
                   viewBox="0 0 800 380"
                   role="img"
                   aria-label="Peta Kepulauan Indonesia dari Sabang sampai Merauke"
-                  className="w-full h-auto drop-shadow-[0_12px_40px_rgba(11,79,92,0.45)]"
+                  className="w-full h-auto"
                 >
                   <defs>
                     <linearGradient id="islandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1489,6 +1753,7 @@ export default function LandingPage() {
                           r="9"
                           fill="#F4A261"
                           fillOpacity="0.22"
+                          className="hero-pin-glow"
                         />
                         <circle
                           cx="0"
@@ -1520,68 +1785,65 @@ export default function LandingPage() {
         </div>
 
         {/* Interactive Scroll Invitation (appears after Hero Headline SplitText completes) */}
-        <div className="relative z-20 mt-8 md:mt-0 md:absolute md:bottom-8 md:left-1/2 md:-translate-x-1/2 flex justify-center">
+        <div className="relative z-20 mt-5 sm:mt-7 lg:mt-14 flex justify-center">
           <button
             ref={scrollInviteRef}
             type="button"
             onClick={handleWatchCaraKerja}
-            className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#0d2221]/90 hover:bg-[#0B4F5C] border border-[#2EC4B6]/45 hover:border-[#2EC4B6] text-[#FBF5E9] text-xs sm:text-sm font-semibold shadow-xl shadow-black/30 backdrop-blur-md transition-colors cursor-pointer"
+            className="group inline-flex items-center gap-2 px-3 py-1.5 lg:px-5 lg:py-2.5 rounded-[6px] bg-[#0d2221]/90 hover:bg-[#0B4F5C] border border-[#2EC4B6]/40 text-[#FBF5E9] text-[11px] sm:text-xs lg:text-sm font-medium transition-colors cursor-pointer"
           >
-            <span className="relative flex h-2.5 w-2.5 items-center justify-center">
+            <span className="relative flex h-2 w-2 items-center justify-center">
               <span className="hero-scroll-ring absolute inline-flex h-full w-full rounded-full bg-[#2EC4B6]" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2EC4B6]" />
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#2EC4B6]" />
             </span>
             <span>Lihat Cara Kerja</span>
-            <ChevronDown size={16} className="hero-scroll-chevron text-[#F4A261]" />
+            <ChevronDown size={14} strokeWidth={1.5} className="hero-scroll-chevron text-[#F4A261]" />
           </button>
         </div>
       </section>
 
-      {/* ─── Cara Kerja (Alternating List -> Map Reveal, Plays Once Cleanly) ─── */}
+      {/* ─── Cara Kerja (Unified Live Animated Showcase on Phone, Tablet & Laptop) ─── */}
       <section
         id="cara-kerja"
         ref={caraKerjaScopeRef}
-        style={{
-          background: 'linear-gradient(180deg, #0b1c1b 0%, #0d2120 45%, #0b2628 82%, #0a282c 100%)',
-        }}
       >
-        {/* Desktop Showcase Stage (plays once cleanly on enter, stays visible on scroll up/down) */}
+        {/* Interactive Showcase Stage (plays cleanly on enter across phone, tablet, and laptop) */}
         <div
           ref={caraKerjaPinRef}
-          className="hidden md:flex min-h-[85vh] py-20 lg:py-24 flex-col justify-center"
+          className="flex py-8 sm:py-12 lg:py-20 xl:py-24 flex-col justify-center"
         >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="max-w-6xl xl:max-w-[1380px] 2xl:max-w-[1480px] mx-auto px-3.5 sm:px-6 lg:px-10 xl:px-14 w-full">
             {/* Minimal Header & Stage Labels */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div className="flex flex-wrap items-end justify-between gap-2.5 sm:gap-4 mb-3.5 sm:mb-5 lg:mb-7">
               <div>
-                <span className="text-xs font-bold tracking-widest uppercase text-[#2EC4B6] block mb-1">
+                <span className="font-mono text-[10px] sm:text-[10.5px] lg:text-xs font-medium tracking-[0.14em] uppercase text-[#2EC4B6] block mb-1">
                   Cara Kerja
                 </span>
-                <h2 className="font-display text-2xl lg:text-3xl font-extrabold text-[#FBF5E9] tracking-tight">
+                <h2 className="font-display text-[clamp(1.2rem,3.2vw,2.5rem)] font-bold text-[#FBF5E9] tracking-[-0.03em]">
                   Dari Ide ke Rute Terukur
                 </h2>
-                <p className="mt-2 text-xs text-[#FBF5E9]/70">Contoh alur dan biaya ilustratif; rute serta tarif kunjungan belum diverifikasi.</p>
+                <p className="mt-1 text-[11px] sm:text-xs lg:text-sm text-[#FBF5E9]/70">Contoh alur dan biaya ilustratif; rute serta tarif kunjungan belum diverifikasi.</p>
               </div>
 
-              <div className="flex items-center gap-2 text-xs font-bold">
+              <div className="flex flex-wrap items-center gap-1.5 lg:gap-2 font-mono text-[9.5px] sm:text-[10.5px] lg:text-xs font-medium">
                 <button
                   type="button"
                   onClick={() => handleJumpToStage(3.45)}
-                  className="ck-stage-pill-1 px-3.5 py-1.5 rounded-full bg-[#0B4F5C] text-[#FBF5E9] border border-[#2EC4B6]/40 cursor-pointer hover:border-[#2EC4B6] transition-colors"
+                  className="ck-stage-pill-1 px-2 py-1 sm:px-2.5 lg:px-3.5 lg:py-1.5 rounded-[4px] bg-[#0B4F5C] text-[#FBF5E9] border border-[#2EC4B6]/40 cursor-pointer hover:border-[#2EC4B6] transition-colors"
                 >
                   1. Ceritakan
                 </button>
                 <button
                   type="button"
                   onClick={() => handleJumpToStage(7.85)}
-                  className="ck-stage-pill-2 px-3.5 py-1.5 rounded-full bg-[#0B4F5C] text-[#FBF5E9] border border-[#2EC4B6]/40 cursor-pointer hover:border-[#2EC4B6] transition-colors"
+                  className="ck-stage-pill-2 px-2 py-1 sm:px-2.5 lg:px-3.5 lg:py-1.5 rounded-[4px] bg-[#0B4F5C] text-[#FBF5E9] border border-[#2EC4B6]/40 cursor-pointer hover:border-[#2EC4B6] transition-colors"
                 >
                   2. AI menyusun
                 </button>
                 <button
                   type="button"
                   onClick={() => handleJumpToStage(10.9)}
-                  className="ck-stage-pill-3 px-3.5 py-1.5 rounded-full bg-[#0B4F5C] text-[#FBF5E9] border border-[#2EC4B6]/40 cursor-pointer hover:border-[#2EC4B6] transition-colors"
+                  className="ck-stage-pill-3 px-2 py-1 sm:px-2.5 lg:px-3.5 lg:py-1.5 rounded-[4px] bg-[#0B4F5C] text-[#FBF5E9] border border-[#2EC4B6]/40 cursor-pointer hover:border-[#2EC4B6] transition-colors"
                 >
                   3. Siap dijalankan
                 </button>
@@ -1589,23 +1851,23 @@ export default function LandingPage() {
             </div>
 
             {/* Unified Interactive Showcase Workspace */}
-            <div className="bg-gradient-to-b from-[#0b1f1e]/95 to-[#091919]/95 border border-[#2EC4B6]/15 rounded-3xl p-6 lg:p-8 shadow-2xl grid grid-cols-12 gap-6 items-stretch">
+            <div className="bg-[#0b1f1e]/95 border border-[#2EC4B6]/15 rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-7 xl:p-9 grid grid-cols-1 md:grid-cols-12 gap-3.5 md:gap-4 lg:gap-7 xl:gap-8 items-stretch">
               {/* Left: Prompt Input, AI Status, Vertical Timeline */}
-              <div className="col-span-7 flex flex-col gap-4">
+              <div className="md:col-span-7 flex flex-col gap-2.5 lg:gap-4">
                 {/* 1. Ceritakan (Input Bar) */}
-                <div className="bg-[#0d2221] border border-white/15 rounded-2xl px-4 py-3.5 flex items-start gap-3">
-                  <Search size={18} className="text-[#2EC4B6] mt-0.5 flex-shrink-0" />
-                  <div className="min-h-[44px] text-sm font-medium text-[#FBF5E9] leading-relaxed">
+                <div className="bg-[#0d2221] border border-white/15 rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 lg:px-4 lg:py-3.5 flex items-start gap-2.5 lg:gap-3">
+                  <Search size={15} className="text-[#2EC4B6] mt-0.5 lg:mt-1 flex-shrink-0" />
+                  <div className="min-h-[32px] sm:min-h-[36px] lg:min-h-[42px] text-[11px] sm:text-xs lg:text-base font-medium text-[#FBF5E9] leading-relaxed">
                     <span ref={demoTypedRef} />
-                    <span className="ck-caret inline-block w-0.5 h-4 bg-[#F4A261] ml-0.5 align-middle" />
+                    <span className="ck-caret inline-block w-0.5 h-3.5 lg:h-4 bg-[#F4A261] ml-0.5 align-middle" />
                   </div>
                 </div>
 
                 {/* 2 -> 3. AI status indicator: transitions from "AI sedang menyusun" to "Rute siap dijalankan" */}
                 <div ref={aiStatusRef} className="inline-grid self-start">
-                  <div className="ck-ai-loading col-start-1 row-start-1 bg-[#0B4F5C]/35 border border-[#2EC4B6]/30 rounded-xl px-4 py-2 inline-flex items-center gap-3">
-                    <Sparkles size={15} className="text-[#2EC4B6]" />
-                    <span className="text-xs font-semibold text-[#FBF5E9]">
+                  <div className="ck-ai-loading col-start-1 row-start-1 bg-[#0B4F5C]/35 border border-[#2EC4B6]/30 rounded-xl px-2.5 py-1 sm:px-3 sm:py-1.5 lg:px-4 lg:py-2 inline-flex items-center gap-2">
+                    <Sparkles size={13} className="text-[#2EC4B6]" />
+                    <span className="text-[10.5px] sm:text-xs lg:text-sm font-semibold text-[#FBF5E9]">
                       AI sedang menyusun
                     </span>
                     <span className="flex items-center gap-1" aria-hidden="true">
@@ -1615,43 +1877,43 @@ export default function LandingPage() {
                     </span>
                   </div>
 
-                  <div className="ck-ai-done col-start-1 row-start-1 bg-[#0B4F5C]/70 border border-[#2EC4B6]/60 rounded-xl px-4 py-2 inline-flex items-center gap-2.5 shadow-lg shadow-[#2EC4B6]/10">
-                    <CheckCircle2 size={15} className="text-[#2EC4B6]" />
-                    <span className="text-xs font-bold text-[#FBF5E9]">
+                  <div className="ck-ai-done col-start-1 row-start-1 bg-[#0B4F5C]/70 border border-[#2EC4B6]/60 rounded-xl px-2.5 py-1 sm:px-3 sm:py-1.5 lg:px-4 lg:py-2 inline-flex items-center gap-2 shadow-lg shadow-[#2EC4B6]/10">
+                    <CheckCircle2 size={13} className="text-[#2EC4B6]" />
+                    <span className="text-[10.5px] sm:text-xs lg:text-sm font-bold text-[#FBF5E9]">
                       Rute siap dijalankan
                     </span>
                   </div>
                 </div>
 
                 {/* 3. Siap dijalankan (Progressive Vertical Timeline) */}
-                <div className="relative pl-8 space-y-3 flex-1">
+                <div className="relative pl-5 sm:pl-6 lg:pl-7 space-y-1.5 sm:space-y-2 lg:space-y-2.5 flex-1">
                   <div
                     ref={timelineLineRef}
-                    className="absolute left-3 top-3 bottom-12 w-0.5 bg-gradient-to-b from-[#2EC4B6] to-[#F4A261] origin-top"
+                    className="absolute left-2 sm:left-2.5 lg:left-3 top-2.5 bottom-10 w-0.5 bg-gradient-to-b from-[#2EC4B6] to-[#F4A261] origin-top"
                   />
 
                   {miniStops.map((stop, idx) => (
                     <div
                       key={stop.id}
-                      className={`ck-timeline-card ck-timeline-card-${idx} relative bg-[#0d2221] border border-white/10 rounded-2xl px-4 py-3 flex items-center justify-between gap-3`}
+                      className={`ck-timeline-card ck-timeline-card-${idx} relative bg-[#0d2221] border border-white/10 rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 lg:px-4 lg:py-3 flex items-center justify-between gap-2 lg:gap-3`}
                     >
-                      <span className="absolute -left-[25px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#F4A261] border-2 border-[#0a1615]" />
+                      <span className="absolute -left-[17px] sm:-left-[20px] lg:-left-[22px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#F4A261] border-2 border-[#0a1615]" />
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#2EC4B6]">
-                          <Clock size={12} />
+                        <div className="flex items-center gap-1.5 text-[9.5px] sm:text-[10.5px] lg:text-xs font-semibold text-[#2EC4B6]">
+                          <Clock size={10} />
                           <span>{stop.time}</span>
                         </div>
-                        <h3 className="text-sm font-bold text-[#FBF5E9] truncate mt-0.5">
+                        <h3 className="text-[11.5px] sm:text-xs lg:text-base font-bold text-[#FBF5E9] truncate mt-0.5">
                           {stop.name}
                         </h3>
                       </div>
-                      <span className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#F4A261]/15 text-[#F4A261] border border-[#F4A261]/30 whitespace-nowrap flex-shrink-0">
+                      <span className="text-[9.5px] sm:text-[10.5px] lg:text-xs font-bold px-1.5 sm:px-2 lg:px-2.5 py-0.5 lg:py-1 rounded-md bg-[#F4A261]/15 text-[#F4A261] border border-[#F4A261]/30 whitespace-nowrap flex-shrink-0">
                         {stop.estimate}
                       </span>
                     </div>
                   ))}
 
-                  <div className="ck-total-est flex items-center justify-between pt-2 text-xs font-bold text-[#FBF5E9]/80">
+                  <div className="ck-total-est flex items-center justify-between pt-1 lg:pt-2 text-[10.5px] sm:text-xs lg:text-sm font-bold text-[#FBF5E9]/80">
                     <span>Total 2 Hari · Yogyakarta</span>
                     <span className="text-[#2EC4B6]">Estimasi Rp950.000</span>
                   </div>
@@ -1659,20 +1921,20 @@ export default function LandingPage() {
               </div>
 
               {/* Right: Mini Yogyakarta Route Map (SVG) */}
-              <div className="col-span-5 bg-[#0d2221] border border-white/10 rounded-2xl p-4 flex flex-col justify-between relative overflow-hidden">
-                <div className="flex items-center justify-between text-xs font-semibold text-[#FBF5E9]/75 mb-2">
+              <div className="md:col-span-5 bg-[#0d2221] border border-white/10 rounded-xl p-2.5 sm:p-3 lg:p-5 xl:p-6 flex flex-col justify-between relative overflow-hidden">
+                <div className="flex items-center justify-between text-[10.5px] sm:text-xs lg:text-sm font-semibold text-[#FBF5E9]/75 mb-1.5 lg:mb-2">
                   <span className="flex items-center gap-1.5">
-                    <MapPin size={14} className="text-[#F4A261]" />
+                    <MapPin size={12} className="text-[#F4A261]" />
                     Yogyakarta
                   </span>
-                  <span className="text-[11px] text-[#2EC4B6]">Peta Rute</span>
+                  <span className="text-[10px] sm:text-[10.5px] lg:text-xs text-[#2EC4B6]">Peta Rute</span>
                 </div>
 
                 <svg
                   viewBox="0 0 360 300"
                   role="img"
                   aria-label="Peta mini rute perjalanan Yogyakarta"
-                  className="w-full h-auto my-auto"
+                  className="w-full h-auto max-h-[175px] sm:max-h-[210px] md:max-h-[245px] lg:max-h-[320px] xl:max-h-[360px] my-auto"
                 >
                   <defs>
                     {miniRouteSegments.map((segD, idx) => (
@@ -1747,136 +2009,31 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
-
-        {/* Mobile Fallback: No Pin, 3 Vertical Steps Revealed on Scroll */}
-        <div className="md:hidden py-16 px-4 max-w-xl mx-auto space-y-6">
-          <div>
-            <span className="text-xs font-bold tracking-widest uppercase text-[#2EC4B6] block mb-1">
-              Cara Kerja
-            </span>
-            <h2 className="font-display text-2xl font-extrabold text-[#FBF5E9] tracking-tight">
-              Dari Ide ke Rute Terukur
-            </h2>
-            <p className="mt-2 text-xs text-[#FBF5E9]/70">Contoh alur dan biaya ilustratif; rute serta tarif kunjungan belum diverifikasi.</p>
-          </div>
-
-          {/* Mobile Step 1: Ceritakan */}
-          <div className="ck-mobile-step bg-[#0a1615] border border-white/10 rounded-2xl p-4 space-y-3">
-            <span className="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-[#0B4F5C] text-[#FBF5E9] border border-[#2EC4B6]/40">
-              1. Ceritakan
-            </span>
-            <div className="bg-[#0d2221] border border-white/15 rounded-xl px-3.5 py-3 flex items-start gap-2.5 text-xs text-[#FBF5E9] leading-relaxed">
-              <Search size={15} className="text-[#2EC4B6] mt-0.5 flex-shrink-0" />
-              <span>{caraKerjaPrompt}</span>
-            </div>
-          </div>
-
-          {/* Mobile Step 2: AI menyusun */}
-          <div className="ck-mobile-step bg-[#0a1615] border border-white/10 rounded-2xl p-4 space-y-3">
-            <span className="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-[#0B4F5C] text-[#FBF5E9] border border-[#2EC4B6]/40">
-              2. AI menyusun
-            </span>
-            <div className="bg-[#0B4F5C]/35 border border-[#2EC4B6]/30 rounded-xl px-3.5 py-2 inline-flex items-center gap-2.5">
-              <Sparkles size={14} className="text-[#2EC4B6]" />
-              <span className="text-xs font-semibold text-[#FBF5E9]">AI sedang menyusun</span>
-              <span className="flex items-center gap-1" aria-hidden="true">
-                <span className="ck-ai-dot-mobile w-1.5 h-1.5 rounded-full bg-[#F4A261]" />
-                <span className="ck-ai-dot-mobile w-1.5 h-1.5 rounded-full bg-[#F4A261]" />
-                <span className="ck-ai-dot-mobile w-1.5 h-1.5 rounded-full bg-[#F4A261]" />
-              </span>
-            </div>
-          </div>
-
-          {/* Mobile Step 3: Siap dijalankan */}
-          <div className="ck-mobile-step bg-[#0a1615] border border-white/10 rounded-2xl p-4 space-y-4">
-            <span className="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-[#0B4F5C] text-[#FBF5E9] border border-[#2EC4B6]/40">
-              3. Siap dijalankan
-            </span>
-            <div className="relative pl-6 space-y-2.5">
-              <div className="absolute left-2 top-2 bottom-2 w-0.5 bg-gradient-to-b from-[#2EC4B6] to-[#F4A261]" />
-              {miniStops.map((stop) => (
-                <div
-                  key={stop.id}
-                  className="relative bg-[#0d2221] border border-white/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2"
-                >
-                  <span className="absolute -left-[20px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#F4A261]" />
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-semibold text-[#2EC4B6] block">{stop.time}</span>
-                    <span className="text-xs font-bold text-[#FBF5E9] truncate block">{stop.name}</span>
-                  </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#F4A261]/15 text-[#F4A261] whitespace-nowrap">
-                    {stop.estimate}
-                  </span>
-                </div>
-              ))}
-            </div>
-            <div className="bg-[#0d2221] border border-white/10 rounded-xl p-3">
-              <svg viewBox="0 0 360 300" role="img" aria-label="Peta rute Yogyakarta" className="w-full h-auto">
-                <g fill="none" stroke="#0B4F5C" strokeOpacity="0.65" strokeWidth="1.2">
-                  <path d="M 20 80 Q 110 55 190 95 T 340 70" />
-                  <path d="M 15 165 Q 130 140 210 175 T 345 150" />
-                  <path d="M 30 245 Q 145 215 240 245 T 335 230" />
-                </g>
-                <path
-                  d={miniRoutePathD}
-                  fill="none"
-                  stroke="#F4A261"
-                  strokeWidth="2.5"
-                  strokeDasharray="6 6"
-                  strokeLinecap="round"
-                />
-                {miniStops.map((stop) => (
-                  <g key={stop.id} transform={`translate(${stop.x}, ${stop.y})`}>
-                    <circle cx="0" cy="0" r="5" fill="#F4A261" stroke="#FBF5E9" strokeWidth="1.5" />
-                    <text
-                      x={stop.labelDx}
-                      y={stop.labelDy}
-                      textAnchor={stop.align}
-                      fill="#FBF5E9"
-                      fontSize="11"
-                      fontWeight="600"
-                    >
-                      {stop.name}
-                    </text>
-                  </g>
-                ))}
-              </svg>
-              <div className="flex items-center justify-between pt-2 text-[11px] font-bold text-[#FBF5E9]/80">
-                <span>Total 2 Hari · Yogyakarta</span>
-                <span className="text-[#2EC4B6]">Estimasi Rp950.000</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* ─── Mode Optimasi (Deep Teal Gradient + Cream, GSAP Flip Reorder & Count-Up) ─── */}
       <section
         id="mode"
         ref={modeScopeRef}
-        className="py-24 text-[#FBF5E9]"
-        style={{
-          background:
-            'linear-gradient(180deg, #0a282c 0%, #0b3c46 22%, #0B4F5C 50%, #0b3740 78%, #0a1919 100%)',
-        }}
+        className="py-8 sm:py-12 lg:py-20 xl:py-24 text-[#FBF5E9]"
       >
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="text-sm font-semibold text-[#2EC4B6] block mb-2">
+        <div className="max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-10">
+          <div className="text-center mb-4 sm:mb-6 lg:mb-8">
+            <span className="text-[11px] sm:text-xs lg:text-sm font-medium text-[#2EC4B6] block mb-1 lg:mb-1.5">
               Dengan TRIPIN, kamu dapat mencoba memilih gaya perjalanan
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#FBF5E9] tracking-tight">
+            <h2 className="font-display text-[clamp(1.2rem,3.2vw,2.5rem)] font-bold text-[#FBF5E9] tracking-[-0.03em]">
               Pilih Gaya Perjalananmu
             </h2>
-            <p className="mt-3 text-sm text-[#FBF5E9]/75">Ilustrasi cara kerja mode di Yogyakarta. Angka biaya dan waktu di bawah adalah contoh, bukan tarif atau waktu tempuh terverifikasi. Hasil perjalananmu dihitung dari data dan budget yang kamu isi.</p>
+            <p className="mt-1.5 text-[11px] sm:text-xs lg:text-sm xl:text-base text-[#FBF5E9]/75 editorial-body">Ilustrasi cara kerja mode di Yogyakarta. Angka biaya dan waktu di bawah adalah contoh.</p>
           </div>
 
-          <div className="bg-gradient-to-b from-[#0a2325]/95 to-[#081a1b]/95 border border-[#2EC4B6]/20 rounded-3xl p-5 sm:p-8 shadow-2xl">
+          <div className="bg-[#0a2325]/95 border border-[#2EC4B6]/20 rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-7 xl:p-8">
             {/* 3 Tabs with Smooth Sliding Indicator */}
-            <div className="relative grid grid-cols-3 p-1.5 rounded-2xl bg-[#071718] border border-white/10 mb-5">
+            <div className="relative grid grid-cols-3 p-1 rounded-[6px] bg-[#071718] border border-white/10 mb-3 sm:mb-4 lg:mb-6">
               <div
                 ref={modeTabIndicatorRef}
-                className="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 w-[calc((100%-0.75rem)/3)] rounded-xl bg-[#2EC4B6] shadow-md"
+                className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-[4px] bg-[#2EC4B6]"
               />
               {optimizationModes.map((mode) => {
                 const isSelected = mode.id === activeMode;
@@ -1885,9 +2042,8 @@ export default function LandingPage() {
                     key={mode.id}
                     type="button"
                     onClick={() => handleSelectMode(mode.id)}
-                    className={`relative z-10 py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-colors duration-200 cursor-pointer ${
-                      isSelected ? 'text-[#071718]' : 'text-[#FBF5E9]/80 hover:text-[#FBF5E9]'
-                    }`}
+                    className={`relative z-10 py-1.5 sm:py-2 lg:py-2.5 px-1 rounded-lg text-[10px] sm:text-[11px] lg:text-sm font-extrabold transition-colors duration-200 cursor-pointer ${isSelected ? 'text-[#071718]' : 'text-[#FBF5E9]/80 hover:text-[#FBF5E9]'
+                      }`}
                   >
                     {mode.label}
                   </button>
@@ -1900,11 +2056,11 @@ export default function LandingPage() {
               const currentModeObj =
                 optimizationModes.find((m) => m.id === activeMode) || optimizationModes[0];
               return (
-                <div ref={modeDescRef} className="text-center mb-6 px-2">
-                  <p className="text-sm font-bold text-[#FBF5E9] mb-1">
+                <div ref={modeDescRef} className="text-center mb-3 sm:mb-4 lg:mb-6 px-1.5">
+                  <p className="text-xs sm:text-sm lg:text-base font-bold text-[#FBF5E9] mb-0.5 sm:mb-1">
                     {currentModeObj.label}
                   </p>
-                  <p className="text-xs sm:text-sm text-[#FBF5E9]/80 leading-relaxed min-h-[2.5rem]">
+                  <p className="text-[11px] sm:text-xs lg:text-sm xl:text-base text-[#FBF5E9]/80 leading-relaxed min-h-[1.75rem] sm:min-h-[2rem]">
                     {currentModeObj.description}
                   </p>
                 </div>
@@ -1912,30 +2068,30 @@ export default function LandingPage() {
             })()}
 
             {/* 3 Count-Up Metrics */}
-            <div className="grid grid-cols-3 gap-3 pb-6 mb-6 border-b border-white/10 text-center">
-              <div className="bg-[#081b1c]/80 rounded-2xl p-3 sm:p-4 border border-white/[0.08]">
-                <span className="text-[11px] text-[#FBF5E9]/65 block mb-1">Contoh biaya</span>
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 lg:gap-4 pb-3 mb-3 sm:pb-4 sm:mb-4 lg:pb-6 lg:mb-6 border-b border-white/10 text-center">
+              <div className="bg-[#081b1c]/80 rounded-lg sm:rounded-xl px-1.5 py-2 sm:p-2.5 lg:p-4 xl:p-5 border border-white/[0.08] min-w-0">
+                <span className="text-[9px] sm:text-[10.5px] lg:text-xs text-[#FBF5E9]/65 block mb-0.5 lg:mb-1 leading-tight">Contoh biaya</span>
                 <span
                   ref={modeCostRef}
-                  className="font-display text-base sm:text-xl font-extrabold text-[#F4A261]"
+                  className="font-display text-[11px] sm:text-sm lg:text-xl xl:text-2xl font-extrabold text-[#F4A261] whitespace-nowrap"
                 >
                   Rp350.000
                 </span>
               </div>
-              <div className="bg-[#081b1c]/80 rounded-2xl p-3 sm:p-4 border border-white/[0.08]">
-                <span className="text-[11px] text-[#FBF5E9]/65 block mb-1">Contoh waktu</span>
+              <div className="bg-[#081b1c]/80 rounded-lg sm:rounded-xl px-1.5 py-2 sm:p-2.5 lg:p-4 xl:p-5 border border-white/[0.08] min-w-0">
+                <span className="text-[9px] sm:text-[10.5px] lg:text-xs text-[#FBF5E9]/65 block mb-0.5 lg:mb-1 leading-tight">Contoh waktu</span>
                 <span
                   ref={modeHoursRef}
-                  className="font-display text-base sm:text-xl font-extrabold text-[#FBF5E9]"
+                  className="font-display text-[11px] sm:text-sm lg:text-xl xl:text-2xl font-extrabold text-[#FBF5E9] whitespace-nowrap"
                 >
                   7 jam
                 </span>
               </div>
-              <div className="bg-[#081b1c]/80 rounded-2xl p-3 sm:p-4 border border-white/[0.08]">
-                <span className="text-[11px] text-[#FBF5E9]/65 block mb-1">Jumlah tempat</span>
+              <div className="bg-[#081b1c]/80 rounded-lg sm:rounded-xl px-1.5 py-2 sm:p-2.5 lg:p-4 xl:p-5 border border-white/[0.08] min-w-0">
+                <span className="text-[9px] sm:text-[10.5px] lg:text-xs text-[#FBF5E9]/65 block mb-0.5 lg:mb-1 leading-tight">Jumlah tempat</span>
                 <span
                   ref={modePlacesRef}
-                  className="font-display text-base sm:text-xl font-extrabold text-[#2EC4B6]"
+                  className="font-display text-[11px] sm:text-sm lg:text-xl xl:text-2xl font-extrabold text-[#2EC4B6] whitespace-nowrap"
                 >
                   5 tempat
                 </span>
@@ -1943,7 +2099,7 @@ export default function LandingPage() {
             </div>
 
             {/* 5 Reorderable Sample Yogyakarta Itinerary Cards (GSAP Flip) */}
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1.5 sm:gap-2 lg:gap-3">
               {(optimizationModes.find((m) => m.id === activeMode) || optimizationModes[0]).order.map(
                 (placeId, index) => {
                   const place = modeSamplePlaces[placeId];
@@ -1951,12 +2107,12 @@ export default function LandingPage() {
                     <div
                       key={place.id}
                       data-flip-id={place.id}
-                      className="mode-flip-card bg-[#0b2324]/90 border border-white/10 rounded-2xl px-4 py-3.5 flex items-center gap-4"
+                      className="mode-flip-card bg-[#0b2324]/90 border border-white/10 rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 lg:px-5 lg:py-3.5 flex items-center gap-2.5 sm:gap-3 lg:gap-4"
                     >
-                      <span className="w-7 h-7 rounded-full bg-[#2EC4B6]/15 border border-[#2EC4B6]/40 text-[#2EC4B6] text-xs font-extrabold flex items-center justify-center flex-shrink-0">
+                      <span className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7 rounded-full bg-[#2EC4B6]/15 border border-[#2EC4B6]/40 text-[#2EC4B6] text-[10px] sm:text-[11px] lg:text-xs font-extrabold flex items-center justify-center flex-shrink-0">
                         {index + 1}
                       </span>
-                      <span className="text-sm sm:text-base font-semibold text-[#FBF5E9]">
+                      <span className="text-[11.5px] sm:text-xs lg:text-base font-semibold text-[#FBF5E9]">
                         {place.name}
                       </span>
                     </div>
@@ -1968,27 +2124,24 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ─── Jelajahi Indonesia (Interactive SVG Map + Asymmetric 3 Cards) ────── */}
+      {/* ─── Jelajahi Indonesia (Interactive SVG Map + Uniform Compact Cards) ────── */}
       <section
         id="jelajahi"
         ref={jelajahiScopeRef}
-        className="py-24"
-        style={{
-          background: 'linear-gradient(180deg, #0a1919 0%, #0b1d1c 50%, #0a1f21 100%)',
-        }}
+        className="py-8 sm:py-12 lg:py-20 xl:py-24"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="max-w-6xl xl:max-w-[1380px] 2xl:max-w-[1480px] mx-auto px-3.5 sm:px-6 lg:px-10 xl:px-14">
+          <div className="mb-4 sm:mb-5 lg:mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-3">
             <div>
-              <span className="text-xs font-bold tracking-widest uppercase text-[#2EC4B6] mb-2 block">
+              <span className="font-mono text-[10px] sm:text-[10.5px] lg:text-xs font-medium tracking-[0.14em] uppercase text-[#2EC4B6] mb-1 block">
                 Eksplorasi Nusantara
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#FBF5E9] tracking-tight">
+              <h2 className="font-display text-[clamp(1.2rem,3.2vw,2.5rem)] font-bold text-[#FBF5E9] tracking-[-0.03em]">
                 Jelajahi Indonesia
               </h2>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#FBF5E9]/70">
+            <p className="text-[11px] sm:text-xs lg:text-sm text-[#FBF5E9]/70">
               Pulau aktif: <strong className="text-[#2EC4B6]">{activeExploreIsland.name}</strong> ·{' '}
               <span>{activeExploreIsland.sampleCount} kartu ilustrasi, bukan katalog terverifikasi</span>
             </p>
@@ -1997,22 +2150,22 @@ export default function LandingPage() {
           {/* Interactive Indonesian SVG Map per Island */}
           <div
             ref={exploreMapViewportRef}
-            className="relative bg-gradient-to-b from-[#0b1f1e]/95 to-[#091818]/95 border border-[#2EC4B6]/15 rounded-3xl p-4 sm:p-6 mb-8 shadow-2xl overflow-hidden"
+            className="relative bg-[#0b1f1e]/95 border border-[#2EC4B6]/15 rounded-xl sm:rounded-2xl p-2 sm:p-3 lg:p-6 xl:p-8 mb-3.5 sm:mb-5 lg:mb-7 overflow-hidden"
           >
             {/* Floating Hover Tooltip */}
             <div
               ref={exploreTooltipRef}
               role="status"
               aria-live="polite"
-              className="pointer-events-none absolute top-0 left-0 z-20 px-3.5 py-2 rounded-xl bg-[#071617]/95 border border-[#2EC4B6]/50 shadow-xl backdrop-blur-md"
+              className="pointer-events-none absolute top-0 left-0 z-20 px-2.5 py-1.5 rounded-xl bg-[#071617]/95 border border-[#2EC4B6]/50 shadow-xl backdrop-blur-md"
               style={{ opacity: 0 }}
             >
               {tooltipExploreIsland && (
                 <>
-                  <p className="text-xs font-extrabold text-[#FBF5E9] leading-tight">
+                  <p className="text-[11px] sm:text-xs font-extrabold text-[#FBF5E9] leading-tight">
                     {tooltipExploreIsland.name}
                   </p>
-                  <p className="text-[11px] text-[#2EC4B6] mt-0.5">
+                  <p className="text-[10px] sm:text-[11px] text-[#2EC4B6] mt-0.5">
                     {tooltipExploreIsland.sampleCount} kartu ilustrasi · Klik untuk lihat
                   </p>
                 </>
@@ -2023,7 +2176,7 @@ export default function LandingPage() {
               viewBox="0 0 800 380"
               role="img"
               aria-label="Peta interaktif Indonesia per pulau"
-              className="w-full h-auto max-h-[340px]"
+              className="w-full h-auto max-h-[165px] sm:max-h-[220px] lg:max-h-[340px] xl:max-h-[390px]"
             >
               <defs>
                 <linearGradient id="exploreIslandBaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -2096,142 +2249,75 @@ export default function LandingPage() {
             </svg>
           </div>
 
-          {/* 5 Asymmetric Wisata Cards: 1 Large + 4 Small (2x2), Title-Only, Non-Clickable */}
-          {(() => {
-            const renderExploreCard = (item, isLarge = false) => (
+          {/* Uniform Compact Destination Cards: 2-col phone, 3-col tablet, larger 3-col laptop */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-2 sm:gap-3 lg:gap-6 items-stretch">
+            {activeExploreIsland.places.slice(0, 6).map((item) => (
               <div
                 key={item.id}
-                className={`explore-card relative rounded-3xl overflow-hidden bg-gradient-to-b from-[#0d2221]/95 to-[#091717] border border-white/10 hover:border-[#2EC4B6]/45 transition-colors duration-300 shadow-xl flex flex-col justify-end select-none ${
-                  isLarge
-                    ? 'lg:col-span-6 min-h-[320px] lg:min-h-[460px]'
-                    : 'min-h-[220px]'
-                }`}
+                className="explore-card relative overflow-hidden bg-[#0d2221]/95 border border-white/10 hover:border-[#2EC4B6]/45 rounded-2xl flex flex-col justify-between select-none transition-all duration-300 active:scale-[0.99]"
               >
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  onError={(e) => {
-                    if (!e.currentTarget.dataset.fallbackApplied) {
-                      e.currentTarget.dataset.fallbackApplied = '1';
-                      e.currentTarget.src = item.fallbackImage;
-                    }
-                  }}
-                  className="explore-card-img absolute inset-0 w-full h-full object-cover will-change-transform"
-                />
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background:
-                      'linear-gradient(to top, rgba(7,19,18,0.92) 0%, rgba(7,19,18,0.42) 48%, rgba(7,19,18,0.08) 100%)',
-                  }}
-                />
+                <div className="relative h-24 sm:h-28 lg:h-52 xl:h-56 w-full overflow-hidden bg-[#08191a] flex-shrink-0">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    onError={(e) => {
+                      if (!e.currentTarget.dataset.fallbackApplied) {
+                        e.currentTarget.dataset.fallbackApplied = '1';
+                        e.currentTarget.src = item.fallbackImage;
+                      }
+                    }}
+                    className="explore-card-img w-full h-full object-cover will-change-transform"
+                  />
+                </div>
 
-                <div className={`relative z-10 ${isLarge ? 'p-6 sm:p-8' : 'p-4 sm:p-5'}`}>
-                  {item.isExample && (
-                    <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                      {item.isExample && (
-                        <span className="inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-[#FBF5E9]/85 border border-white/20 backdrop-blur-sm">
-                          Contoh
-                        </span>
-                      )}
-                    </div>
-                  )}
-
-                  <h3
-                    className={`font-display font-extrabold text-[#FBF5E9] leading-snug ${
-                      isLarge ? 'text-2xl sm:text-3xl' : 'text-sm sm:text-base'
-                    }`}
-                  >
+                <div className="p-2 sm:p-3 lg:p-5 space-y-0.5 lg:space-y-1.5 flex-1 flex flex-col justify-center">
+                  <p className="text-[9px] sm:text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.08em] text-[#2EC4B6] truncate">
+                    {activeExploreIsland.name}
+                  </p>
+                  <h3 className="font-display font-semibold text-[12px] sm:text-sm lg:text-lg text-[#FBF5E9] leading-snug line-clamp-2">
                     {item.name}
                   </h3>
                 </div>
               </div>
-            );
-
-            return (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                {activeExploreIsland.places[0] &&
-                  renderExploreCard(activeExploreIsland.places[0], true)}
-                <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {activeExploreIsland.places
-                    .slice(1, 5)
-                    .map((item) => renderExploreCard(item, false))}
-                </div>
-              </div>
-            );
-          })()}
+            ))}
+          </div>
 
           {/* Single Action Link After List */}
-          <div className="mt-8 flex justify-center sm:justify-start">
+          <div className="mt-4 sm:mt-6 lg:mt-8 flex justify-center sm:justify-start">
             <Link
               to="/discovery"
-              className="inline-flex items-center gap-2 text-sm font-extrabold text-[#2EC4B6] hover:text-[#F4A261] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm lg:text-base font-extrabold text-[#2EC4B6] hover:text-[#F4A261] transition-colors"
             >
               Buka Local Discovery
-              <ArrowRight size={16} />
+              <ArrowRight size={15} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ─── Closing CTA Section (Deep Teal Seamless Gradient, Magnetic Button) ── */}
+      {/* ─── Closing CTA Section (Seamless Unified Gradient) ── */}
       <section
         ref={ctaScopeRef}
-        className="py-24 relative overflow-hidden text-center"
-        style={{
-          background:
-            'linear-gradient(180deg, #0a1f21 0%, #0b414c 28%, #0B4F5C 58%, #09353c 82%, #071312 100%)',
-        }}
+        className="py-10 sm:py-14 lg:py-20 xl:py-24 relative overflow-hidden text-center"
       >
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 22% 45%, rgba(46,196,182,0.4) 0%, transparent 48%), radial-gradient(circle at 78% 55%, rgba(244,162,97,0.3) 0%, transparent 48%)',
-            WebkitMaskImage:
-              'linear-gradient(180deg, transparent 0%, black 20%, black 80%, transparent 100%)',
-            maskImage:
-              'linear-gradient(180deg, transparent 0%, black 20%, black 80%, transparent 100%)',
-          }}
-        />
-
-        <div className="relative max-w-2xl mx-auto px-4 sm:px-6 z-10">
-          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#FBF5E9] tracking-tight mb-8 leading-tight">
+        <div className="relative max-w-2xl lg:max-w-3xl mx-auto px-3.5 sm:px-6 z-10">
+          <h2 className="cta-reveal-item font-display text-[clamp(1.25rem,3.6vw,2.75rem)] font-bold text-[#FBF5E9] tracking-[-0.03em] mb-4 lg:mb-7 leading-[1.12]">
             Mulai Susun Rute Indonesia Anda
           </h2>
 
-          <div className="flex justify-center">
+          <div className="cta-reveal-item flex justify-center">
             <button
               ref={magneticBtnRef}
               onClick={() => navigate('/create')}
-              className="px-9 py-4 rounded-2xl bg-[#F4A261] hover:bg-[#ef944c] text-[#07353E] font-extrabold text-base shadow-2xl shadow-black/30 inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer will-change-transform"
+              className="px-4 py-2 sm:px-6 sm:py-3 lg:px-8 lg:py-4 rounded-[6px] bg-[#F4A261] hover:bg-[#ef944c] text-[#07353E] font-semibold text-xs sm:text-sm lg:text-base inline-flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer will-change-transform"
             >
               Susun Perjalanan
-              <ArrowRight size={18} />
+              <ArrowRight size={15} strokeWidth={1.6} />
             </button>
           </div>
         </div>
       </section>
 
-      {/* ─── Compact Footer (Logo, 3 Links, SDG 8 & SDG 12) ────────────────────── */}
-      <footer
-        className="py-10 text-xs text-[#FBF5E9]/60"
-        style={{
-          background: 'linear-gradient(180deg, #071312 0%, #050d0c 100%)',
-        }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5">
-          <img
-            src={logoFull}
-            alt="TRIPIN"
-            className="h-8 w-auto object-contain"
-          />
-
-          <p className="text-[#FBF5E9]/50 text-center md:text-right">
-            Dirancang untuk membantu pilihan wisata lokal. Dampak ekonomi belum diukur.
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }

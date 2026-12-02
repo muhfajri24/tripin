@@ -85,54 +85,54 @@ export function navigationLinks(day, places, options = {}) {
     return [];
   }
 
-  if (!hasLodging && stopPoints.length === 1) {
-    // Avoid injecting a synthetic city-centroid origin (which reverse-geocodes to an unrecommended landmark)
-    const url = stopDirectionLink(stopPoints[0].place, destinationName);
-    if (!url || url.length > 2048) throw new Error("URL navigasi terlalu panjang.");
-    return [url];
+  // Segment 0 always begins at the user's live location (omit `origin` so Google Maps uses
+  // "Lokasi Anda", or pass explicit GPS `originCoords`), and keeps ALL recommended stops
+  // in exact itinerary order across `waypoints` + `destination`.
+  const lodgingQuery = options.lodgingPlace
+    ? formatPlaceQuery(options.lodgingPlace, destinationName)
+    : "";
+  const targets = hasLodging
+    ? [...stopPoints, { coords: day.endAnchor, query: lodgingQuery }]
+    : stopPoints;
+
+  if (targets.length === 0) {
+    return [];
   }
 
-  let routePoints;
-  if (hasLodging) {
-    const lodgingQuery = formatPlaceQuery(options.lodgingPlace, destinationName);
-    routePoints = [
-      { coords: day.startAnchor, query: lodgingQuery },
-      ...stopPoints,
-      { coords: day.endAnchor, query: lodgingQuery },
-    ];
-  } else {
-    // Route directly between real stops rather than injecting synthetic city centroid anchors
-    routePoints = stopPoints;
-  }
-
-  const maxSpan = options.maxWaypoints ? options.maxWaypoints + 1 : 9;
+  const userOrigin = valid(options.originCoords) ? pair(options.originCoords) : null;
+  const maxWaypoints = options.maxWaypoints || 8;
   const links = [];
-  for (let i = 0; i < routePoints.length - 1; ) {
-    let end = Math.min(i + maxSpan, routePoints.length - 1);
+
+  for (let i = 0; i < targets.length; ) {
+    let end = Math.min(i + maxWaypoints, targets.length - 1);
     let url;
     do {
-      const params = new URLSearchParams({
-        api: "1",
-        origin: pointToken(routePoints[i]),
-        destination: pointToken(routePoints[end]),
-        travelmode: "driving",
-      });
-      if (end - i > 1) {
-        params.set(
-          "waypoints",
-          routePoints
-            .slice(i + 1, end)
-            .map(pointToken)
-            .join("|"),
-        );
+      const chunk = targets.slice(i, end + 1);
+      const destPoint = chunk[chunk.length - 1];
+      const waypointPoints = chunk.slice(0, -1);
+      const params = new URLSearchParams({ api: "1" });
+      if (i === 0) {
+        if (userOrigin) {
+          params.set("origin", userOrigin);
+        }
+      } else {
+        params.set("origin", pointToken(targets[i - 1]));
       }
+      params.set("destination", pointToken(destPoint));
+      if (chunk.length === 1 && i === 0 && destPoint.place?.googlePlaceId) {
+        params.set("destination_place_id", destPoint.place.googlePlaceId);
+      }
+      if (waypointPoints.length > 0) {
+        params.set("waypoints", waypointPoints.map(pointToken).join("|"));
+      }
+      params.set("travelmode", "driving");
       url = `https://www.google.com/maps/dir/?${params}`;
       if (url.length <= 2048) break;
       end--;
-    } while (end > i);
-    if (end <= i) throw new Error("URL navigasi terlalu panjang.");
+    } while (end >= i);
+    if (end < i) throw new Error("URL navigasi terlalu panjang.");
     links.push(url);
-    i = end;
+    i = end + 1;
   }
   return links;
 }

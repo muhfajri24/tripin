@@ -45,7 +45,7 @@ function AppLayout() {
             className={
               location.pathname === "/create"
                 ? "w-full min-h-full"
-                : "p-4 md:p-6 max-w-7xl mx-auto"
+                : "px-3 py-3 sm:px-5 sm:py-4 md:px-6 pb-6 lg:pb-8 max-w-6xl mx-auto"
             }
           >
             <PageTransition key={location.pathname}>

@@ -675,11 +675,11 @@ export default function PreferenceForm({ value: f, onChange, places }) {
                   <span className="text-xs font-semibold text-charcoal block">
                     Kandidat siap rute ({routablePlaces.length} tempat):
                   </span>
-                  <div className="grid sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto p-1 border border-gray-100 rounded-xl">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-2 lg:gap-3 max-h-56 overflow-y-auto p-1 border border-gray-100 rounded-xl">
                     {routablePlaces.map((p) => {
                       const picked = f.mustVisit.includes(p.id);
                       const price = p.prices?.find((item) => item.amountIdr != null);
-                      const priceText = price ? rupiah(price.amountIdr) : "Harga belum diketahui";
+                      const priceText = price ? rupiah(price.amountIdr) : null;
                       const hoursText =
                         p.openingWindows === null
                           ? "Jam belum diverifikasi"
@@ -695,7 +695,7 @@ export default function PreferenceForm({ value: f, onChange, places }) {
                           aria-checked={picked}
                           aria-label={`Pilih ${p.name} sebagai tempat wajib`}
                           onClick={() => toggleMustVisit(p.id)}
-                          className={`p-2.5 rounded-xl text-left border transition-all flex flex-col justify-between gap-1.5 ${
+                          className={`p-2 sm:p-2.5 lg:p-3 rounded-xl text-left border transition-all flex flex-col justify-between gap-1.5 ${
                             picked
                               ? "bg-teal/5 border-teal text-teal shadow-xs"
                               : "bg-white border-gray-200 text-charcoal hover:border-gray-300"
@@ -717,7 +717,7 @@ export default function PreferenceForm({ value: f, onChange, places }) {
                             <span className="bg-gray-100 px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold">
                               {p.kind}
                             </span>
-                            <span>{priceText}</span>
+                            {priceText && <span>{priceText}</span>}
                             <span>·</span>
                             <span>{hoursText}</span>
                             {p.identityEvidence?.status === "checked" && (

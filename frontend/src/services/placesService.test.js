@@ -66,10 +66,13 @@ test('demo catalog follows hasMore without presenting the first page as complete
   expect(api).toHaveBeenNthCalledWith(2, '/demo/places?limit=100&offset=100');
 });
 
-test('lookupPlanningDestination maps city name, craft category, and Indonesian region', async () => {
+test('lookupPlanningDestination maps city name, craft category, imageUrls, and Indonesian region', async () => {
   api.mockResolvedValueOnce({
     destinationId: 'osm--858330_11611670',
     name: 'Lombok',
+    imageUrls: {
+      'ovt-1': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Thread_before_dyeing_Tenun_Ikat_Lombok.JPG/960px-Thread_before_dyeing_Tenun_Ikat_Lombok.JPG',
+    },
     places: [
       {
         id: 'ovt-1',
@@ -89,6 +92,7 @@ test('lookupPlanningDestination maps city name, craft category, and Indonesian r
     city: 'Lombok',
     category: 'Craft',
     region: 'bali-nusra',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Thread_before_dyeing_Tenun_Ikat_Lombok.JPG/960px-Thread_before_dyeing_Tenun_Ikat_Lombok.JPG',
   });
 });
 

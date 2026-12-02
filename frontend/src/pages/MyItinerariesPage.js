@@ -18,6 +18,7 @@ import {
 import { loadTrips, deleteTrip } from "../services/itineraryStorage";
 import { Notice, rupiah } from "../components/GuestUI";
 import { toast } from "../motion/Toast";
+import { useLanguage } from "../services/i18n";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -39,11 +40,11 @@ function formatTripTitle(trip) {
   return `Jelajah ${cityName} (${days} Hari)`;
 }
 
-function formatDate(dateStr) {
+function formatDate(dateStr, locale = "id-ID") {
   if (!dateStr) return "";
   try {
     const d = new Date(`${dateStr}T12:00:00+07:00`);
-    return d.toLocaleDateString("id-ID", {
+    return d.toLocaleDateString(locale, {
       day: "numeric",
       month: "short",
       year: "numeric",
@@ -56,6 +57,7 @@ function formatDate(dateStr) {
 export default function MyItinerariesPage() {
   const navigate = useNavigate();
   const reduced = useReducedMotion();
+  const { t, locale } = useLanguage();
 
   const [state, setState] = useState(() => {
     try {
@@ -93,7 +95,7 @@ export default function MyItinerariesPage() {
       refreshTrips();
       setPendingDeleteId(null);
       window.dispatchEvent(new Event("tripin:trips-changed"));
-      toast.info("Perjalanan telah dihapus dari peramban");
+      toast.info(t("Perjalanan telah dihapus dari peramban", "Trip deleted from browser"));
     } catch (e) {
       setState((s) => ({ ...s, error: e.message }));
     }
@@ -115,32 +117,35 @@ export default function MyItinerariesPage() {
     : state.trips;
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8 pb-16 text-[#0B3B45]">
-      {/* ── HEADER HALAMAN ── */}
-      <header className="flex flex-wrap items-center justify-between gap-4 pt-2 border-b border-gray-100/80 pb-5">
+    <div className="max-w-6xl mx-auto space-y-5 pb-10 text-[#0B3B45]">
+      {/* ── OPEN EDITORIAL MASTHEAD ── */}
+      <header className="border-b border-[#0B4F5C]/12 pb-3 sm:pb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0A1A1C]">
-              Rencana Perjalanan
+          <div className="flex items-baseline gap-2.5 flex-wrap">
+            <h1 className="editorial-title text-xl sm:text-2xl lg:text-[1.65rem] font-bold text-[#0A1A1C]">
+              {t("Rencana Perjalanan", "My Itineraries")}
             </h1>
             {state.trips.length > 0 && (
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#D5F5F1] text-[#0B4F5C]">
-                {state.trips.length} tersimpan
+              <span className="font-mono text-xs font-semibold text-[#0B4F5C]">
+                {state.trips.length} {t("tersimpan", "saved")}
               </span>
             )}
           </div>
-          <p className="text-sm text-[#0B3B45]/70 mt-1">
-            Rencana tersimpan secara lokal pada peramban ini tanpa akun.
+          <p className="text-xs sm:text-sm editorial-body text-[#6B7E85] mt-1.5">
+            {t(
+              "Rencana tersimpan secara lokal pada peramban ini tanpa akun.",
+              "Trips are saved locally in this browser with no account needed.",
+            )}
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => navigate("/create")}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-[#F4A261] text-[#0B3B45] hover:brightness-95 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-[6px] font-semibold text-xs sm:text-sm bg-[#F4A261] hover:bg-[#ef944c] text-[#0B3B45] transition-colors focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
         >
-          <Plus size={16} strokeWidth={2.5} />
-          <span>Susun Rencana Baru</span>
+          <Plus size={15} strokeWidth={1.75} />
+          <span>{t("Susun Rencana Baru", "Plan a New Trip")}</span>
         </button>
       </header>
 
@@ -151,23 +156,24 @@ export default function MyItinerariesPage() {
             event.preventDefault();
             setActiveQuery(searchInput.trim());
           }}
-          className="relative flex items-center max-w-xl rounded-2xl border border-gray-200 bg-white shadow-soft focus-within:border-[#2EC4B6]"
+          className="relative flex items-center max-w-xl rounded-full border border-[#0B4F5C]/18 bg-white shadow-soft focus-within:border-[#0B4F5C] transition-colors p-1"
         >
           <input
             type="search"
-            aria-label="Cari rencana perjalanan"
-            placeholder="Cari kota, rencana, atau tempat..."
+            inputMode="search"
+            aria-label={t("Cari rencana perjalanan", "Search itineraries")}
+            placeholder={t("Cari kota, rencana, atau tempat...", "Search cities, trips, or places...")}
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
-            className="min-w-0 flex-1 rounded-2xl bg-transparent py-3.5 pl-4 pr-2 text-sm text-[#0A1A1C] outline-none"
+            className="!border-0 !bg-transparent !shadow-none !outline-none !ring-0 min-w-0 min-h-[36px] sm:min-h-[38px] flex-1 py-1.5 pl-3.5 pr-2 text-xs sm:text-sm text-[#0A1A1C] placeholder:text-[#6B7E85]"
           />
           {activeQuery && (
-            <button type="button" aria-label="Hapus pencarian rencana" onClick={() => { setSearchInput(""); setActiveQuery(""); }} className="flex h-10 w-10 items-center justify-center rounded-xl text-[#0B3B45] hover:bg-gray-100">
-              <X size={18} aria-hidden="true" />
+            <button type="button" aria-label={t("Hapus pencarian rencana", "Clear trip search")} onClick={() => { setSearchInput(""); setActiveQuery(""); }} className="flex h-8 w-8 sm:h-9 sm:w-9 flex-shrink-0 items-center justify-center rounded-full text-[#0B3B45] hover:bg-gray-100">
+              <X size={15} aria-hidden="true" />
             </button>
           )}
-          <button type="submit" aria-label="Cari rencana" className="m-1 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B4F5C] text-white hover:bg-[#083b45] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]">
-            <Search size={19} aria-hidden="true" />
+          <button type="submit" aria-label={t("Cari rencana", "Search trips")} className="flex h-8 w-8 sm:h-9 sm:w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#0B4F5C] text-white hover:bg-[#083b45] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]">
+            <Search size={16} aria-hidden="true" />
           </button>
         </form>
       )}
@@ -176,54 +182,56 @@ export default function MyItinerariesPage() {
 
       {state.trips.length > 0 && normalizedQuery && visibleTrips.length === 0 && (
         <p role="status" className="rounded-2xl border border-gray-200 bg-white p-5 text-sm text-[#0B3B45]">
-          Tidak ada rencana yang cocok dengan “{activeQuery}”.
+          {t(`Tidak ada rencana yang cocok dengan “${activeQuery}”.`, `No itineraries match “${activeQuery}”.`)}
         </p>
       )}
 
       {/* ── KONDISI KOSONG (EMPTY STATE) ── */}
       {!state.trips.length && !state.error && (
         <motion.div
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
+          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: EASE }}
-          className="bg-white rounded-3xl p-8 sm:p-12 text-center shadow-soft border border-gray-100 max-w-xl mx-auto space-y-4 my-8"
+          transition={{ duration: 0.35, ease: EASE }}
+          className="editorial-paper editorial-frame-asym p-6 sm:p-10 text-center max-w-xl mx-auto space-y-4 my-6"
         >
-          <div className="w-16 h-16 rounded-full bg-[#D5F5F1] text-[#0B4F5C] flex items-center justify-center mx-auto shadow-inner">
-            <Compass size={32} />
+          <div className="w-14 h-14 rounded-[6px] bg-[#D5F5F1] text-[#0B4F5C] border border-[#0B4F5C]/12 flex items-center justify-center mx-auto">
+            <Compass size={26} strokeWidth={1.5} />
           </div>
 
           <div className="space-y-1.5">
-            <h2 className="font-extrabold text-xl text-[#0A1A1C]">
-              Belum ada perjalanan
+            <h2 className="font-display font-bold tracking-[-0.025em] text-xl sm:text-2xl text-[#0A1A1C]">
+              {t("Belum ada perjalanan", "No itineraries yet")}
             </h2>
-            <p className="text-sm text-[#0B3B45]/70 leading-relaxed max-w-md mx-auto">
-              Mulai dari brief atau formulir selera. Rencana perjalanan yang kamu
-              susun akan otomatis tersimpan di sini secara aman.
+            <p className="text-xs sm:text-sm text-[#6B7E85] editorial-body max-w-md mx-auto">
+              {t(
+                "Mulai dari brief atau formulir selera. Rencana perjalanan yang kamu susun akan otomatis tersimpan di sini secara aman.",
+                "Start from a brief or preference wizard. Your generated trips can be saved locally right here.",
+              )}
             </p>
           </div>
 
-          <div className="pt-2">
+          <div className="pt-1">
             <button
               type="button"
               onClick={() => navigate("/create")}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0B4F5C] text-[#FBF5E9] hover:bg-[#083b45] shadow-md transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] text-xs sm:text-sm font-semibold bg-[#0B4F5C] text-[#FFF9F0] hover:bg-[#083B45] transition-colors"
             >
-              <Sparkles size={16} />
-              <span>Susun Perjalanan Pertama</span>
+              <Sparkles size={15} strokeWidth={1.5} className="text-[#2EC4B6]" />
+              <span>{t("Susun Perjalanan Pertama", "Plan Your First Trip")}</span>
             </button>
           </div>
         </motion.div>
       )}
 
-      {/* ── GRID KARTU PERJALANAN ── */}
+      {/* ── UNIFORM COMPACT GRID KARTU PERJALANAN ── */}
       {visibleTrips.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-2.5 sm:gap-3.5 lg:gap-5 items-stretch">
           {visibleTrips.map((t, idx) => {
             const placesCount = t.places?.length || 0;
             const adults = t.request?.travelers?.adults || 1;
             const days = t.request?.days || 1;
             const startDateFormatted = t.request?.startDate
-              ? formatDate(t.request.startDate)
+              ? formatDate(t.request.startDate, locale)
               : "";
             const title = formatTripTitle(t);
             const knownCost = t.totals?.knownCostIdr || 0;
@@ -232,102 +240,99 @@ export default function MyItinerariesPage() {
             return (
               <motion.article
                 key={t.id}
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: reduced ? 0 : 0.4,
-                  delay: reduced ? 0 : idx * 0.06,
+                  duration: reduced ? 0 : 0.32,
+                  delay: reduced ? 0 : idx * 0.04,
                   ease: EASE,
                 }}
-                className="bg-white rounded-3xl p-6 sm:p-7 shadow-soft border border-gray-100/90 flex flex-col justify-between hover:border-gray-200 hover:shadow-card transition-all group"
+                className="rounded-2xl bg-white border border-[#0B4F5C]/10 shadow-soft hover:shadow-card p-2.5 sm:p-3.5 lg:p-5 flex flex-col justify-between group transition-shadow"
               >
-                <div className="space-y-4">
+                <div className="space-y-2 lg:space-y-3">
                   {/* Meta Baris Atas: Tanggal & Durasi */}
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B4F5C] bg-[#D5F5F1]/70 px-3 py-1 rounded-full">
-                      <Calendar size={13} />
-                      <span>
+                  <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                    <div className="inline-flex items-center gap-1 font-mono text-[9.5px] sm:text-[10px] lg:text-[10.5px] font-medium text-[#0B4F5C] bg-[#E2F3F0] px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-full">
+                      <Calendar size={11} strokeWidth={1.5} />
+                      <span className="truncate">
                         {startDateFormatted ? `${startDateFormatted} · ` : ""}
-                        {days} Hari
+                        {days} {locale === "en-US" ? (days === 1 ? "Day" : "Days") : "Hari"}
                       </span>
                     </div>
 
-                    <div className="inline-flex items-center gap-1 text-xs font-semibold text-[#0B3B45]/70">
-                      <Users size={13} />
-                      <span>{adults} orang</span>
+                    <div className="inline-flex items-center gap-1 font-mono text-[9.5px] sm:text-[10px] lg:text-[10.5px] font-medium text-[#6B7E85]">
+                      <Users size={11} strokeWidth={1.5} />
+                      <span>{adults} {locale === "en-US" ? "pax" : "org"}</span>
                     </div>
                   </div>
 
                   {/* Judul Perjalanan */}
                   <div>
-                    <h2 className="text-lg sm:text-xl font-extrabold text-[#0A1A1C] leading-snug group-hover:text-[#0B4F5C] transition-colors">
+                    <h2 className="text-[13px] sm:text-sm lg:text-base font-display font-semibold tracking-[-0.015em] text-[#0A1A1C] leading-snug line-clamp-2 group-hover:text-[#0B4F5C] transition-colors">
                       {title}
                     </h2>
-                    <p className="text-xs text-[#0B3B45]/65 mt-1 flex items-center gap-1.5">
-                      <MapPin size={12} className="text-[#F4A261]" />
-                      <span>{placesCount} tempat dikunjungi</span>
+                    <p className="text-[10.5px] lg:text-xs text-[#6B7E85] mt-1 flex items-center gap-1">
+                      <MapPin size={11} strokeWidth={1.5} className="text-[#F4A261] flex-shrink-0" />
+                      <span className="truncate">{placesCount} {locale === "en-US" ? "stops" : "tempat"}</span>
                     </p>
                   </div>
 
-                  {/* Cuplikan Tempat (Maksimal 3) */}
+                  {/* Cuplikan Tempat (Maksimal 2 di mobile/tablet, 3 di laptop) */}
                   {t.places && t.places.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
+                    <div className="hidden sm:flex flex-wrap gap-1 pt-0.5">
                       {t.places.slice(0, 3).map((p) => (
                         <span
                           key={p.id}
-                          className="text-[11px] font-semibold bg-[#FBF5E9] text-[#0B3B45]/80 px-2.5 py-1 rounded-lg border border-gray-200/50 truncate max-w-[180px]"
+                          className="text-[10px] lg:text-[11px] font-medium bg-[#FFF9F0] text-[#0B3B45] px-2 py-0.5 rounded-md border border-[#0B4F5C]/12 truncate max-w-[140px] lg:max-w-[170px]"
                         >
                           {p.name}
                         </span>
                       ))}
                       {t.places.length > 3 && (
-                        <span className="text-[11px] font-bold text-[#0B3B45]/50 px-1 py-1">
-                          +{t.places.length - 3} lainnya
+                        <span className="font-mono text-[10px] text-[#6B7E85] px-1 py-0.5">
+                          +{t.places.length - 3}
                         </span>
                       )}
                     </div>
                   )}
 
                   {/* Estimasi Biaya Jujur */}
-                  <div className="p-3.5 rounded-2xl bg-[#FBF5E9]/70 border border-gray-100 flex items-center justify-between text-xs">
-                    <div>
-                      <span className="text-[#0B3B45]/60 font-medium block">
-                        Perkiraan biaya
-                      </span>
-                      <span className="font-extrabold text-[#0A1A1C] text-sm">
-                        {rupiah(knownCost)}
-                      </span>
-                    </div>
+                  <div className="pt-1.5 border-t border-[#0B4F5C]/8 flex flex-wrap items-center justify-between gap-1 text-xs">
+                    <span className="inline-block bg-[#FFF3D6] text-[#8A4F0F] font-bold text-[10px] sm:text-[10.5px] lg:text-xs px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-md">
+                      {rupiah(knownCost)}
+                    </span>
                     {unknownCount > 0 ? (
-                      <span className="text-[11px] font-semibold text-[#0B4F5C] bg-[#D5F5F1] px-2 py-0.5 rounded-full">
-                        +{unknownCount} tarif variatif
+                      <span className="font-mono text-[9.5px] lg:text-[10px] font-medium text-[#0B4F5C] bg-[#E2F3F0] px-1.5 py-0.5 rounded-md">
+                        +{unknownCount} {locale === "en-US" ? "unverified" : "variatif"}
                       </span>
                     ) : (
-                      <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                        terinci
+                      <span className="hidden lg:inline-block font-mono text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                        {locale === "en-US" ? "itemized" : "terinci"}
                       </span>
                     )}
                   </div>
                 </div>
 
                 {/* Tombol Aksi */}
-                <div className="flex items-center justify-between gap-3 pt-5 mt-4 border-t border-gray-100">
+                <div className="flex items-center justify-between gap-1.5 pt-2.5 mt-2.5 lg:pt-3.5 lg:mt-3.5 border-t border-[#0B4F5C]/10">
                   <button
                     type="button"
                     onClick={() => setPendingDeleteId(t.id)}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 transition-colors"
-                    title="Hapus perjalanan ini"
+                    className="inline-flex items-center gap-1 px-2 py-1.5 lg:px-3 lg:py-2 rounded-xl text-[11px] lg:text-xs font-bold text-red-600 hover:bg-red-50 transition-colors"
+                    title={locale === "en-US" ? "Delete this itinerary" : "Hapus perjalanan ini"}
+                    aria-label={locale === "en-US" ? "Delete this itinerary" : "Hapus perjalanan ini"}
                   >
-                    <Trash2 size={14} />
-                    <span>Hapus</span>
+                    <Trash2 size={13} />
+                    <span className="hidden sm:inline">{locale === "en-US" ? "Delete" : "Hapus"}</span>
                   </button>
 
                   <Link
                     to={`/itinerary/${t.id}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0B4F5C] text-[#FBF5E9] hover:bg-[#083b45] shadow-sm transition-all group-hover:shadow"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 lg:px-4 lg:py-2.5 rounded-xl text-[11px] sm:text-xs lg:text-sm font-extrabold bg-[#0B4F5C] text-[#FBF5E9] hover:bg-[#083b45] shadow-sm transition-all group-hover:shadow"
                   >
-                    <span>Buka Rencana</span>
-                    <ArrowRight size={14} />
+                    <span>{locale === "en-US" ? "Open" : "Buka"}</span>
+                    <span className="hidden lg:inline">{locale === "en-US" ? "Trip" : "Rencana"}</span>
+                    <ArrowRight size={13} />
                   </Link>
                 </div>
               </motion.article>
@@ -357,14 +362,17 @@ export default function MyItinerariesPage() {
 
               <div className="text-center space-y-1.5">
                 <h3 className="font-extrabold text-[#0A1A1C] text-base">
-                  Hapus Perjalanan?
+                  {t("Hapus Perjalanan?", "Delete Itinerary?")}
                 </h3>
                 <p className="text-xs text-[#0B3B45]/75 leading-relaxed">
-                  Rencana{" "}
+                  {t("Rencana ", "Itinerary ")}
                   <strong>
-                    {tripToDelete ? formatTripTitle(tripToDelete) : "ini"}
+                    {tripToDelete ? formatTripTitle(tripToDelete) : t("ini", "this")}
                   </strong>{" "}
-                  akan dihapus secara permanen dari peramban ini.
+                  {t(
+                    "akan dihapus secara permanen dari peramban ini.",
+                    "will be permanently deleted from this browser.",
+                  )}
                 </p>
               </div>
 
@@ -374,14 +382,14 @@ export default function MyItinerariesPage() {
                   onClick={() => setPendingDeleteId(null)}
                   className="flex-1 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-[#0B3B45] hover:bg-gray-50 transition-colors"
                 >
-                  Batal
+                  {t("Batal", "Cancel")}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleConfirmDelete(pendingDeleteId)}
                   className="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-700 transition-colors shadow-sm"
                 >
-                  Ya, Hapus
+                  {t("Ya, Hapus", "Yes, Delete")}
                 </button>
               </div>
             </motion.div>

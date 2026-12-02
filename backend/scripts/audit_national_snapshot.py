@@ -183,8 +183,10 @@ def audit(snapshot, smoke_days=0):
             except ValueError as exc:
                 errors.append(f"{name}: invalid place {raw.get('id')}: {exc}")
                 continue
-            if not place.id.startswith("osm-"):
-                errors.append(f"{name}: place ID must start with osm-: {place.id}")
+            if not place.id.startswith(("osm-", "ovt-", "wd-")):
+                errors.append(
+                    f"{name}: place ID must start with osm-, ovt-, or wd-: {place.id}"
+                )
             if place.id in seen_ids:
                 errors.append(f"{name}: duplicate place ID {place.id}")
             seen_ids.add(place.id)

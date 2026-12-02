@@ -8,10 +8,18 @@ import {
   useMotionValue,
   animate,
 } from 'framer-motion';
-import { MapPin, ArrowRight, Store, Banknote } from 'lucide-react';
+import { MapPin, ArrowRight, Store, Banknote, Navigation, CheckCircle2, RotateCcw } from 'lucide-react';
 import { loadTrips } from '../services/itineraryStorage';
+import {
+  loadVisitedStopIds,
+  saveVisitedStopIds,
+  computeLocalProgress,
+  fetchTripProgress,
+  haversineMeters,
+} from '../services/visitProgressService';
 import { time } from '../components/GuestUI';
 import MapView from '../components/MapView';
+import { useLanguage } from '../services/i18n';
 
 // ── Motion constants (hormati prefers-reduced-motion) ────────────────────────
 const EASE = [0.22, 1, 0.36, 1];
@@ -356,12 +364,12 @@ function toTitleCase(str) {
     .join(' ');
 }
 
-function getGreeting(now = new Date()) {
+function getGreeting(now = new Date(), isEn = false) {
   const h = now.getHours();
-  if (h < 12) return 'Selamat pagi';
-  if (h < 15) return 'Selamat siang';
-  if (h < 18) return 'Selamat sore';
-  return 'Selamat malam';
+  if (h < 12) return isEn ? 'Good morning' : 'Selamat pagi';
+  if (h < 15) return isEn ? 'Good afternoon' : 'Selamat siang';
+  if (h < 18) return isEn ? 'Good evening' : 'Selamat sore';
+  return isEn ? 'Good evening' : 'Selamat malam';
 }
 
 function daysUntil(dateStr, now = new Date()) {
@@ -373,25 +381,27 @@ function daysUntil(dateStr, now = new Date()) {
   return Math.round((target - today) / (1000 * 60 * 60 * 24));
 }
 
-function formatDate(dateStr) {
+function formatDate(dateStr, locale = 'id-ID') {
   if (!dateStr) return '';
-  return new Date(dateStr).toLocaleDateString('id-ID', {
+  return new Date(dateStr).toLocaleDateString(locale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   });
 }
 
-function formatApproxRupiah(amount) {
+function formatApproxRupiah(amount, isEn = false) {
   if (!amount || amount <= 0) return null;
   if (amount >= 1_000_000) {
-    const jt = (amount / 1_000_000).toFixed(1).replace('.', ',').replace(',0', '');
-    return `± Rp${jt} juta`;
+    const jt = isEn
+      ? (amount / 1_000_000).toFixed(1).replace(/\.0$/, '')
+      : (amount / 1_000_000).toFixed(1).replace('.', ',').replace(',0', '');
+    return isEn ? `~ Rp${jt}M` : `± Rp${jt} juta`;
   }
   if (amount >= 1_000) {
-    return `± Rp${Math.round(amount / 1_000)} ribu`;
+    return isEn ? `~ Rp${Math.round(amount / 1_000)}K` : `± Rp${Math.round(amount / 1_000)} ribu`;
   }
-  return `± Rp${amount.toLocaleString('id-ID')}`;
+  return `± Rp${amount.toLocaleString(isEn ? 'en-US' : 'id-ID')}`;
 }
 
 function pickUpcomingTrip(trips, now = new Date()) {
@@ -552,9 +562,10 @@ function DashboardSkeleton() {
 // ── Empty state beranimasi (ketika tidak ada itinerary sama sekali) ──────────
 function AnimatedEmptyState({ reduced }) {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   return (
-    <div className="bg-white rounded-3xl shadow-soft border border-gray-100 flex flex-col items-center justify-center gap-5 p-8 text-center h-full min-h-[360px]">
-      <svg width="120" height="90" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+    <div className="editorial-paper editorial-frame-asym flex flex-col items-center justify-center gap-4 sm:gap-5 p-6 sm:p-10 text-center h-full min-h-[320px] sm:min-h-[360px]">
+      <svg width="110" height="82" viewBox="0 0 120 90" fill="none" aria-hidden="true">
         <motion.ellipse
           cx="22" cy="62" rx="20" ry="9"
           fill="#D0EDE9"
@@ -576,41 +587,46 @@ function AnimatedEmptyState({ reduced }) {
         <motion.path
           d="M22 62 C34 36 52 28 62 32 C72 28 88 42 100 64"
           stroke="#176B67"
-          strokeWidth="2"
+          strokeWidth="1.75"
           fill="none"
           strokeDasharray="6 4"
           initial={{ pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 1 }}
           transition={reduced ? {} : { duration: 1.6, delay: 0.4, ease: EASE }}
         />
-        <circle cx="22" cy="62" r="5" fill="#F4A261" />
-        <circle cx="62" cy="32" r="4.5" fill="#176B67" />
-        <circle cx="100" cy="64" r="5" fill="#F4A261" />
+        <circle cx="22" cy="62" r="4.5" fill="#F4A261" />
+        <circle cx="62" cy="32" r="4" fill="#176B67" />
+        <circle cx="100" cy="64" r="4.5" fill="#F4A261" />
       </svg>
 
       <div>
-        <h2 className="font-extrabold text-charcoal text-lg">Perjalanan Berikutnya</h2>
-        <p className="text-xs text-charcoal-lighter mt-1 max-w-[240px] mx-auto leading-relaxed">
-          Belum ada itinerary tersimpan. Susun rute pertamamu sekarang agar muncul di sini.
+        <h2 className="editorial-title font-bold text-[#0A1A1C] text-xl sm:text-2xl">
+          {t('Perjalanan Berikutnya', 'Upcoming Trip')}
+        </h2>
+        <p className="text-xs sm:text-sm text-[#6B7E85] mt-2 max-w-[270px] mx-auto editorial-body">
+          {t(
+            'Belum ada itinerary tersimpan. Susun rute pertamamu sekarang agar muncul di sini.',
+            'No saved itinerary yet. Plan your first trip now to see it here.',
+          )}
         </p>
       </div>
 
       <motion.button
         onClick={() => navigate('/create')}
-        whileHover={reduced ? {} : { scale: 1.03 }}
-        whileTap={reduced ? {} : { scale: 0.97 }}
-        className="flex items-center gap-2 py-2.5 px-6 rounded-xl font-bold text-sm text-white"
-        style={{ background: '#176B67' }}
+        whileHover={reduced ? {} : { scale: 1.02 }}
+        whileTap={reduced ? {} : { scale: 0.98 }}
+        className="flex items-center gap-2 py-2.5 px-5 min-h-[42px] rounded-[6px] font-semibold text-xs sm:text-sm bg-[#0B4F5C] hover:bg-[#083B45] text-[#FFF9F0] transition-colors"
       >
-        Susun perjalanan pertama
-        <ArrowRight size={15} />
+        {t('Susun perjalanan pertama', 'Plan your first trip')}
+        <ArrowRight size={15} strokeWidth={1.5} />
       </motion.button>
     </div>
   );
 }
 
-// ── Hitung mundur menonjol (48-60px) di kanan atas kartu ─────────────────────
+// ── Hitung mundur menonjol di kanan atas kartu ─────────────────────
 function HeroCountdown({ days, totalDays, reduced }) {
+  const { t } = useLanguage();
   if (days === null) return null;
 
   const isOngoing = days <= 0 && totalDays && Math.abs(days) < totalDays;
@@ -618,12 +634,12 @@ function HeroCountdown({ days, totalDays, reduced }) {
     const currentDay = Math.abs(days) + 1;
     return (
       <div className="text-right flex-shrink-0">
-        <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-coral/10 text-coral mb-1">
-          Sedang berlangsung
+        <span className="inline-block font-mono text-[10px] font-medium px-2 py-0.5 rounded-[4px] bg-coral/10 text-coral mb-1">
+          {t('Berlangsung', 'Ongoing')}
         </span>
-        <div className="flex items-baseline justify-end gap-1.5">
-          <span className="text-xs font-semibold text-charcoal-lighter">Hari ke-</span>
-          <span className="text-5xl sm:text-6xl font-black text-teal leading-none tracking-tight">
+        <div className="flex items-baseline justify-end gap-1">
+          <span className="font-mono text-[11px] text-[#6B7E85]">{t('Hari', 'Day')}</span>
+          <span className="font-display text-2xl sm:text-3xl font-bold text-teal leading-none tracking-[-0.03em]">
             <FlipNumber value={currentDay} reduced={reduced} />
           </span>
         </div>
@@ -634,8 +650,8 @@ function HeroCountdown({ days, totalDays, reduced }) {
   if (days < 0) {
     return (
       <div className="text-right flex-shrink-0">
-        <span className="inline-block text-xs font-bold px-3 py-1 rounded-full bg-gray-100 text-charcoal-lighter">
-          Sudah selesai
+        <span className="inline-block font-mono text-[10px] font-medium px-2.5 py-1 rounded-[4px] border border-[#0B4F5C]/15 bg-[#EAF4F4] text-[#6B7E85]">
+          {t('Selesai', 'Completed')}
         </span>
       </div>
     );
@@ -643,11 +659,11 @@ function HeroCountdown({ days, totalDays, reduced }) {
 
   return (
     <div className="text-right flex-shrink-0">
-      <div className="flex items-baseline justify-end gap-1.5">
-        <span className="text-5xl sm:text-6xl font-black text-teal leading-none tracking-tight">
+      <div className="flex items-baseline justify-end gap-1">
+        <span className="font-display text-2xl sm:text-3xl font-bold text-teal leading-none tracking-[-0.03em]">
           <FlipNumber value={days} reduced={reduced} />
         </span>
-        <span className="text-xs font-bold text-charcoal-lighter">hari lagi</span>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B7E85]">{t('hari', 'days')}</span>
       </div>
     </div>
   );
@@ -656,10 +672,145 @@ function HeroCountdown({ days, totalDays, reduced }) {
 // ── Kartu Perjalanan Berikutnya (seluruh kartu bisa diklik) ─────────────────
 function NextTripCard({ trip, isDemo, now, reduced }) {
   const navigate = useNavigate();
+  const { t, isEn, locale } = useLanguage();
 
   const startDate = trip.request?.startDate;
   const days = trip.request?.days;
   const countdown = daysUntil(startDate, now);
+
+  const [visitedIds, setVisitedIds] = useState(() => loadVisitedStopIds(trip));
+  const [locationActive, setLocationActive] = useState(false);
+  const [locationError, setLocationError] = useState('');
+  const [position, setPosition] = useState(null);
+  const [serverProgress, setServerProgress] = useState(null);
+  const [showVisitedUndo, setShowVisitedUndo] = useState(false);
+
+  const watchIdRef = useRef(null);
+  const lastSentRef = useRef({ pos: null, at: 0 });
+  const visitedIdsRef = useRef(visitedIds);
+  visitedIdsRef.current = visitedIds;
+
+  useEffect(() => {
+    const syncVisited = () => {
+      setVisitedIds(loadVisitedStopIds(trip));
+      setServerProgress(null);
+    };
+    syncVisited();
+    window.addEventListener('tripin:visited-stops-changed', syncVisited);
+    return () => window.removeEventListener('tripin:visited-stops-changed', syncVisited);
+  }, [trip]);
+
+  const syncWithBackend = useCallback(
+    async (nextVisited, nextPos) => {
+      if (trip?.isDemo) {
+        setServerProgress(null);
+        return;
+      }
+      try {
+        const res = await fetchTripProgress(trip, nextVisited, nextPos);
+        if (res && Array.isArray(res.stops)) {
+          setServerProgress(res);
+        }
+      } catch {
+        setServerProgress(null);
+      }
+    },
+    [trip]
+  );
+
+  const stopWatchingLocation = useCallback(() => {
+    if (
+      watchIdRef.current !== null &&
+      typeof navigator !== 'undefined' &&
+      navigator.geolocation
+    ) {
+      navigator.geolocation.clearWatch(watchIdRef.current);
+    }
+    watchIdRef.current = null;
+    lastSentRef.current = { pos: null, at: 0 };
+    setLocationActive(false);
+    setPosition(null);
+    setServerProgress(null);
+  }, []);
+
+  useEffect(() => () => stopWatchingLocation(), [stopWatchingLocation]);
+
+  const handleToggleLocation = (e) => {
+    e.stopPropagation();
+    if (locationActive) {
+      stopWatchingLocation();
+      setLocationError('');
+      return;
+    }
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      setLocationError('GPS tidak tersedia di peramban ini — konfirmasi manual tetap aktif.');
+      return;
+    }
+    setLocationError('');
+    setLocationActive(true);
+    watchIdRef.current = navigator.geolocation.watchPosition(
+      (geo) => {
+        const coords = {
+          lat: geo.coords.latitude,
+          lng: geo.coords.longitude,
+        };
+        const accuracyMeters = Number.isFinite(geo.coords.accuracy)
+          ? geo.coords.accuracy
+          : 999;
+        const capturedAt = new Date(geo.timestamp || Date.now()).toISOString();
+        const nextPos = { coordinates: coords, accuracyMeters, capturedAt };
+        setPosition(nextPos);
+
+        if (accuracyMeters > 100) {
+          setLocationError('Akurasi GPS belum cukup (>100 m); rekomendasi terdekat menunggu sinyal akurat.');
+        } else {
+          setLocationError('');
+        }
+
+        const prev = lastSentRef.current;
+        const moved = prev.pos ? haversineMeters(prev.pos.coordinates, coords) : null;
+        const nowTick = Date.now();
+        if (!prev.pos || (moved !== null && moved >= 15) || nowTick - prev.at >= 30000) {
+          lastSentRef.current = { pos: nextPos, at: nowTick };
+          syncWithBackend(visitedIdsRef.current, nextPos);
+        }
+      },
+      (err) => {
+        stopWatchingLocation();
+        if (err?.code === 1) {
+          setLocationError('Izin lokasi ditolak — rekomendasi terdekat belum aktif, konfirmasi manual tetap bisa dipakai.');
+        } else {
+          setLocationError('Lokasi belum dapat dibaca — konfirmasi manual tetap tersedia.');
+        }
+      },
+      { enableHighAccuracy: true, maximumAge: 15000, timeout: 15000 }
+    );
+  };
+
+  const handleMarkVisited = (e, stopId) => {
+    e.stopPropagation();
+    const updated = saveVisitedStopIds(trip, [...visitedIds, stopId]);
+    setVisitedIds(updated);
+    if (locationActive) {
+      syncWithBackend(updated, position);
+    } else {
+      setServerProgress(null);
+    }
+  };
+
+  const handleUnmarkVisited = (e, stopId) => {
+    e.stopPropagation();
+    const updated = saveVisitedStopIds(
+      trip,
+      visitedIds.filter((id) => id !== stopId)
+    );
+    setVisitedIds(updated);
+    if (locationActive) {
+      syncWithBackend(updated, position);
+    } else {
+      setServerProgress(null);
+    }
+  };
 
   const placeMap = useMemo(() => {
     const m = {};
@@ -667,46 +818,114 @@ function NextTripCard({ trip, isDemo, now, reduced }) {
     return m;
   }, [trip.places]);
 
-  const activities = useMemo(() => {
+  const progress = useMemo(() => {
+    const local = computeLocalProgress(trip, visitedIds, position, now.getTime());
+    if (!serverProgress || !Array.isArray(serverProgress.stops)) {
+      return local;
+    }
+    const localVisitedSet = new Set(visitedIds);
+    const mergedStops = local.stops.map((ls) => {
+      const sp = serverProgress.stops.find((x) => x.stopId === ls.stopId);
+      if (localVisitedSet.has(ls.stopId)) {
+        return { ...ls, status: 'visited' };
+      }
+      if (!sp) return ls;
+      return {
+        ...ls,
+        status: sp.status,
+        distanceMeters: sp.distanceMeters,
+      };
+    });
+    const visitedCount = mergedStops.filter((s) => s.status === 'visited').length;
+    return {
+      ...local,
+      locationFresh: serverProgress.locationFresh ?? local.locationFresh,
+      visitedCount,
+      remainingCount: mergedStops.length - visitedCount,
+      stops: mergedStops,
+    };
+  }, [trip, visitedIds, position, now, serverProgress]);
+
+  const stopEntries = useMemo(() => {
+    const progressById = new Map(progress.stops.map((s) => [s.stopId, s]));
     const result = [];
     for (const day of trip.days || []) {
       for (const stop of day.stops || []) {
         const place = placeMap[stop.placeId];
         if (!place) continue;
+        const prog = progressById.get(stop.id);
+        const status = prog?.status || (visitedIds.includes(stop.id) ? 'visited' : 'not_visited');
         result.push({
           id: stop.id,
+          placeId: stop.placeId,
+          dayIndex: stop.dayIndex,
+          arrivalAt: stop.arrivalAt,
           name: toTitleCase(place.name),
           city: place.city ? toTitleCase(place.city) : undefined,
           lat: place.coordinates?.lat,
           lng: place.coordinates?.lng,
           time: time(stop.arrivalAt),
           duration: `${stop.visitDurationMin} mnt`,
+          status,
+          distanceMeters: prog?.distanceMeters ?? null,
         });
       }
     }
     return result;
-  }, [trip.days, placeMap]);
+  }, [trip.days, placeMap, progress, visitedIds]);
+
+  const remainingStops = useMemo(
+    () => stopEntries.filter((item) => item.status !== 'visited'),
+    [stopEntries]
+  );
+
+  const visitedStopsList = useMemo(
+    () => stopEntries.filter((item) => item.status === 'visited'),
+    [stopEntries]
+  );
+
+  const remainingActivities = useMemo(
+    () =>
+      remainingStops.map((item) => ({
+        id: item.id,
+        name: item.name,
+        city: item.city,
+        lat: item.lat,
+        lng: item.lng,
+        time: item.time,
+        duration: item.duration,
+      })),
+    [remainingStops]
+  );
+
+  const nearbyStop = useMemo(
+    () => remainingStops.find((item) => item.status === 'nearby') || null,
+    [remainingStops]
+  );
 
   const nextStop = useMemo(() => {
-    let fallback = null;
+    if (nearbyStop) return nearbyStop;
+    if (remainingStops.length === 0) return null;
     const nowMs = now.getTime();
-    for (const day of trip.days || []) {
-      for (const stop of day.stops || []) {
-        const place = placeMap[stop.placeId];
-        if (!place) continue;
-        const item = { name: toTitleCase(place.name), jam: time(stop.arrivalAt) };
-        if (!fallback) fallback = item;
-        if (stop.arrivalAt && Date.parse(stop.arrivalAt) > nowMs) {
-          return item;
-        }
-      }
-    }
-    return fallback;
-  }, [trip.days, placeMap, now]);
+    return (
+      remainingStops.find((item) => item.arrivalAt && Date.parse(item.arrivalAt) > nowMs) ||
+      remainingStops[0]
+    );
+  }, [nearbyStop, remainingStops, now]);
+
+  const mapCenter = trip.request?.arrivalAnchor
+    ? [trip.request.arrivalAnchor.lat, trip.request.arrivalAnchor.lng]
+    : undefined;
+
+  const destinationLabel =
+    trip.request?.destinationName ||
+    (trip.request?.destinationId === 'yogyakarta' ? 'Yogyakarta' : '') ||
+    trip.places?.[0]?.city ||
+    'Indonesia';
 
   const tripTitle =
     trip.title ||
-    `Yogyakarta · ${trip.request?.travelers?.adults ?? '?'} orang`;
+    `${toTitleCase(destinationLabel)} · ${trip.request?.travelers?.adults ?? '?'} orang`;
 
   const openDetail = () => {
     navigate(`/itinerary/${trip.id}`, { state: { trip } });
@@ -720,49 +939,213 @@ function NextTripCard({ trip, isDemo, now, reduced }) {
   return (
     <TiltCard
       onClick={handleCardClick}
-      className="bg-white rounded-3xl shadow-soft border border-gray-100 flex flex-col h-full overflow-hidden cursor-pointer group"
+      className="editorial-paper editorial-frame-asym flex flex-col h-full overflow-hidden cursor-pointer group"
       reduced={reduced}
     >
-      {/* Map mini */}
-      <div className="flex-none">
-        <MapView activities={activities} height="240px" animateRoute pulseNext />
+      {/* Map mini (menampilkan destinasi yang tersisa) */}
+      <div className="flex-none relative border-b border-[#0B4F5C]/12">
+        <MapView
+          activities={remainingActivities}
+          center={mapCenter}
+          height="180px"
+          animateRoute
+          pulseNext
+        />
       </div>
 
-      {/* Info */}
-      <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between gap-4">
-        <div className="space-y-3">
-          <div className="flex items-start justify-between gap-4">
+      {/* Info with overlapping floating chalk plate */}
+      <div className="flex-1 px-3 sm:px-4 pb-3.5 sm:pb-4 flex flex-col justify-between gap-3">
+        <div className="-mt-5 sm:-mt-6 relative z-10 bg-white border border-[#0B4F5C]/12 rounded-[6px] p-3 sm:p-4 shadow-[0_6px_20px_-10px_rgba(11,79,92,0.14)] space-y-2.5">
+          <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <p className="text-xs text-charcoal-lighter font-medium">
-                  Perjalanan Berikutnya
+                <p className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#6B7E85] font-medium">
+                  {t('Perjalanan Berikutnya', 'Upcoming Trip')}
                 </p>
                 {isDemo && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                    Contoh
+                  <span className="font-mono text-[10px] font-medium px-2 py-0.5 rounded-[4px] bg-amber-50 text-amber-700 border border-amber-200">
+                    {t('Contoh', 'Sample')}
                   </span>
                 )}
               </div>
-              <h2 className="font-extrabold text-charcoal text-lg sm:text-xl leading-tight mt-1 group-hover:text-teal transition-colors">
+              <h2 className="font-display font-bold tracking-[-0.025em] text-[#0A1A1C] text-base sm:text-lg leading-tight mt-1 group-hover:text-teal transition-colors">
                 {tripTitle}
               </h2>
-              <div className="flex items-center gap-4 text-xs text-charcoal-lighter mt-1.5">
+              <div className="flex items-center gap-3 text-xs text-[#6B7E85] mt-1.5 font-mono">
                 <span className="flex items-center gap-1">
-                  <MapPin size={12} className="text-coral" />
-                  {startDate ? formatDate(startDate) : '—'}
+                  <MapPin size={12} strokeWidth={1.5} className="text-coral" />
+                  {startDate ? formatDate(startDate, locale) : '—'}
                 </span>
-                <span>{days ? `${days} hari` : '—'}</span>
+                <span>·</span>
+                <span>{days ? `${days} ${t('hari', 'days')}` : '—'}</span>
               </div>
             </div>
 
             <HeroCountdown days={countdown} totalDays={days} reduced={reduced} />
           </div>
 
-          {nextStop && (
-            <p className="text-xs text-charcoal bg-sky rounded-xl px-3.5 py-2.5">
-              <span className="font-semibold">Berikutnya:</span>{' '}
-              {nextStop.name} pukul {nextStop.jam}
+          {/* Kontrol Lokasi Realtime & Counter Progres */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#0B4F5C]/10">
+            <div className="flex items-center gap-2 text-[11px] font-medium text-[#253238]">
+              <span>
+                {stopEntries.length > 0
+                  ? remainingStops.length > 0
+                    ? t(
+                        `${remainingStops.length} tersisa dari ${stopEntries.length} destinasi`,
+                        `${remainingStops.length} of ${stopEntries.length} stops remaining`,
+                      )
+                    : t(
+                        `Semua ${stopEntries.length} destinasi selesai dikunjungi`,
+                        `All ${stopEntries.length} stops visited`,
+                      )
+                  : t('Belum ada destinasi', 'No stops yet')}
+              </span>
+              {locationActive && progress.locationFresh && (
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-[10px]">
+                  {t('GPS aktif', 'GPS active')}
+                </span>
+              )}
+            </div>
+
+            {stopEntries.length > 0 && (
+              <button
+                type="button"
+                onClick={handleToggleLocation}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-[11px] font-semibold border transition-colors ${
+                  locationActive
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
+                    : 'bg-[#EAF4F4] text-[#0B4F5C] border-[#0B4F5C]/20 hover:bg-[#d8ecec]'
+                }`}
+              >
+                <Navigation size={11} strokeWidth={1.75} />
+                <span>
+                  {locationActive
+                    ? t('Matikan lokasi', 'Stop location')
+                    : t('Aktifkan lokasi saat perjalanan', 'Enable trip location')}
+                </span>
+              </button>
+            )}
+          </div>
+
+          {locationError && (
+            <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-[4px] px-2.5 py-1.5 leading-snug">
+              {locationError}
             </p>
+          )}
+
+          {/* Sorotan Terdekat (<= 150 m) */}
+          {nearbyStop && (
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-[5px] px-3 py-2">
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold text-emerald-900 truncate">
+                  {t(`Kamu di sekitar ${nearbyStop.name}`, `You are near ${nearbyStop.name}`)}
+                  {nearbyStop.distanceMeters != null ? ` (±${nearbyStop.distanceMeters} m)` : ''}
+                </p>
+                <p className="text-[10px] text-emerald-700">
+                  {t('Konfirmasi jika kamu sudah tiba di lokasi ini.', 'Confirm when you arrive at this stop.')}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={(e) => handleMarkVisited(e, nearbyStop.id)}
+                className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition-colors"
+              >
+                <CheckCircle2 size={12} />
+                <span>{t('Tandai sudah dikunjungi', 'Mark visited')}</span>
+              </button>
+            </div>
+          )}
+
+          {/* Destinasi Berikutnya (hanya jika belum nearby) */}
+          {nextStop && !nearbyStop && (
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#253238] bg-[#EAF4F4] border border-[#0B4F5C]/10 rounded-[4px] px-3 py-2 editorial-body">
+              <p className="min-w-0 truncate">
+                <span className="font-semibold text-[#0A1A1C]">{t('Berikutnya:', 'Next stop:')}</span>{' '}
+                {nextStop.name} · <span className="font-mono text-[11px]">{nextStop.time}</span>
+                {nextStop.distanceMeters != null && (
+                  <span className="font-mono text-[10.5px] text-teal"> · {nextStop.distanceMeters} m</span>
+                )}
+              </p>
+              <button
+                type="button"
+                onClick={(e) => handleMarkVisited(e, nextStop.id)}
+                className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-[#0B4F5C] hover:bg-[#083B45] text-[#FFF9F0] text-[10.5px] font-semibold transition-colors"
+              >
+                <CheckCircle2 size={11} />
+                <span>{t('Sudah sampai', 'Arrived')}</span>
+              </button>
+            </div>
+          )}
+
+          {/* Daftar Sisa Destinasi */}
+          {remainingStops.length > 0 && (
+            <div className="space-y-1 max-h-36 overflow-y-auto pr-0.5">
+              {remainingStops.map((stop, idx) => (
+                <div
+                  key={stop.id}
+                  className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[4px] bg-[#FFF9F0]/70 border border-[#0B4F5C]/8 text-[11px]"
+                >
+                  <div className="min-w-0 flex items-center gap-2">
+                    <span className="w-4 h-4 rounded bg-[#F4A261]/25 text-[#0B3B45] font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                      {idx + 1}
+                    </span>
+                    <span className="font-semibold text-[#0A1A1C] truncate">{stop.name}</span>
+                    <span className="font-mono text-[10px] text-[#6B7E85] shrink-0">{stop.time}</span>
+                    {stop.distanceMeters != null && (
+                      <span className="font-mono text-[10px] text-teal shrink-0">
+                        · {stop.distanceMeters < 1000 ? `${stop.distanceMeters} m` : `${(stop.distanceMeters / 1000).toFixed(1)} km`}
+                      </span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => handleMarkVisited(e, stop.id)}
+                    className="shrink-0 text-[10.5px] font-semibold text-[#0B4F5C] hover:text-emerald-700 hover:underline px-1"
+                  >
+                    {t('Tandai', 'Mark')}
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Daftar Sudah Dikunjungi + Batal Tandai */}
+          {visitedStopsList.length > 0 && (
+            <div className="pt-1 border-t border-[#0B4F5C]/10 space-y-1.5">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowVisitedUndo((v) => !v);
+                }}
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#6B7E85] hover:text-[#0B4F5C]"
+              >
+                <CheckCircle2 size={12} className="text-emerald-600" />
+                <span>
+                  {t(
+                    `${visitedStopsList.length} destinasi sudah dikunjungi`,
+                    `${visitedStopsList.length} stops visited`,
+                  )}{' '}
+                  · {showVisitedUndo ? t('Sembunyikan', 'Hide') : t('Lihat / batalkan', 'View / undo')}
+                </span>
+              </button>
+              {showVisitedUndo && (
+                <div className="flex flex-wrap gap-1.5">
+                  {visitedStopsList.map((stop) => (
+                    <button
+                      key={stop.id}
+                      type="button"
+                      onClick={(e) => handleUnmarkVisited(e, stop.id)}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-gray-100 hover:bg-amber-50 text-[10.5px] text-charcoal border border-gray-200"
+                    >
+                      <span className="line-through text-[#6B7E85]">{stop.name}</span>
+                      <RotateCcw size={10} className="text-[#0B4F5C]" />
+                      <span className="font-semibold text-[#0B4F5C]">{t('Batal', 'Undo')}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           )}
         </div>
 
@@ -772,13 +1155,12 @@ function NextTripCard({ trip, isDemo, now, reduced }) {
             e.stopPropagation();
             openDetail();
           }}
-          whileHover={reduced ? {} : { scale: 1.01 }}
-          whileTap={reduced ? {} : { scale: 0.98 }}
-          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm text-white mt-auto"
-          style={{ background: '#176B67' }}
+          whileHover={reduced ? {} : { scale: 1.005 }}
+          whileTap={reduced ? {} : { scale: 0.99 }}
+          className="w-full flex items-center justify-center gap-2 py-2.5 min-h-[42px] rounded-[6px] font-semibold text-xs sm:text-sm bg-[#0B4F5C] hover:bg-[#083B45] text-[#FFF9F0] mt-auto transition-colors"
         >
-          Buka itinerary
-          <ArrowRight size={15} />
+          {t('Buka itinerary', 'Open itinerary')}
+          <ArrowRight size={15} strokeWidth={1.5} />
         </motion.button>
       </div>
     </TiltCard>
@@ -797,6 +1179,7 @@ function ImpactRow({
   inView,
   reduced,
 }) {
+  const { t, locale } = useLanguage();
   const numericTarget = typeof value === 'number' ? value : 0;
   const counted = useCountUp(
     numericTarget,
@@ -809,29 +1192,29 @@ function ImpactRow({
       : formatValue
       ? formatValue(counted)
       : typeof value === 'number'
-      ? counted.toLocaleString('id-ID')
+      ? counted.toLocaleString(locale)
       : value;
 
   return (
-    <div className="px-5 py-3.5 flex flex-col gap-0.5 flex-1 justify-center">
-      <p className="text-[11px] font-semibold text-charcoal-lighter uppercase tracking-wide flex items-center gap-1.5">
-        <Icon size={13} className="text-teal flex-shrink-0" />
+    <div className="px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col gap-1 flex-1 justify-center">
+      <p className="font-mono text-[10px] font-medium text-[#6B7E85] uppercase tracking-[0.12em] flex items-center gap-1.5">
+        <Icon size={13} strokeWidth={1.5} className="text-teal flex-shrink-0" />
         <span>{label}</span>
         {isEstimate && (
-          <span className="normal-case font-normal text-[10px] bg-yellow-50 text-yellow-700 px-1.5 py-0.5 rounded-full border border-yellow-200">
-            estimasi
+          <span className="normal-case font-mono text-[9.5px] bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded-[4px] border border-amber-200">
+            {t('estimasi', 'estimate')}
           </span>
         )}
       </p>
       {displayVal != null ? (
         <>
-          <p className={`text-2xl font-black ${color}`}>{displayVal}</p>
-          <p className="text-[11px] text-charcoal-lighter/80 leading-snug">{hint}</p>
+          <p className={`font-display text-lg sm:text-2xl font-bold tracking-[-0.03em] ${color}`}>{displayVal}</p>
+          <p className="text-[11px] text-[#6B7E85] leading-[1.5]">{hint}</p>
         </>
       ) : (
         <div>
-          <p className="text-sm font-bold text-charcoal-lighter">Belum ada data</p>
-          <p className="text-[11px] text-charcoal-lighter/80 mt-0.5 leading-snug">
+          <p className="text-sm font-semibold text-[#6B7E85]">{t('Belum ada data', 'No data yet')}</p>
+          <p className="text-[11px] text-[#6B7E85] mt-0.5 leading-[1.5]">
             {hint}
           </p>
         </div>
@@ -840,57 +1223,58 @@ function ImpactRow({
   );
 }
 
-// ── Blok Dampak Perjalananmu ─────────────────────────────────────────────────
+// ── Blok Dampak Perjalananmu (Bright White + Teal Card) ───────────────────────
 function ImpactBlock({ impact, isDemo, reduced }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
+  const { t, isEn } = useLanguage();
 
   const rows = [
     {
       key: 'umkm',
       icon: Store,
-      label: 'UMKM dikunjungi',
+      label: t('UMKM dikunjungi', 'Local businesses visited'),
       value: impact ? impact.umkmCount : null,
-      hint: 'Dari tempat usaha lokal di itinerary-mu.',
+      hint: t('Dari tempat usaha lokal di itinerary-mu.', 'From local spots in your itinerary.'),
       color: 'text-teal',
     },
     {
       key: 'rupiah',
       icon: Banknote,
-      label: 'Rupiah ke usaha lokal',
+      label: t('Rupiah ke usaha lokal', 'Local spend estimate'),
       value: impact && impact.estimasiRupiah > 0 ? impact.estimasiRupiah : null,
-      formatValue: (n) => formatApproxRupiah(n),
-      hint: 'Perkiraan belanja di tiket, makan, dan aktivitas lokal.',
+      formatValue: (n) => formatApproxRupiah(n, isEn),
+      hint: t('Perkiraan belanja di tiket, makan, dan aktivitas lokal.', 'Estimated spend across tickets, food, and local activities.'),
       isEstimate: true,
       color: 'text-emerald-700',
     },
     {
       key: 'daerah',
       icon: MapPin,
-      label: 'Daerah dijelajahi',
+      label: t('Daerah dijelajahi', 'Regions explored'),
       value: impact && impact.daerahCount > 0 ? impact.daerahCount : null,
-      hint: 'Jumlah kota atau kabupaten dalam itinerary-mu.',
-      color: 'text-charcoal',
+      hint: t('Jumlah kota atau kabupaten dalam itinerary-mu.', 'Cities or regencies covered across your trips.'),
+      color: 'text-[#0A1A1C]',
     },
   ];
 
   return (
     <div
       ref={ref}
-      className="bg-white rounded-3xl shadow-soft border border-gray-100 flex flex-col divide-y divide-gray-100 overflow-hidden h-full"
+      className="editorial-paper rounded-[8px] bg-white text-[#253238] flex flex-col divide-y divide-[#0B4F5C]/10 overflow-hidden h-full"
     >
-      <div className="px-5 py-4 flex items-start justify-between gap-2">
+      <div className="px-3.5 sm:px-4 py-3 flex items-start justify-between gap-2 bg-[#EAF4F4]/65 border-b border-[#0B4F5C]/10">
         <div>
-          <h2 className="font-extrabold text-charcoal text-base">
-            Dampak Perjalananmu
+          <h2 className="font-display font-bold tracking-[-0.025em] text-[#0A1A1C] text-sm sm:text-base">
+            {t('Dampak Perjalananmu', 'Your Travel Impact')}
           </h2>
-          <p className="text-xs text-charcoal-lighter mt-0.5">
-            Dihitung otomatis dari rencana perjalananmu.
+          <p className="text-xs text-[#6B7E85] mt-0.5 leading-[1.5]">
+            {t('Dihitung otomatis dari rencana perjalananmu.', 'Automatically calculated from your itineraries.')}
           </p>
         </div>
         {isDemo && (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 flex-shrink-0">
-            Contoh
+          <span className="font-mono text-[10px] font-medium px-2 py-0.5 rounded-[4px] bg-amber-50 text-amber-700 border border-amber-200 flex-shrink-0">
+            {t('Contoh', 'Sample')}
           </span>
         )}
       </div>
@@ -928,6 +1312,7 @@ function readTravelerName() {
 export default function DashboardPage() {
   const [searchParams] = useSearchParams();
   const reduced = useReducedMotion();
+  const { t, isEn } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [userTrips, setUserTrips] = useState([]);
   const [travelerName, setTravelerName] = useState(readTravelerName);
@@ -977,29 +1362,35 @@ export default function DashboardPage() {
     [activeTrips, now]
   );
   const impact = useMemo(() => computeImpact(activeTrips), [activeTrips]);
-  const greeting = getGreeting(now);
+  const greeting = getGreeting(now, isEn);
   const cv = cardVariants(reduced);
 
   if (loading) return <DashboardSkeleton />;
 
   return (
     <motion.div
-      className="max-w-6xl mx-auto pb-6 space-y-6"
+      className="max-w-6xl mx-auto pb-5 space-y-4 sm:space-y-5"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
       {/* Header */}
-      <motion.header variants={cv}>
-        <h1 className="page-title">Dashboard</h1>
-        <p className="text-charcoal-lighter text-sm mt-0.5">
-          {greeting}, {travelerName}! Siap melanjutkan petualanganmu hari ini?
+      <motion.header variants={cv} className="border-b border-[#0B4F5C]/12 pb-3 sm:pb-4">
+        <h1 className="editorial-title text-xl sm:text-2xl lg:text-[1.65rem] font-bold text-[#0A1A1C]">
+          Dashboard
+        </h1>
+        <p className="text-xs sm:text-sm editorial-body text-[#6B7E85] mt-1">
+          {greeting}, {travelerName}!{' '}
+          {t(
+            'Siap melanjutkan petualanganmu hari ini?',
+            'Ready to continue your adventure today?',
+          )}
         </p>
       </motion.header>
 
-      {/* Bento grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-        <motion.div className="lg:col-span-2 flex flex-col" variants={cv}>
+      {/* Asymmetric Overlapping Editorial Main Grid (8 / 4) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
+        <motion.div className="lg:col-span-8 flex flex-col" variants={cv}>
           {upcomingTrip ? (
             <NextTripCard trip={upcomingTrip} isDemo={isDemo} now={now} reduced={reduced} />
           ) : (
@@ -1007,7 +1398,7 @@ export default function DashboardPage() {
           )}
         </motion.div>
 
-        <motion.div className="lg:col-span-1 flex flex-col" variants={cv}>
+        <motion.div className="lg:col-span-4 flex flex-col" variants={cv}>
           <ImpactBlock impact={impact} isDemo={isDemo} reduced={reduced} />
         </motion.div>
       </div>

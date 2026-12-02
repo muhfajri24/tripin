@@ -356,6 +356,13 @@
       "title": "Places",
       "type": "array"
     },
+    "imageUrls": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Imageurls",
+      "type": "object"
+    },
     "datasetVersion": {
       "title": "Datasetversion",
       "type": "string"

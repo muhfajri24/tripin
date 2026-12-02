@@ -614,7 +614,15 @@ class NationalPlaceRepository:
         self._divisions_by_name = {}
         self._extra_lodgings = {}
         self._lodging_search_cache = {}
+        self._yogyakarta_extras = []
         data_dir = Path(__file__).resolve().parents[1] / "data"
+        yogya_extra_path = data_dir / "yogyakarta-osm-extra.json"
+        if use_seed and not remote_seed and yogya_extra_path.exists():
+            yogya_payload = json.loads(yogya_extra_path.read_text(encoding="utf-8"))
+            self._yogyakarta_extras = [
+                Place.model_validate(p) for p in yogya_payload.get("places", [])
+            ]
+            self._cache["yogyakarta"] = (float("inf"), self._yogyakarta_extras)
         seed_path = data_dir / "national-osm-snapshot.json"
         if use_seed and seed_path.exists():
             snapshot = json.loads(seed_path.read_text(encoding="utf-8"))
@@ -756,13 +764,34 @@ class NationalPlaceRepository:
     def list_places(self, destination_id, query="", kind=None, hint_name=""):
         if destination_id == "yogyakarta":
             places = self.base.list_places(destination_id, query, kind)
-            extras = self._extra_lodgings.get(destination_id, {}).values()
-            return places + [
+            seen = {p.id for p in places}
+            words = query.casefold()
+            extra_catalog = [
                 p.model_copy(deep=True)
-                for p in extras
-                if (not kind or kind == "lodging")
-                and query.casefold() in p.name.casefold()
+                for p in self._yogyakarta_extras
+                if p.id not in seen
+                and (not kind or p.kind == kind)
+                and (
+                    not words
+                    or words
+                    in (
+                        p.name + " " + (p.address or "") + " " + " ".join(p.categories)
+                    ).casefold()
+                )
             ]
+            seen.update(p.id for p in extra_catalog)
+            extras = self._extra_lodgings.get(destination_id, {}).values()
+            return (
+                places
+                + extra_catalog
+                + [
+                    p.model_copy(deep=True)
+                    for p in extras
+                    if p.id not in seen
+                    and (not kind or kind == "lodging")
+                    and query.casefold() in p.name.casefold()
+                ]
+            )
         if self._remote_seed and destination_id in self._seed_ids:
             places = self.base.list_places(destination_id)
             expected = self._seed_places[destination_id]
@@ -871,8 +900,6 @@ class NationalPlaceRepository:
         return places
 
     def get_place(self, place_id):
-        if not place_id.startswith("osm-"):
-            return self.base.get_place(place_id)
         base_place = self.base.get_place(place_id)
         if base_place is not None:
             if self._remote_seed and base_place.destinationId in self._seed_ids:
@@ -1104,9 +1131,9 @@ class NationalPlaceRepository:
             self._lodging_search_cache[key] = result
             return [p.model_copy(deep=True) for p in result]
 
-    def list_discovery_catalog(self, per_city=45):
+    def list_discovery_catalog(self, per_city=500):
         """Return a balanced multi-region sample across Yogyakarta and all snapshot cities."""
-        places = self.base.list_places("yogyakarta")
+        places = self.list_places("yogyakarta")
         city_names = {"yogyakarta": "Yogyakarta"}
         for entry in self._seed_names.values():
             did = entry["destinationId"]

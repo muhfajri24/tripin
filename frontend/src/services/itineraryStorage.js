@@ -11,9 +11,9 @@ export function isItinerary(value) {
   try {
     const r = value.request;
     if (!(value.schemaVersion === 1 && text(value.id) && value.id.length && integer(value.revision) && value.revision > 0 &&
-      (r.destinationId === "yogyakarta" || /^osm--?\d+_-?\d+$/.test(r.destinationId)) &&
+      text(r.destinationId) && r.destinationId.length <= 100 && /^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(r.destinationId) &&
       (r.destinationName == null || (text(r.destinationName) && r.destinationName.length <= 1000)) &&
-      integer(r.days) && r.days >= 1 && r.days <= 3 && stamp(r.startDate) &&
+      integer(r.days) && r.days >= 1 && r.days <= 14 && stamp(r.startDate) &&
       integer(r.travelers.adults) && r.travelers.adults > 0 && integer(r.budget.totalIdr) && integer(r.budget.reserveIdr) &&
       coord(r.arrivalAnchor) && coord(r.departureAnchor) && strings(r.interests) && strings(r.mustVisitPlaceIds) &&
       Array.isArray(r.periodPreferences) && Array.isArray(r.dayWindows) && r.dayWindows.length === r.days &&

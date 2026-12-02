@@ -29,6 +29,7 @@ import {
   navigationLinks,
   stopDirectionLink,
 } from "../services/googleMapsService";
+import { useLanguage } from "../services/i18n";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -198,6 +199,7 @@ export default function TripView({
   editState,
 }) {
   const reduced = useReducedMotion();
+  const { t, isEn } = useLanguage();
   const [selected, setSelected] = useState(0);
   const [focusedStopId, setFocusedStopId] = useState(null);
   const [focusPosition, setFocusPosition] = useState(null);
@@ -373,10 +375,10 @@ export default function TripView({
   );
 
   const handleCopyRoutes = () => {
-    const allUrls = allDayRouteLinks.flatMap((d) => d.urls);
-    if (!allUrls.length) return;
+    const activeUrls = links.length ? links : allDayRouteLinks.flatMap((d) => d.urls);
+    if (!activeUrls.length) return;
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(allUrls.join("\n")).catch(() => {});
+      navigator.clipboard.writeText(activeUrls.join("\n")).catch(() => {});
     }
     setCopiedRoute(true);
     setTimeout(() => setCopiedRoute(false), 2200);
@@ -391,20 +393,19 @@ export default function TripView({
 
   return (
     <div className="space-y-6 text-[15px]">
-      {/* 1. Kartu Ringkasan Bersih Deep Teal */}
+      {/* 1. Deep Ocean-Teal Header */}
       <header
-        className="relative rounded-3xl p-6 sm:p-8 text-[#FFF9F0] shadow-card space-y-6"
+        className="relative rounded-[6px] sm:rounded-tl-[24px] sm:rounded-br-[24px] sm:rounded-tr-[4px] sm:rounded-bl-[4px] border border-[#0B4F5C]/25 p-4 sm:p-7 text-[#FFF9F0] space-y-5"
         style={{
-          background:
-            "linear-gradient(135deg, #0d2221 0%, #173b39 65%, #1e4a47 100%)",
+          background: "linear-gradient(135deg, #0d2221 0%, #143C3F 65%, #174B4C 100%)",
         }}
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold text-white/70">
+            <p className="font-mono text-xs text-white/70">
               {formatDateRangeIndo(trip.days)} · revisi {trip.revision}
             </p>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#FFF9F0]">
+            <h1 className="editorial-title text-xl sm:text-2xl lg:text-[1.75rem] font-bold text-[#FFF9F0]">
               {trip.title || `${destName} · ${trip.request.days} hari`}
             </h1>
           </div>
@@ -414,10 +415,10 @@ export default function TripView({
             <button
               type="button"
               onClick={() => setShowValidationPopover((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF9F0] border border-white/15 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-medium bg-white/10 hover:bg-white/20 text-[#FFF9F0] border border-white/15 transition-colors"
             >
-              <Info size={13} className="text-[#2EC4B6]" />
-              <span>Data sebagian masih perkiraan</span>
+              <Info size={13} strokeWidth={1.5} className="text-[#2EC4B6]" />
+              <span>{t("Data sebagian masih perkiraan", "Some data is estimated")}</span>
             </button>
 
             <AnimatePresence>
@@ -426,12 +427,14 @@ export default function TripView({
                   initial={reduced ? { opacity: 1 } : { opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
-                  className="absolute right-0 top-full mt-2 z-30 w-72 bg-white text-charcoal rounded-2xl p-4 shadow-xl border border-gray-200 text-sm space-y-1"
+                  className="absolute right-0 top-full mt-2 z-30 w-72 bg-white text-charcoal rounded-[6px] p-4 shadow-[0_8px_24px_-12px_rgba(11,79,92,0.22)] border border-[#0B4F5C]/15 text-sm space-y-1"
                 >
-                  <p className="font-bold">Catatan keakuratan data</p>
+                  <p className="font-semibold">{t("Catatan keakuratan data", "Data accuracy note")}</p>
                   <p className="text-xs text-charcoal-lighter leading-relaxed">
-                    Sebagian harga atau jam buka tempat masih berupa perkiraan dan
-                    tidak menjamin kondisi lalu lintas maupun ketersediaan di lokasi.
+                    {t(
+                      "Sebagian harga atau jam buka tempat masih berupa perkiraan dan tidak menjamin kondisi lalu lintas maupun ketersediaan di lokasi.",
+                      "Some prices or opening hours are estimates and do not guarantee live traffic or on-site availability.",
+                    )}
                   </p>
                 </motion.div>
               )}
@@ -439,42 +442,47 @@ export default function TripView({
           </div>
         </div>
 
-        {/* 3 Angka Besar dengan Count-up */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-white/10">
-          <div>
-            <p className="text-xs font-semibold text-white/70 flex items-center gap-1.5">
-              <span>Perkiraan biaya</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-white/15 text-[10px] text-[#F4A261]">
-                estimasi
+        {/* 3 Angka Besar dengan Hairline Divider */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/12 border-t border-white/12 pt-4">
+          <div className="pb-3 sm:pb-0 sm:pr-5">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-white/70 flex items-center gap-1.5">
+              <span>{t("Perkiraan biaya", "Estimated cost")}</span>
+              <span className="px-1.5 py-0.5 rounded-[3px] bg-white/15 text-[9.5px] text-[#F4A261]">
+                {t("estimasi", "estimate")}
               </span>
             </p>
-            <p className="text-2xl sm:text-3xl font-black text-[#FFF9F0] mt-1">
+            <p className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#FFF9F0] mt-1">
               {costLabel}
             </p>
             <p className="text-xs text-white/80 mt-1">
-              Budget tercatat: {rupiah(trip.request.budget.totalIdr)} total
-              {trip.request.budget.originalBasis === "person" ? " (input per orang)" : " (input rombongan)"}
+              {t("Budget tercatat", "Budget recorded")}: {rupiah(trip.request.budget.totalIdr)} {t("total", "total")}
+              {trip.request.budget.originalBasis === "person"
+                ? t(" (input per orang)", " (per person)")
+                : t(" (input rombongan)", " (group total)")}
             </p>
             {totalLedgerCount > 0 && pricedRatio < 100 && (
               <p className="text-xs text-white/75 mt-0.5">
-                baru {pricedLedgerCount} dari {totalLedgerCount} komponen berharga
+                {t(
+                  `baru ${pricedLedgerCount} dari ${totalLedgerCount} komponen berharga`,
+                  `${pricedLedgerCount} of ${totalLedgerCount} cost items priced`,
+                )}
               </p>
             )}
           </div>
 
-          <div>
-            <p className="text-xs font-semibold text-white/70">Jumlah tempat</p>
-            <p className="text-2xl sm:text-3xl font-black text-[#FFF9F0] mt-1">
-              {countedPlaces} tempat
+          <div className="py-3 sm:py-0 sm:px-5">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-white/70">{t("Jumlah tempat", "Total stops")}</p>
+            <p className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#FFF9F0] mt-1">
+              {countedPlaces} {t("tempat", "places")}
             </p>
           </div>
 
-          <div>
-            <p className="text-xs font-semibold text-white/70">
-              Total waktu di jalan
+          <div className="pt-3 sm:pt-0 sm:pl-5">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-white/70">
+              {t("Total waktu di jalan", "Total travel time")}
             </p>
-            <p className="text-2xl sm:text-3xl font-black text-[#FFF9F0] mt-1">
-              {countedTravelMin} menit
+            <p className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#FFF9F0] mt-1">
+              {countedTravelMin} {t("menit", "min")}
             </p>
           </div>
         </div>
@@ -494,15 +502,19 @@ export default function TripView({
               }}
             >
               {savedSuccess ? <Check size={16} /> : <Bookmark size={15} />}
-              <span>{savedSuccess ? "Tersimpan" : "Simpan itinerary"}</span>
+              <span>
+                {savedSuccess
+                  ? t("Tersimpan", "Saved")
+                  : t("Simpan itinerary", "Save itinerary")}
+              </span>
             </motion.button>
           )}
 
           {savedSuccess && (
             <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/15 text-xs font-semibold text-[#FBF5E9]">
-              <span>Tersimpan di My Itineraries</span>
+              <span>{t("Tersimpan di My Itineraries", "Saved to My Itineraries")}</span>
               <Link to="/my-itineraries" className="underline text-[#F4A261]">
-                Buka
+                {t("Buka", "Open")}
               </Link>
             </span>
           )}
@@ -514,7 +526,7 @@ export default function TripView({
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-sm border border-white/30 text-[#FFF9F0] hover:bg-white/10 transition-colors"
             >
-              <span>Buka di Google Maps</span>
+              <span>{t("Buka di Google Maps", "Open in Google Maps")}</span>
               <ExternalLink size={14} />
             </a>
           )}
@@ -526,7 +538,7 @@ export default function TripView({
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-sm border border-white/30 text-[#FFF9F0] hover:bg-white/10 transition-colors"
             >
               <Pencil size={14} />
-              <span>Ubah jadwal</span>
+              <span>{t("Ubah jadwal", "Edit schedule")}</span>
             </Link>
           )}
         </div>
@@ -535,7 +547,7 @@ export default function TripView({
       {/* 2. Tab Hari: hanya tampil jika perjalanan lebih dari 1 hari */}
       {trip.days.length > 1 && (
         <div
-          className="inline-flex flex-wrap gap-1 bg-white p-1.5 rounded-2xl shadow-soft border border-gray-100"
+          className="flex overflow-x-auto scrollbar-hide gap-1.5 bg-white p-1.5 rounded-2xl shadow-soft border border-[#0B4F5C]/10 max-w-full"
           role="group"
           aria-label="Pilih hari"
         >
@@ -550,7 +562,7 @@ export default function TripView({
                   setFocusedStopId(null);
                   setFocusPosition(null);
                 }}
-                className={`relative px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
+                className={`relative shrink-0 whitespace-nowrap px-4 py-2 min-h-[40px] rounded-xl text-sm font-bold transition-colors ${
                   isActive ? "text-white" : "text-charcoal-lighter hover:text-charcoal"
                 }`}
               >
@@ -575,24 +587,31 @@ export default function TripView({
         </div>
       )}
 
-      {/* 3. Rundown lebih dulu, lalu peta pada layar kecil. */}
-      <div className="grid lg:grid-cols-2 gap-6 items-start">
-        {/* Kiri: Timeline */}
-        <section className="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-gray-100 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xl font-extrabold text-charcoal">
-              Jadwal Hari {selected + 1}
+      {/* 3. Asymmetric 12-Col Rundown & Peta */}
+      <div className="grid lg:grid-cols-12 gap-5 items-start">
+        {/* Kiri: Timeline (7 cols) */}
+        <section className="lg:col-span-7 editorial-paper rounded-[8px] p-4 sm:p-6 space-y-4">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#0B4F5C]/12">
+            <h2 className="font-display text-lg sm:text-2xl font-bold tracking-[-0.025em] text-charcoal">
+              {t("Jadwal Hari", "Day")} {selected + 1} {isEn ? "Schedule" : ""}
             </h2>
-            <span className="text-xs text-charcoal-lighter">
-              Klik kartu untuk fokus peta
+            <span className="font-mono text-[10.5px] text-charcoal-lighter">
+              {t("Klik kartu untuk fokus peta", "Click a card to focus map")}
             </span>
           </div>
 
           {suggestedDeparture && (
             <div className="rounded-2xl border border-teal/25 bg-sky/40 p-4 space-y-1" role="note">
-              <p className="text-sm font-extrabold text-teal">Berangkat {formatJam24(suggestedDeparture)}</p>
-              <p className="text-sm text-charcoal">Dari {hotelName || "titik awal perjalanan"} menuju {byId[firstStop.placeId]?.name || "destinasi pertama"}.</p>
-              <p className="text-xs text-charcoal-lighter">Waktu jalan sekitar {firstStop.incomingLeg.estimatedDurationMin} menit, ditambah {firstStop.incomingLeg.schedulingBufferMin} menit jeda. Periksa kondisi jalan sebelum berangkat.</p>
+              <p className="text-sm font-extrabold text-teal">{t("Berangkat", "Depart")} {formatJam24(suggestedDeparture)}</p>
+              <p className="text-sm text-charcoal">
+                {t("Dari", "From")} {hotelName || t("lokasi Anda", "your location")} {t("menuju", "to")} {byId[firstStop.placeId]?.name || t("destinasi pertama", "first stop")}.
+              </p>
+              <p className="text-xs text-charcoal-lighter">
+                {t(
+                  `Waktu jalan sekitar ${firstStop.incomingLeg.estimatedDurationMin} menit, ditambah ${firstStop.incomingLeg.schedulingBufferMin} menit jeda. Periksa kondisi jalan sebelum berangkat.`,
+                  `Estimated drive time ~${firstStop.incomingLeg.estimatedDurationMin} min, plus ${firstStop.incomingLeg.schedulingBufferMin} min buffer. Check live traffic before leaving.`,
+                )}
+              </p>
             </div>
           )}
 
@@ -658,22 +677,21 @@ export default function TripView({
                             },
                           },
                         }}
-                        className={`relative rounded-2xl p-4 border transition-colors cursor-pointer space-y-2 ${
+                        className={`relative rounded-[6px] p-3.5 sm:p-4 border transition-colors cursor-pointer space-y-2 ${
                           isFocused
-                            ? "border-teal bg-sky/40"
-                            : "border-gray-200 bg-gray-50/50 hover:border-teal/60"
+                            ? "border-[#0B4F5C] bg-[#EAF4F4]/60"
+                            : "border-[#0B4F5C]/15 bg-white hover:border-[#0B4F5C]/40"
                         }`}
                       >
                         <span
-                          className="absolute -left-[25px] top-4 w-5 h-5 rounded-full text-[10px] font-extrabold flex items-center justify-center border-2 border-white shadow-sm"
-                          style={{ background: "#F4A261", color: "#0B3B45" }}
+                          className="absolute -left-[25px] top-4 w-5 h-5 rounded-[4px] font-mono text-[10px] font-bold flex items-center justify-center border border-[#0B4F5C]/15 bg-[#F4A261] text-[#0B3B45]"
                         >
                           {idx + 1}
                         </span>
 
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="text-sm text-teal font-bold flex items-center gap-1.5">
-                            <Clock size={13} />
+                          <p className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#0B4F5C] bg-[#EAF4F4] px-2 py-0.5 rounded-[4px] font-semibold">
+                            <Clock size={11} strokeWidth={1.5} />
                             {formatJam24(s.arrivalAt)} –{" "}
                             {formatJam24(s.departureAt)}
                           </p>
@@ -703,10 +721,12 @@ export default function TripView({
 
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <p className="text-sm text-charcoal-lighter">
-                            {s.visitDurationMin} menit
+                            {s.visitDurationMin} {t("menit", "min")}
                             {s.incomingLeg?.distanceMeters > 0
                               ? ` · ${formatKm(s.incomingLeg.distanceMeters)} ${
-                                  idx === 0 ? "dari titik awal" : "dari tempat sebelumnya"
+                                  idx === 0
+                                    ? t("dari lokasi Anda", "from your location")
+                                    : t("dari tempat sebelumnya", "from previous stop")
                                 }`
                               : ""}
                           </p>
@@ -718,17 +738,17 @@ export default function TripView({
                               onClick={(e) => e.stopPropagation()}
                               className="inline-flex items-center gap-1 text-xs font-bold text-teal hover:underline"
                             >
-                              <span>Petunjuk arah</span>
+                              <span>{t("Petunjuk arah", "Directions")}</span>
                               <ExternalLink size={11} />
                             </a>
                           )}
                         </div>
 
-                        <p className="text-xs font-semibold text-charcoal-lighter">
-                          {visitCost?.totalIdr == null
-                            ? "Harga kunjungan belum tersedia"
-                            : `${visitCost.evidence?.sourceType === "user" ? "Estimasi dari kamu" : "Harga katalog"}: ${rupiah(visitCost.totalIdr)} untuk ${visitCost.quantity} unit`}
-                        </p>
+                        {visitCost?.totalIdr != null && (
+                          <p className="text-xs font-semibold text-charcoal-lighter">
+                            {`${visitCost.evidence?.sourceType === "user" ? "Estimasi dari kamu" : "Harga katalog"}: ${rupiah(visitCost.totalIdr)} untuk ${visitCost.quantity} unit`}
+                          </p>
+                        )}
 
                         <StopReasonAccordion place={place} stop={s} request={trip.request} visitCost={visitCost} unknownCosts={trip.totals.unknownCostItems} reduced={reduced} />
                       </motion.article>
@@ -741,8 +761,8 @@ export default function TripView({
           {suggestedReturn && <p className="rounded-2xl border border-teal/25 bg-sky/40 p-4 text-sm text-charcoal"><strong className="text-teal">Sekitar {formatJam24(suggestedReturn)}</strong> tiba di {hotelName || "titik akhir perjalanan"}. Ini perkiraan, bukan waktu lalu lintas langsung.</p>}
         </section>
 
-        {/* Kanan: Peta Sticky (tampil di atas timeline pada mobile) */}
-        <section className="space-y-3 lg:sticky lg:top-6">
+        {/* Kanan: Peta Sticky (5 cols) */}
+        <section className="lg:col-span-5 space-y-3 lg:sticky lg:top-6">
           <MapView
             key={`map-${selected}`}
             activities={mapActivities}
@@ -754,15 +774,18 @@ export default function TripView({
           />
           <Notice error>{mapError}</Notice>
 
-          {allDayRouteLinks.some((d) => d.urls.length > 0) && (
-            <div className="bg-white rounded-3xl p-4 sm:p-5 shadow-soft border border-gray-100 space-y-3">
+          {(links.length > 0 || allDayRouteLinks.some((d) => d.urls.length > 0)) && (
+            <div className="editorial-paper rounded-[8px] p-4 sm:p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-extrabold text-charcoal">
-                    Rute perjalanan
+                  <h2 className="font-display text-base sm:text-lg font-bold tracking-[-0.02em] text-charcoal">
+                    {t("Rute perjalanan", "Trip Route")}
                   </h2>
                   <p className="text-xs text-charcoal-lighter">
-                    Klik peta untuk zoom gulir · Klik kartu untuk fokus lokasi
+                    {t(
+                      "Titik awal Google Maps otomatis dari Lokasi Anda · Klik kartu untuk fokus lokasi",
+                      "Google Maps starts automatically from Your Location · Click cards to focus stops",
+                    )}
                   </p>
                 </div>
                 <button
@@ -771,28 +794,62 @@ export default function TripView({
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-gray-200 hover:border-teal text-charcoal transition-colors"
                 >
                   {copiedRoute ? <Check size={13} className="text-teal" /> : <Copy size={13} />}
-                  <span>{copiedRoute ? "Tersalin" : "Salin tautan rute"}</span>
+                  <span>
+                    {copiedRoute
+                      ? t("Tersalin", "Copied")
+                      : t("Salin tautan rute", "Copy route links")}
+                  </span>
                 </button>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {allDayRouteLinks.map((d) =>
-                  d.urls.map((url, partIdx) => (
+              {links.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {links.map((url, partIdx) => (
                     <a
-                      key={`${d.dayIndex}-${partIdx}`}
+                      key={`active-${selected}-${partIdx}`}
                       href={url}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky text-teal hover:bg-teal hover:text-white transition-colors"
                     >
                       <span>
-                        Buka rute Hari {d.dayIndex} di Google Maps
-                        {d.urls.length > 1 ? ` · Bagian ${partIdx + 1}` : ""}
+                        {t(
+                          `Buka rute Hari ${selected + 1} di Google Maps`,
+                          `Open Day ${selected + 1} route in Google Maps`,
+                        )}
+                        {links.length > 1
+                          ? ` · ${t("Bagian", "Part")} ${partIdx + 1}`
+                          : ""}
                       </span>
                       <ExternalLink size={13} />
                     </a>
-                  )),
+                  ))}
+                </div>
+              )}
+              {trip.days.length > 1 &&
+                allDayRouteLinks.some((d, idx) => idx !== selected && d.urls.length > 0) && (
+                  <div className="pt-2 border-t border-[#0B4F5C]/10 flex flex-wrap items-center gap-1.5 text-xs text-charcoal-lighter">
+                    <span>Hari lain:</span>
+                    {allDayRouteLinks.map((d, idx) =>
+                      idx === selected
+                        ? null
+                        : d.urls.map((url, partIdx) => (
+                            <a
+                              key={`${d.dayIndex}-${partIdx}`}
+                              href={url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-sky text-charcoal hover:text-teal font-semibold transition-colors"
+                            >
+                              <span>
+                                Hari {d.dayIndex}
+                                {d.urls.length > 1 ? ` (${partIdx + 1})` : ""}
+                              </span>
+                              <ExternalLink size={11} />
+                            </a>
+                          )),
+                    )}
+                  </div>
                 )}
-              </div>
             </div>
           )}
         </section>

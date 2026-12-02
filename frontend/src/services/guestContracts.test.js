@@ -46,7 +46,7 @@ test("corrupt storage is not overwritten", () => {
   expect(() => saveTrip(fixture())).toThrow("tidak dapat dibaca");
   expect(localStorage.getItem("tripin_guest_itineraries_v1")).toBe("broken");
 });
-test("Maps splits mobile routes when above 9 waypoints, preserving coordinate order and lodging anchors", () => {
+test("Maps splits mobile routes when above 8 waypoints, keeping Lokasi Anda first and preserving stop order", () => {
   const places = Array.from({ length: 9 }, (_, i) => ({
     id: `p${i}`,
     coordinates: { lat: 0, lng: 110 + i / 100 },
@@ -58,6 +58,8 @@ test("Maps splits mobile routes when above 9 waypoints, preserving coordinate or
   };
   const links = navigationLinks(day, places, { hasLodging: true });
   expect(links).toHaveLength(2);
+  const firstOrigin = new URL(links[0]).searchParams.get("origin");
+  expect(firstOrigin).toBeNull();
   const reconstructed = [];
   links.forEach((link, i) => {
     expect(link.length).toBeLessThanOrEqual(2048);
@@ -68,19 +70,18 @@ test("Maps splits mobile routes when above 9 waypoints, preserving coordinate or
       .filter(Boolean);
     expect(mid.length).toBeLessThanOrEqual(8);
     const points = [
-      u.searchParams.get("origin"),
+      ...(i ? [u.searchParams.get("origin")] : []),
       ...mid,
       u.searchParams.get("destination"),
     ];
     reconstructed.push(...(i ? points.slice(1) : points));
   });
   expect(reconstructed).toEqual([
-    "0,109",
     ...places.map((p) => `0,${p.coordinates.lng}`),
     "0,111",
   ]);
 });
-test("Maps keeps 4 named stops in 1 link using Place Name + City and skips dummy centroid anchors", () => {
+test("Maps keeps user location as origin and places all 4 stops in waypoints and destination", () => {
   const places = [
     { id: "p1", name: "Markas Gerunduk", address: "Kota Padang", coordinates: { lat: -0.949, lng: 100.362 } },
     { id: "p2", name: "Kebudayaan Sumatera Barat", address: "Padang", coordinates: { lat: -0.946, lng: 100.365 } },
@@ -95,11 +96,19 @@ test("Maps keeps 4 named stops in 1 link using Place Name + City and skips dummy
   const links = navigationLinks(day, places, { hasLodging: false, destinationName: "Padang" });
   expect(links).toHaveLength(1);
   const u = new URL(links[0]);
-  expect(u.searchParams.get("origin")).toBe(formatPlaceQuery(places[0], "Padang"));
-  expect(u.searchParams.get("origin")).toContain("Markas Gerunduk");
-  expect(u.searchParams.get("origin")).not.toContain("-0.92476");
-  expect(u.searchParams.get("destination")).toContain("Benteng Jepang Gunung Pangilun");
-  expect(u.searchParams.get("waypoints").split("|")).toHaveLength(2);
+  expect(u.searchParams.get("origin")).toBeNull();
+  expect(u.searchParams.get("waypoints").split("|")).toEqual([
+    formatPlaceQuery(places[0], "Padang"),
+    formatPlaceQuery(places[1], "Padang"),
+    formatPlaceQuery(places[2], "Padang"),
+  ]);
+  expect(u.searchParams.get("destination")).toBe(formatPlaceQuery(places[3], "Padang"));
+  const gpsLinks = navigationLinks(day, places, {
+    hasLodging: false,
+    destinationName: "Padang",
+    originCoords: { lat: -0.95, lng: 100.36 },
+  });
+  expect(new URL(gpsLinks[0]).searchParams.get("origin")).toBe("-0.95,100.36");
   expect(parseBudgetInput("8000.000")).toBe(8000000);
 });
 test("Maps omits synthetic city centroid origin when only 1 stop is recommended without lodging", () => {
@@ -233,4 +242,29 @@ test("structurally corrupt JSON cannot render or overwrite saved trips", () => {
   expect(() => loadTrips()).toThrow("tidak dapat dibaca");
   expect(() => saveTrip(fixture())).toThrow("tidak dapat dibaca");
   expect(localStorage.getItem("tripin_guest_itineraries_v1")).toBe(raw);
+});
+
+test("multi-day itineraries up to 14 days (e.g. 7 days) pass validation and save locally", () => {
+  const base = fixture();
+  const baseDay = base.days[0];
+  const days = Array.from({ length: 7 }, (_, i) => ({
+    ...baseDay,
+    date: `2026-12-${String(3 + i).padStart(2, "0")}`,
+    stops: i === 0 ? baseDay.stops : [],
+  }));
+  const sevenDayTrip = {
+    ...base,
+    id: "trip-7-days",
+    request: {
+      ...base.request,
+      days: 7,
+      startDate: "2026-12-03",
+      dayWindows: days.map((d) => ({ date: d.date, start: "08:00", end: "20:00" })),
+      lodging: base.request.lodging ? { ...base.request.lodging, nights: 6 } : null,
+    },
+    days,
+  };
+  expect(isItinerary(sevenDayTrip)).toBe(true);
+  saveTrip(sevenDayTrip);
+  expect(loadTrips().some((t) => t.id === "trip-7-days")).toBe(true);
 });

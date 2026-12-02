@@ -76,9 +76,13 @@ export async function listDiscoveryPlaces(signal) {
     const cityNames = result?.cityNames || {};
     const imageUrls = result?.imageUrls || {};
     if (Array.isArray(result?.places) && result.places.length > 0) {
-      return result.places.map((place) =>
+      const mapped = result.places.map((place) =>
         mapPlanningPlace(place, cityNames[place.destinationId] || null, imageUrls[place.id] || null),
       );
+      if (Array.isArray(result?.allCities)) {
+        mapped.allCities = result.allCities;
+      }
+      return mapped;
     }
   } catch (err) {
     if (err?.name === 'AbortError' || err?.status === 504) throw err;
@@ -92,9 +96,12 @@ export async function lookupPlanningDestination(cityQuery, signal) {
   if (!query) return { name: 'Yogyakarta', places: [] };
   const result = await api(`/destinations/lookup?q=${encodeURIComponent(query)}`, undefined, signal);
   const cityLabel = result.name || query;
+  const imageUrls = result?.imageUrls || {};
   return {
     name: cityLabel,
-    places: (result.places || []).map((place) => mapPlanningPlace(place, cityLabel)),
+    places: (result.places || []).map((place) =>
+      mapPlanningPlace(place, cityLabel, imageUrls[place.id] || null),
+    ),
   };
 }
 

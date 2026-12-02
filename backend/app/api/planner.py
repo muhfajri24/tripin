@@ -73,6 +73,7 @@ class PlacesResponse(Contract):
 class DiscoveryPlacesResponse(Contract):
     places: list[Place]
     cityNames: dict[str, str]
+    allCities: list[str] = Field(default_factory=list)
     imageUrls: dict[str, str] = Field(default_factory=dict)
     datasetVersion: str
 
@@ -96,10 +97,44 @@ def _pick_image(entry, place_id):
     return entry or None
 
 
+_TOPIC_RULES = (
+    ("coffee", ("kopi", "coffee", "cafe", "kafe", "espresso", "roastery")),
+    ("noodles", ("bakmi", "mie ", "mie-", "ramen", "bakso", "soto")),
+    ("seafood", ("seafood", "ikan bakar", "kepiting", "udang", "pempek")),
+    ("mosque", ("masjid", "mushola", "mosque")),
+    ("church", ("gereja", "katedral", "church")),
+    ("pura", ("pura ", "pura-")),
+    ("candi", ("candi ", "candi-")),
+    ("museum", ("museum", "galeri")),
+    ("waterfall", ("air terjun", "curug", "coban", "grojogan", "waterfall")),
+    ("mountain", ("gunung", "kawah", "bukit", "puncak", "merapi", "bromo")),
+    ("lake", ("danau", "telaga", "situ ", "waduk", "ranau")),
+    ("market", ("pasar ", "pasarnya")),
+    ("mall", ("mall", "mal ", "plaza", "square", "town square")),
+    ("palace", ("keraton", "kraton", "istana", "puri ")),
+    ("park", ("taman ", "kebun raya", "alun-alun", "alun alun")),
+)
+
+
+def _match_topic_image(place, by_topic):
+    if not by_topic:
+        return None
+    low = f"{place.name} {' '.join(place.categories)}".casefold()
+    for topic, keywords in _TOPIC_RULES:
+        if topic in by_topic and any(kw in low for kw in keywords):
+            picked = _pick_image(by_topic[topic], place.id)
+            if picked:
+                return picked
+    return None
+
+
 def _resolve_place_image(place, images_idx):
     by_place = images_idx.get("byPlaceId") or {}
     if place.id in by_place:
         return by_place[place.id]
+    topic_img = _match_topic_image(place, images_idx.get("byTopic"))
+    if topic_img:
+        return topic_img
     by_city_cat = images_idx.get("byCityCategory") or {}
     by_cat = images_idx.get("byCategory") or {}
     by_city = images_idx.get("byCity") or {}
@@ -128,6 +163,7 @@ class DestinationLookupResponse(Contract):
     name: Text
     center: Coordinates
     places: list[Place]
+    imageUrls: dict[str, str] = Field(default_factory=dict)
     datasetVersion: str
 
 
@@ -135,7 +171,17 @@ class DestinationLookupResponse(Contract):
 def lookup_destination(request: Request, q: str = Query(min_length=2, max_length=100)):
     repo = request.app.state.places
     result = repo.lookup(q)
-    return {**result, "datasetVersion": repo.version_for(result["destinationId"])}
+    images_idx = _load_discovery_images()
+    image_urls = {}
+    for place in result.get("places") or []:
+        url = _resolve_place_image(place, images_idx)
+        if url:
+            image_urls[place.id] = url
+    return {
+        **result,
+        "imageUrls": image_urls,
+        "datasetVersion": repo.version_for(result["destinationId"]),
+    }
 
 
 @router.get("/destinations/{destination_id}/lodgings", response_model=PlacesResponse)
@@ -170,9 +216,20 @@ def discovery_places(request: Request):
         url = _resolve_place_image(place, images_idx)
         if url:
             image_urls[place.id] = url
+    all_cities = sorted(
+        {
+            *city_names.values(),
+            *(
+                div["name"]
+                for div in getattr(repo, "_divisions_by_name", {}).values()
+                if isinstance(div, dict) and div.get("name")
+            ),
+        }
+    )
     return DiscoveryPlacesResponse(
         places=places_list,
         cityNames=city_names,
+        allCities=all_cities,
         imageUrls=image_urls,
         datasetVersion="national-discovery-v1",
     )

@@ -150,9 +150,9 @@ export default function ItineraryEditorPage() {
             Edit & Reschedule Perjalanan
           </h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="w-full sm:w-auto flex flex-wrap items-center gap-2">
           <Link
-            className="px-4 py-2 rounded-xl text-sm font-bold bg-white border border-gray-200 text-charcoal hover:bg-gray-50 transition-colors shadow-xs"
+            className="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-bold bg-white border border-gray-200 text-charcoal hover:bg-gray-50 transition-colors shadow-xs"
             to={`/itinerary/${id}`}
             state={{ trip }}
           >
@@ -160,7 +160,7 @@ export default function ItineraryEditorPage() {
           </Link>
           <button
             type="button"
-            className="px-4 py-2 rounded-xl text-sm font-bold bg-[#F4A261] text-[#0B3B45] hover:bg-[#e89552] transition-colors shadow-sm flex items-center gap-1.5"
+            className="min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold bg-[#F4A261] text-[#0B3B45] hover:bg-[#e89552] transition-colors shadow-sm flex items-center gap-1.5"
             onClick={save}
           >
             <Save size={16} />
@@ -324,13 +324,13 @@ export default function ItineraryEditorPage() {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       aria-label={`Naik ${name(pid)}`}
                       onClick={() => move(i, -1)}
                       disabled={i === 0}
-                      className="p-1.5 rounded-lg border border-gray-200 bg-white text-charcoal hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      className="min-w-[38px] min-h-[38px] p-2 rounded-lg border border-gray-200 bg-white text-charcoal hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
                       title="Geser ke atas"
                     >
                       <ArrowUp size={14} />
@@ -340,14 +340,14 @@ export default function ItineraryEditorPage() {
                       aria-label={`Turun ${name(pid)}`}
                       onClick={() => move(i, 1)}
                       disabled={i === selected.length - 1}
-                      className="p-1.5 rounded-lg border border-gray-200 bg-white text-charcoal hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      className="min-w-[38px] min-h-[38px] p-2 rounded-lg border border-gray-200 bg-white text-charcoal hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
                       title="Geser ke bawah"
                     >
                       <ArrowDown size={14} />
                     </button>
                     <button
                       type="button"
-                      className="p-1.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors text-xs font-semibold ml-1 flex items-center gap-1"
+                      className="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors text-xs font-semibold ml-1 flex items-center gap-1"
                       onClick={() => setSelected(selected.filter((x) => x !== pid))}
                       title="Hapus tempat dari draft"
                     >

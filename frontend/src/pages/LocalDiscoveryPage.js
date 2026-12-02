@@ -23,9 +23,10 @@ import {
   Store,
   ArrowRight,
 } from "lucide-react";
-import { listDiscoveryPlaces } from "../services/placesService";
+import { listDiscoveryPlaces, lookupPlanningDestination } from "../services/placesService";
 import PlaceImage from "../components/PlaceImage";
 import { toast } from "../motion/Toast";
+import { useLanguage } from "../services/i18n";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -146,6 +147,29 @@ const CATEGORY_ITEMS = [
 
 const SAVED_STORAGE_KEY = "tripin_saved_place_ids";
 
+const QUICK_CITIES = [
+  "Yogyakarta",
+  "Bali",
+  "Bandung",
+  "Lombok",
+  "Malang",
+  "Padang",
+  "Surabaya",
+  "Semarang",
+  "Makassar",
+  "Medan",
+  "Labuan Bajo",
+  "Raja Ampat",
+  "Jakarta",
+  "Denpasar",
+  "Banjarmasin",
+  "Jayapura",
+  "Solo",
+  "Palembang",
+  "Manado",
+  "Tanjungpinang",
+];
+
 // Helper highlight teks pencarian
 function highlightMatch(text, query) {
   if (!text || !query || !query.trim()) return text;
@@ -212,16 +236,15 @@ function HeartSaveButton({ isSaved, onToggle, reduced }) {
         onClick={handleClick}
         aria-label={isSaved ? "Hapus dari Saved Places" : "Simpan ke Saved Places"}
         whileTap={reduced ? {} : { scale: 0.8 }}
-        whileHover={reduced ? {} : { scale: 1.1 }}
-        className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors shadow-md backdrop-blur-sm ${isSaved
-          ? "bg-white text-red-500 fill-red-500"
-          : "bg-black/40 text-white/90 hover:bg-white hover:text-red-500"
+        whileHover={reduced ? {} : { scale: 1.08 }}
+        className={`w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 rounded-full flex items-center justify-center transition-colors shadow-sm bg-white/95 backdrop-blur-sm ${isSaved
+          ? "text-red-500"
+          : "text-[#0B4F5C] hover:text-red-500"
           }`}
       >
         <Heart
-          size={16}
-          className={isSaved ? "fill-red-500 text-red-500" : ""}
-          strokeWidth={2.2}
+          className={`w-3.5 h-3.5 lg:w-4 lg:h-4 ${isSaved ? "fill-red-500 text-red-500" : ""}`}
+          strokeWidth={1.8}
         />
       </motion.button>
 
@@ -252,6 +275,7 @@ export default function LocalDiscoveryPage() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const reduced = useReducedMotion();
+  const { t } = useLanguage();
 
   const urlQ = params.get("q") || "";
   const [searchInput, setSearchInput] = useState(urlQ);
@@ -261,8 +285,11 @@ export default function LocalDiscoveryPage() {
   const [category, setCategory] = useState("all");
 
   const [rawItems, setRawItems] = useState([]);
+  const [allCities, setAllCities] = useState([]);
   const catalogRequestId = useRef(0);
+  const lookedUpRef = useRef(new Set());
   const [busy, setBusy] = useState(true);
+  const [lookupBusy, setLookupBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [visibleLimit, setVisibleLimit] = useState(24);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -280,6 +307,15 @@ export default function LocalDiscoveryPage() {
     }
   });
 
+  useEffect(() => {
+    if (!selectedPlace) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedPlace(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedPlace]);
+
   // Debounce pencarian 150ms
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -289,11 +325,50 @@ export default function LocalDiscoveryPage() {
     return () => clearTimeout(handler);
   }, [searchInput, setParams]);
 
+  const runNationalLookup = useCallback(async (rawQuery) => {
+    const query = String(rawQuery || "").trim();
+    const key = query.toLowerCase();
+    if (query.length < 3 || lookedUpRef.current.has(key)) return;
+    lookedUpRef.current.add(key);
+    setLookupBusy(true);
+    try {
+      const res = await lookupPlanningDestination(query);
+      const fetched = (res?.places || []).map((place) => ({
+        ...place,
+        matchedQueries: [key],
+      }));
+      if (fetched.length > 0) {
+        setRawItems((prev) => {
+          const byId = new Map(prev.map((item) => [item.id, item]));
+          for (const item of fetched) {
+            const existing = byId.get(item.id);
+            if (existing) {
+              const prevMq = existing.matchedQueries || [];
+              if (!prevMq.includes(key)) {
+                byId.set(item.id, { ...existing, matchedQueries: [...prevMq, key] });
+              }
+            } else {
+              byId.set(item.id, item);
+            }
+          }
+          return Array.from(byId.values());
+        });
+      }
+    } catch {
+      // Abaikan jika query bukan nama kota/daerah di Indonesia
+    } finally {
+      setLookupBusy(false);
+    }
+  }, []);
+
   const submitSearch = (event) => {
     event.preventDefault();
     const query = searchInput.trim();
     setActiveQuery(query);
     setParams(query ? { q: query } : {});
+    if (query.length >= 3) {
+      runNationalLookup(query);
+    }
   };
 
   // Keep the planning catalog and the separate demo sample distinct.
@@ -305,7 +380,12 @@ export default function LocalDiscoveryPage() {
 
     listDiscoveryPlaces()
       .then((items) => {
-        if (requestId === catalogRequestId.current) setRawItems(items);
+        if (requestId === catalogRequestId.current) {
+          setRawItems(items);
+          if (Array.isArray(items?.allCities) && items.allCities.length > 0) {
+            setAllCities(items.allCities);
+          }
+        }
       })
       .catch((err) => {
         if (requestId !== catalogRequestId.current) return;
@@ -370,13 +450,17 @@ export default function LocalDiscoveryPage() {
         const matchTags = (item.tags || []).some((t) =>
           t.toLowerCase().includes(qLower),
         );
+        const matchLookup = (item.matchedQueries || []).some(
+          (mq) => mq.includes(qLower) || qLower.includes(mq),
+        );
         if (
           !matchName &&
           !matchCity &&
           !matchProvince &&
           !matchDesc &&
           !matchCategory &&
-          !matchTags
+          !matchTags &&
+          !matchLookup
         ) {
           return false;
         }
@@ -386,11 +470,20 @@ export default function LocalDiscoveryPage() {
     });
   }, [rawItems, region, category, activeQuery]);
 
+  useEffect(() => {
+    if (busy || activeQuery.length < 3 || filteredItems.length > 0) return undefined;
+    const timer = setTimeout(() => {
+      runNationalLookup(activeQuery);
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [busy, activeQuery, filteredItems.length, runNationalLookup]);
+
   // Simpan / hapus dari Saved Places
   const toggleSave = (id, name) => {
     setSavedIds((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) {
+      const isRemoving = next.has(id);
+      if (isRemoving) {
         next.delete(id);
         toast.info(`Dihapus dari Saved Places`);
       } else {
@@ -399,6 +492,18 @@ export default function LocalDiscoveryPage() {
       }
       try {
         localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify([...next]));
+        const cacheRaw = localStorage.getItem("tripin_saved_places_cache");
+        const cache = cacheRaw ? JSON.parse(cacheRaw) : {};
+        if (isRemoving) {
+          delete cache[id];
+        } else {
+          const item = rawItems.find((p) => p.id === id) || selectedPlace;
+          if (item && item.id === id) {
+            cache[id] = item;
+          }
+        }
+        localStorage.setItem("tripin_saved_places_cache", JSON.stringify(cache));
+        window.dispatchEvent(new Event("tripin:saved-places-changed"));
       } catch {
         // Abaikan
       }
@@ -475,34 +580,27 @@ export default function LocalDiscoveryPage() {
   const displayedItems = filteredItems.slice(0, visibleLimit);
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8 pb-16 text-[#0A1A1C]">
-      {/* ── 1. HEADER PANEL (Deep Teal gelap, tekstur batik tipis, SVG Peta Indonesia) ── */}
+    <div className="max-w-7xl mx-auto space-y-5 sm:space-y-6 pb-10 text-[#0A1A1C]">
+      {/* ── 1. HEADER PANEL (Ocean Teal Nusantara Studio) ── */}
       <section
         aria-label="Panel Jelajahi Indonesia"
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B4F5C] via-[#093D47] to-[#072B32] text-[#FBF5E9] p-6 sm:p-8 lg:p-10 shadow-2xl"
+        className="relative overflow-hidden rounded-[6px] sm:rounded-tl-[24px] sm:rounded-br-[24px] sm:rounded-tr-[4px] sm:rounded-bl-[4px] bg-gradient-to-br from-[#0B4F5C] via-[#09434E] to-[#08363F] border border-[#0B4F5C]/20 text-[#FBF5E9] p-3.5 sm:p-5 lg:p-6"
       >
-        {/* Tekstur Batik Halus (5-7% opacity) */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
-          aria-hidden="true"
-          style={{
-            backgroundImage: `radial-gradient(circle at 25px 25px, #FBF5E9 2.5%, transparent 2.5%), radial-gradient(circle at 75px 75px, #2EC4B6 2.5%, transparent 2.5%)`,
-            backgroundSize: "100px 100px",
-          }}
-        />
-
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
           {/* Kolom Kiri: Judul, Subtitle (maks 12 kata), & Kolom Pencarian Besar */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2EC4B6] block">
-                Local Discovery TRIPIN
+          <div className="lg:col-span-5 space-y-3.5">
+            <div className="space-y-1.5">
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#2EC4B6] block">
+                {t("Local Discovery TRIPIN", "TRIPIN Local Discovery")}
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#FBF5E9] leading-tight">
-                Jelajahi Indonesia
+              <h1 className="editorial-title text-xl sm:text-2xl lg:text-[1.85rem] font-bold text-[#FFF9F0]">
+                {t("Jelajahi", "Explore")} <span className="text-[#F4A261]">Indonesia</span>
               </h1>
-              <p className="text-sm sm:text-base text-[#FBF5E9]/80 leading-relaxed max-w-md">
-                Jelajahi tempat yang tersedia di katalog perencana dan sampel demo.
+              <p className="text-xs sm:text-sm text-[#FFF9F0]/80 editorial-body max-w-md">
+                {t(
+                  "Jelajahi tempat yang tersedia di katalog perencana dan sampel demo.",
+                  "Browse curated destinations and sample places across Indonesia.",
+                )}
               </p>
             </div>
 
@@ -510,59 +608,71 @@ export default function LocalDiscoveryPage() {
             <form
               onSubmit={submitSearch}
               role="search"
-              className="flex items-center gap-1.5 bg-[#FBF5E9] rounded-2xl shadow-lg border-2 border-transparent focus-within:border-[#2EC4B6] px-3 py-1.5 sm:px-3.5 sm:py-2 transition-all"
+              className="flex items-center gap-1 bg-[#FFF9F0] rounded-full border border-white/25 focus-within:border-[#2EC4B6] pl-3 pr-1 py-0.5 sm:pl-3.5 sm:pr-1 sm:py-1 max-w-md transition-colors"
             >
               <input
                 type="text"
+                inputMode="search"
+                list="indonesia-cities-list"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Cari tempat, kota, atau kategori..."
-                aria-label="Cari nama tempat, kota, atau kategori"
-                className="flex-1 min-w-0 !bg-transparent text-[#0A1A1C] placeholder:text-[#0B3B45]/60 font-semibold text-xs sm:text-sm !border-0 !outline-none !shadow-none px-1 py-2"
+                placeholder={t(
+                  "Cari tempat atau kota se-Indonesia...",
+                  "Search places or cities in Indonesia...",
+                )}
+                aria-label={t(
+                  "Cari nama tempat, kota, atau kategori",
+                  "Search place name, city, or category",
+                )}
+                className="flex-1 min-w-0 !bg-transparent text-[#0A1A1C] placeholder:text-[#0B3B45]/60 font-medium !text-xs sm:!text-[13px] !border-0 !outline-none !shadow-none !px-1 !py-1"
               />
+              {allCities.length > 0 && (
+                <datalist id="indonesia-cities-list">
+                  {allCities.map((cityName) => (
+                    <option key={cityName} value={cityName} />
+                  ))}
+                </datalist>
+              )}
               {searchInput && (
                 <button
                   type="button"
                   onClick={() => setSearchInput("")}
                   aria-label="Hapus teks pencarian"
-                  className="shrink-0 flex h-7 w-7 !min-h-0 !p-0 items-center justify-center text-[#0B3B45]/70 hover:text-[#0B3B45] rounded-full hover:bg-black/5"
+                  className="shrink-0 flex h-6 w-6 !min-h-0 !p-0 items-center justify-center text-[#0B3B45]/70 hover:text-[#0B3B45] rounded-full hover:bg-black/5"
                 >
-                  <X size={14} />
+                  <X size={12} />
                 </button>
               )}
               <button
                 type="submit"
                 aria-label="Cari tempat"
-                className="shrink-0 flex h-8 w-8 sm:h-9 sm:w-9 !min-h-0 !p-0 items-center justify-center rounded-xl bg-[#0B4F5C] text-white hover:bg-[#083b45] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
+                className="shrink-0 flex h-7 w-7 sm:h-8 sm:w-8 !min-h-0 !p-0 items-center justify-center rounded-full bg-[#0B4F5C] text-white hover:bg-[#083b45] focus:outline-none focus:ring-2 focus:ring-[#2EC4B6]"
               >
-                <Search size={15} aria-hidden="true" />
+                <Search size={13} aria-hidden="true" />
               </button>
             </form>
 
-            {/* Tombol Cepat Reset Wilayah jika Sedang Terfilter */}
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => setRegion("all")}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all min-h-[36px] ${region === "all"
-                  ? "bg-[#2EC4B6] text-[#0A1A1C] shadow-md"
-                  : "bg-white/10 text-[#FBF5E9] hover:bg-white/20"
-                  }`}
-              >
-                Seluruh Indonesia
-              </button>
-              {selectedRegionDef && (
-                <span className="text-xs font-semibold text-[#F4A261] flex items-center gap-1.5 bg-[#F4A261]/15 px-3 py-1.5 rounded-full border border-[#F4A261]/30">
+            {selectedRegionDef && (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setRegion("all")}
+                  aria-label={`Hapus filter wilayah ${selectedRegionDef.name}`}
+                  className="text-xs font-semibold text-[#F4A261] flex items-center gap-1.5 bg-[#F4A261]/15 hover:bg-[#F4A261]/25 px-3 py-1 rounded-full border border-[#F4A261]/30 transition-colors"
+                >
                   <MapPin size={12} />
-                  {selectedRegionDef.name} ({regionCounts[region] || 0} tempat)
-                </span>
-              )}
-            </div>
+                  <span>
+                    {selectedRegionDef.name} ({regionCounts[region] || 0} tempat)
+                  </span>
+                  <X size={11} />
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Kolom Kanan: Peta Indonesia SVG Interaktif (6 Wilayah) */}
           <div className="lg:col-span-7 flex flex-col items-center">
-            <div className="relative w-full aspect-[800/360] max-h-[320px] rounded-2xl bg-[#082930]/80 p-3 sm:p-4 border border-white/10 overflow-hidden select-none">
+            <div className="relative w-full aspect-[800/360] max-h-[200px] sm:max-h-[245px] rounded-2xl bg-[#082930]/80 p-2.5 sm:p-3 border border-white/10 overflow-hidden select-none">
               <motion.svg
                 viewBox="0 0 800 360"
                 fill="none"
@@ -679,44 +789,55 @@ export default function LocalDiscoveryPage() {
                 </div>
               )}
             </div>
-
-            {/* Tab Wilayah di Mobile (Kontrol yang sama dengan peta) */}
-            <div className="flex lg:hidden overflow-x-auto w-full gap-1.5 pt-3 pb-1 no-scrollbar">
-              <button
-                type="button"
-                onClick={() => setRegion("all")}
-                className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold min-h-[36px] ${region === "all"
-                  ? "bg-[#F4A261] text-[#0A1A1C]"
-                  : "bg-white/10 text-[#FBF5E9]"
-                  }`}
-              >
-                Semua
-              </button>
-              {ISLAND_REGIONS.map((isl) => (
-                <button
-                  key={isl.id}
-                  type="button"
-                  onClick={() =>
-                    setRegion((c) => (c === isl.id ? "all" : isl.id))
-                  }
-                  className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold min-h-[36px] ${region === isl.id
-                    ? "bg-[#F4A261] text-[#0A1A1C]"
-                    : "bg-white/10 text-[#FBF5E9]"
-                    }`}
-                >
-                  {isl.name} ({regionCounts[isl.id] || 0})
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
-      {/* ── 2. FILTER BAR (Sticky di Area Cream) ── */}
+      {/* ── 2. FILTER BAR (Flush Editorial Hairline Bar) ── */}
       <section
         aria-label="Filter dan pengelompokan destinasi"
-        className="sticky top-0 z-30 bg-[#FBF5E9]/95 backdrop-blur-md py-3.5 border-b border-gray-200/70 transition-all"
+        className="sticky top-12 lg:top-0 z-20 bg-[#FFF9F0]/95 backdrop-blur-md border-y border-[#0B4F5C]/12 py-2.5 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 transition-all"
       >
+        <div
+          className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 border-b border-[#0B4F5C]/10"
+          style={{ scrollbarWidth: "none" }}
+        >
+          <button
+            type="button"
+            onClick={() => {
+              setSearchInput("");
+              setActiveQuery("");
+            }}
+            className={`shrink-0 whitespace-nowrap px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-full text-[10.5px] sm:text-[11px] lg:text-xs font-semibold border transition-colors ${!activeQuery
+              ? "bg-[#E2F3F0] text-[#0B4F5C] border-[#2EC4B6]/35"
+              : "bg-white text-[#253238] border-[#0B4F5C]/12 hover:border-[#0B4F5C]/35"
+              }`}
+          >
+            Semua Kota
+          </button>
+          {QUICK_CITIES.map((cityName) => {
+            const active = activeQuery.toLowerCase() === cityName.toLowerCase();
+            return (
+              <button
+                key={cityName}
+                type="button"
+                onClick={() => {
+                  setSearchInput(cityName);
+                  setActiveQuery(cityName);
+                  setParams({ q: cityName });
+                  runNationalLookup(cityName);
+                }}
+                className={`shrink-0 whitespace-nowrap px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-full text-[10.5px] sm:text-[11px] lg:text-xs font-semibold border transition-colors ${active
+                  ? "bg-[#E2F3F0] text-[#0B4F5C] border-[#2EC4B6]/35"
+                  : "bg-white text-[#253238] border-[#0B4F5C]/12 hover:border-[#0B4F5C]/35"
+                  }`}
+              >
+                {cityName}
+              </button>
+            );
+          })}
+        </div>
+
         <div className="flex items-center justify-between gap-4">
           {/* Pilihan Jenis (Semua, Kuliner, Kerajinan, Alam, Sejarah & Budaya, Penginapan lokal) */}
           <div
@@ -734,26 +855,21 @@ export default function LocalDiscoveryPage() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setCategory(cat.id)}
-                  className={`relative shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all min-h-[40px] focus:outline-none focus:ring-2 focus:ring-[#0B4F5C] ${isSelected
-                    ? "bg-white shadow-sm text-[#0A1A1C] border"
-                    : "bg-transparent text-[#0B3B45]/80 hover:text-[#0A1A1C] hover:bg-white/60"
+                  className={`relative shrink-0 flex items-center gap-1.5 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-full text-[10.5px] sm:text-[11px] lg:text-xs font-semibold transition-colors min-h-[30px] sm:min-h-[34px] lg:min-h-[38px] border focus:outline-none focus:ring-2 focus:ring-[#0B4F5C] ${isSelected
+                    ? "bg-[#0B4F5C] text-white border-[#0B4F5C]"
+                    : "bg-white text-[#253238] border-[#0B4F5C]/12 hover:border-[#0B4F5C]/35"
                     }`}
-                  style={{
-                    borderColor: isSelected ? cat.accent : "transparent",
-                  }}
                 >
-                  {/* Lingkaran Ikon dengan Warna Aksen */}
-                  <span
-                    className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{
-                      backgroundColor: isSelected
-                        ? `${cat.accent}25`
-                        : "transparent",
-                      color: cat.accent,
-                    }}
-                  >
-                    <IconComp size={13} />
-                  </span>
+                  {cat.id !== "all" && (
+                    <span
+                      className="flex items-center justify-center flex-shrink-0"
+                      style={{
+                        color: isSelected ? "#FFFFFF" : cat.accent,
+                      }}
+                    >
+                      <IconComp size={12} strokeWidth={1.6} />
+                    </span>
+                  )}
                   <span>{cat.label}</span>
                 </button>
               );
@@ -762,16 +878,16 @@ export default function LocalDiscoveryPage() {
         </div>
 
         {/* Baris Status Hasil & Tombol Reset */}
-        <div className="flex items-center justify-between gap-3 pt-2.5 text-xs text-[#0B3B45]/85">
-          <div className="font-semibold flex items-center gap-1.5">
-            <span className="font-extrabold text-[#0B4F5C]">
+        <div className="flex items-center justify-between gap-3 pt-2 text-[11px] sm:text-xs text-[#0B3B45]/80">
+          <div className="font-medium flex items-center gap-1.5">
+            <span className="font-mono font-bold text-[#0B4F5C]">
               <AnimatedCount value={filteredItems.length} reduced={reduced} />
             </span>
             <span>
-              tempat ditemukan
+              {t("tempat ditemukan", "places found")}
               {region !== "all" && selectedRegionDef
-                ? ` di ${selectedRegionDef.name}`
-                : " pada katalog ini"}
+                ? ` ${t("di", "in")} ${selectedRegionDef.name}`
+                : t(" pada katalog ini", " in this catalog")}
             </span>
           </div>
 
@@ -779,36 +895,33 @@ export default function LocalDiscoveryPage() {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1.5 font-bold text-xs text-[#C8553D] hover:underline focus:outline-none"
+              className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#C8553D] hover:underline focus:outline-none"
             >
-              <RotateCcw size={12} />
-              <span>Reset filter</span>
+              <RotateCcw size={11} strokeWidth={1.5} />
+              <span>{t("Reset filter", "Reset filters")}</span>
             </button>
           )}
         </div>
       </section>
 
-      {/* ── 3. GRID KARTU EDITORIAL (3 Kolom Seimbang, Sorotan 2 Kolom, Rapi & Selaras) ── */}
-      {busy ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-4">
+      {/* ── 3. UNIFORM COMPACT DESTINATION GRID ── */}
+      {busy || lookupBusy ? (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3 lg:gap-5 py-2">
           {[1, 2, 3, 4, 5, 6].map((sk) => (
             <div
               key={sk}
-              className={`rounded-3xl bg-gray-200/60 animate-pulse min-h-[360px] ${sk === 1 ? "md:col-span-2 lg:col-span-2" : "col-span-1"
-                }`}
+              className="rounded-2xl bg-[#EAF4F4] animate-pulse h-52 sm:h-56 lg:h-72"
             />
           ))}
         </div>
       ) : displayedItems.length > 0 ? (
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3 lg:gap-5 items-stretch"
         >
           <AnimatePresence mode="popLayout">
             {displayedItems.map((item, idx) => {
-              const isHighlight = idx === 0;
               const isSaved = savedIds.has(item.id);
-
               const catMeta =
                 CATEGORY_ITEMS.find((c) => c.label === item.category) ||
                 CATEGORY_ITEMS[0];
@@ -817,12 +930,12 @@ export default function LocalDiscoveryPage() {
                 <motion.article
                   key={item.id}
                   layoutId={reduced ? undefined : `place-card-${item.id}`}
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
+                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+                  exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
                   transition={{
-                    duration: reduced ? 0.2 : 0.4,
-                    delay: reduced ? 0 : Math.min(idx * 0.05, 0.4),
+                    duration: reduced ? 0.2 : 0.32,
+                    delay: reduced ? 0 : Math.min(idx * 0.03, 0.24),
                     ease: EASE,
                   }}
                   onClick={() => setSelectedPlace(item)}
@@ -835,53 +948,22 @@ export default function LocalDiscoveryPage() {
                       setSelectedPlace(item);
                     }
                   }}
-                  className={`group relative rounded-3xl overflow-hidden bg-[#0A1A1C] shadow-md hover:shadow-2xl border border-black/10 transition-all cursor-pointer select-none flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#0B4F5C] ${isHighlight
-                    ? "md:col-span-2 lg:col-span-2 min-h-[380px]"
-                    : "col-span-1 min-h-[360px]"
-                    }`}
+                  className="group rounded-2xl bg-white border border-[#0B4F5C]/10 shadow-soft hover:shadow-card overflow-hidden flex flex-col justify-between cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-[#0B4F5C] transition-shadow"
                 >
-                  {/* Gambar Latar Penuh (Mengisi Seluruh Kartu) */}
-                  <div className="absolute inset-0 w-full h-full">
+                  {/* Top Photo Frame */}
+                  <div className="relative h-28 sm:h-32 lg:h-44 w-full bg-[#EAF4F4] overflow-hidden flex-shrink-0">
                     <PlaceImage
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
-
-                    {/* Gradasi Gelap Halus untuk Keterbacaan Teks */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/20" />
-                  </div>
-
-                  {/* Header Kartu: Badges (Kiri) & Tombol Simpan Hati (Kanan) */}
-                  <div className="relative z-10 p-4 sm:p-5 flex items-start justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {item.isLocalBusiness && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-[#2EC4B6] text-[#0A1A1C] px-2.5 py-0.5 rounded-full shadow-sm">
-                          <Store size={11} /> Usaha lokal
-                        </span>
-                      )}
-
-                      {/* Badge Hidden Gem HANYA jika data menandainya */}
-                      {item.isHiddenGem && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-[#C9A227] text-[#0A1A1C] px-2.5 py-0.5 rounded-full shadow-sm">
-                          <Sparkles size={11} /> Hidden Gem
-                        </span>
-                      )}
-
-                      {/* Ikon Centang Kecil jika Data Terverifikasi */}
-                      {item.isVerified && (
-                        <span
-                          title="Identitas tempat memiliki sumber dan tanggal pengecekan"
-                          className="inline-flex items-center gap-1 text-[10px] font-bold bg-[#2EC4B6] text-[#0A1A1C] px-2.5 py-0.5 rounded-full shadow-sm"
-                        >
-                          <CheckCircle2 size={11} strokeWidth={2.5} />
-                          <span>Identitas dicek</span>
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Tombol Simpan Hati di Pojok Kanan Atas */}
-                    <div>
+                    <div className="absolute top-2 inset-x-2 lg:top-2.5 lg:inset-x-2.5 flex items-start justify-between gap-1.5">
+                      <span
+                        className="inline-flex items-center rounded-full px-2 py-0.5 lg:px-2.5 lg:py-1 text-[9.5px] sm:text-[10px] lg:text-[11px] font-bold text-white shadow-sm truncate max-w-[70%]"
+                        style={{ backgroundColor: catMeta.accent }}
+                      >
+                        {item.category || item.typeLabel || "Wisata"}
+                      </span>
                       <HeartSaveButton
                         isSaved={isSaved}
                         onToggle={() => toggleSave(item.id, item.name)}
@@ -890,52 +972,39 @@ export default function LocalDiscoveryPage() {
                     </div>
                   </div>
 
-                  {/* Konten Teks di Atas Gradasi Bagian Bawah */}
-                  <div className="relative z-10 p-4 sm:p-5 flex flex-col justify-end text-[#FBF5E9] space-y-2 mt-auto">
-                    <div className="flex items-center gap-2 text-xs font-bold">
-                      <span
-                        className="w-2.5 h-2.5 rounded-full"
-                        style={{ backgroundColor: catMeta.accent }}
-                      />
-                      <span style={{ color: catMeta.accent }}>
-                        {item.category || item.typeLabel || "Wisata Lokal"}
-                      </span>
-                    </div>
-
-                    <h2
-                      className={`font-extrabold tracking-tight text-[#FBF5E9] leading-snug drop-shadow ${isHighlight
-                        ? "text-xl sm:text-2xl"
-                        : "text-base sm:text-lg"
-                        }`}
-                    >
-                      {highlightMatch(item.name, activeQuery)}
-                    </h2>
-
-                    <p className="text-xs text-[#FBF5E9]/80 flex items-center gap-1.5">
-                      <MapPin size={13} className="text-[#F4A261] flex-shrink-0" />
-                      <span className="truncate">
+                  {/* Body */}
+                  <div className="p-2.5 sm:p-3 lg:p-4 flex flex-col flex-1 justify-between gap-2 lg:gap-3">
+                    <div className="space-y-0.5 lg:space-y-1">
+                      <p className="text-[9.5px] sm:text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.08em] text-[#0B4F5C] truncate">
                         {highlightMatch(item.city, activeQuery)}
-                        {item.province ? `, ${item.province}` : ""}
-                      </span>
-                    </p>
+                      </p>
 
-                    {/* Selalu Terlihat: Rentang Harga & Jam Buka */}
-                    <div className="pt-2 flex items-center justify-between text-xs border-t border-white/15">
-                      <span className="text-[#FBF5E9]/75 flex items-center gap-1.5">
-                        <Clock size={12} />
-                        <span>{item.openHour || "Jam belum diketahui"}</span>
-                      </span>
-                      <span className="font-extrabold text-[#F4A261] text-xs sm:text-sm">
-                        {item.priceLabel || item.priceRange || "Harga belum diketahui"}
-                      </span>
+                      <h2 className="font-display font-semibold text-[13px] sm:text-sm lg:text-base text-[#0A1A1C] leading-snug line-clamp-2 group-hover:text-[#0B4F5C] transition-colors">
+                        {highlightMatch(item.name, activeQuery)}
+                      </h2>
+
+                      {item.description && (
+                        <p className="hidden lg:line-clamp-2 text-xs text-[#6B7E85] pt-0.5 leading-relaxed">
+                          {item.description}
+                        </p>
+                      )}
                     </div>
 
-                    {/* Deskripsi Satu-Dua Baris yang Rapi */}
-                    {item.description && (
-                      <p className="text-xs text-[#FBF5E9]/75 line-clamp-2 leading-relaxed pt-1">
-                        {item.description}
-                      </p>
-                    )}
+                    {/* Lower Hairline Metadata */}
+                    <div className="pt-2 lg:pt-2.5 border-t border-[#0B4F5C]/8 space-y-1.5 mt-auto">
+                      <div className="flex items-center gap-1 text-[10px] sm:text-[10.5px] lg:text-xs text-[#6B7E85] min-w-0">
+                        <Clock size={11} strokeWidth={1.5} className="flex-shrink-0" />
+                        <span className="truncate">{item.openHour || "Jam belum diketahui"}</span>
+                      </div>
+
+                      {(item.priceLabel || item.priceRange) && (
+                        <div>
+                          <span className="inline-block bg-[#FFF3D6] text-[#8A4F0F] font-bold text-[10px] sm:text-[10.5px] lg:text-xs px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-md">
+                            {item.priceLabel || item.priceRange}
+                          </span>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </motion.article>
               );
@@ -1038,7 +1107,7 @@ export default function LocalDiscoveryPage() {
       <AnimatePresence>
         {selectedPlace && (
           <div
-            className="fixed inset-0 z-50 flex justify-end"
+            className="fixed inset-0 z-50 flex items-end sm:items-stretch sm:justify-end"
             role="dialog"
             aria-modal="true"
             aria-labelledby="detail-title"
@@ -1068,9 +1137,12 @@ export default function LocalDiscoveryPage() {
                   : { x: "100%", opacity: 0 }
               }
               transition={{ duration: reduced ? 0.2 : 0.4, ease: EASE }}
-              className="relative z-10 w-full sm:max-w-[480px] h-full bg-[#FBF5E9] text-[#0A1A1C] shadow-2xl flex flex-col justify-between overflow-y-auto"
+              className="relative z-10 w-full sm:max-w-[480px] max-h-[88dvh] sm:max-h-full sm:h-full rounded-t-3xl sm:rounded-none bg-[#FBF5E9] text-[#0A1A1C] shadow-2xl flex flex-col justify-between overflow-y-auto pb-[env(safe-area-inset-bottom)]"
             >
               <div>
+                <div className="sm:hidden flex justify-center pt-2.5 pb-1 bg-[#0A1A1C]">
+                  <span className="w-10 h-1 rounded-full bg-white/35" />
+                </div>
                 {/* Header Panel Detail dengan Gambar Penuh */}
                 <div className="relative h-64 sm:h-72 overflow-hidden bg-[#0A1A1C]">
                   <PlaceImage
@@ -1115,7 +1187,7 @@ export default function LocalDiscoveryPage() {
                     </div>
                     <h2
                       id="detail-title"
-                      className="text-xl sm:text-2xl font-extrabold text-[#FBF5E9] leading-tight drop-shadow"
+                      className="font-display text-xl sm:text-2xl font-bold tracking-[-0.025em] text-[#FBF5E9] leading-tight drop-shadow"
                     >
                       {selectedPlace.name}
                     </h2>
@@ -1139,7 +1211,9 @@ export default function LocalDiscoveryPage() {
                   </div>
 
                   {/* Kartu Jam & Harga */}
-                  <div className="grid grid-cols-2 gap-3 bg-white p-3.5 rounded-2xl border border-gray-200/80 shadow-sm text-xs">
+                  <div
+                    className={`grid ${selectedPlace.priceRange || selectedPlace.priceLabel ? "grid-cols-2" : "grid-cols-1"} gap-3 bg-white p-3.5 rounded-2xl border border-gray-200/80 shadow-sm text-xs`}
+                  >
                     <div className="space-y-1">
                       <span className="text-[#0B3B45]/70 block font-semibold">
                         Jam Buka
@@ -1151,16 +1225,16 @@ export default function LocalDiscoveryPage() {
                           : "Jam buka reguler belum terverifikasi"}
                       </span>
                     </div>
-                    <div className="space-y-1 border-l border-gray-100 pl-3">
-                      <span className="text-[#0B3B45]/70 block font-semibold">
-                        Perkiraan Biaya
-                      </span>
-                      <span className="font-extrabold text-[#0B4F5C]">
-                        {selectedPlace.priceRange ||
-                          selectedPlace.priceLabel ||
-                          "Harga belum diketahui"}
-                      </span>
-                    </div>
+                    {(selectedPlace.priceRange || selectedPlace.priceLabel) && (
+                      <div className="space-y-1 border-l border-gray-100 pl-3">
+                        <span className="text-[#0B3B45]/70 block font-semibold">
+                          Perkiraan Biaya
+                        </span>
+                        <span className="font-extrabold text-[#0B4F5C]">
+                          {selectedPlace.priceRange || selectedPlace.priceLabel}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Status Verifikasi */}

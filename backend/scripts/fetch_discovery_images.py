@@ -188,6 +188,77 @@ CATEGORY_WIKI_TITLES = {
     ],
 }
 
+TOPIC_WIKI_TITLES = {
+    "coffee": ["Kopi tubruk", "Kopi luwak", "Es kopi susu", "Kopi Gayo"],
+    "noodles": ["Bakmi Jawa", "Mie ayam", "Mie Aceh", "Bakso"],
+    "seafood": ["Ikan bakar", "Pempek", "Kepiting saus Padang"],
+    "mosque": [
+        "Masjid Istiqlal",
+        "Masjid Agung Demak",
+        "Masjid Raya Baiturrahman",
+        "Masjid Agung Jawa Tengah",
+    ],
+    "church": ["Gereja Katedral Jakarta", "Gereja Blenduk", "Gereja Immanuel Jakarta"],
+    "pura": [
+        "Pura Besakih",
+        "Pura Ulun Danu Bratan",
+        "Tanah Lot",
+        "Pura Tirta Empul",
+    ],
+    "candi": ["Candi Prambanan", "Borobudur", "Candi Mendut", "Candi Sewu"],
+    "museum": [
+        "Museum Nasional Indonesia",
+        "Museum Sejarah Jakarta",
+        "Museum Sonobudoyo",
+        "Museum Geologi Bandung",
+        "Museum Tsunami Aceh",
+    ],
+    "waterfall": [
+        "Air Terjun Tumpak Sewu",
+        "Air Terjun Sipiso-piso",
+        "Air Terjun Madakaripura",
+        "Air Terjun Sendang Gile",
+    ],
+    "mountain": [
+        "Gunung Bromo",
+        "Gunung Rinjani",
+        "Gunung Merapi",
+        "Kawah Ijen",
+        "Gunung Tangkuban Perahu",
+    ],
+    "lake": [
+        "Danau Toba",
+        "Danau Maninjau",
+        "Kawah Putih",
+        "Danau Kelimutu",
+        "Danau Sentani",
+    ],
+    "park": [
+        "Kebun Raya Bogor",
+        "Taman Mini Indonesia Indah",
+        "Taman Sari Yogyakarta",
+        "Taman Budaya Garuda Wisnu Kencana",
+    ],
+    "market": [
+        "Pasar Beringharjo",
+        "Pasar Klewer",
+        "Pasar Baru Bandung",
+        "Pasar Terapung Lok Baintan",
+    ],
+    "mall": [
+        "Grand Indonesia",
+        "Plaza Indonesia",
+        "Tunjungan Plaza",
+        "Paris Van Java Mall",
+    ],
+    "palace": [
+        "Keraton Ngayogyakarta Hadiningrat",
+        "Istana Maimun",
+        "Istana Basa Pagaruyung",
+        "Keraton Surakarta Hadiningrat",
+    ],
+}
+
 CITY_CAT_PREFIXES = {
     "food": (
         "kuliner",
@@ -510,9 +581,9 @@ def _search_place_wiki_photo(place, city_name):
 
 def main():
     repo = NationalPlaceRepository(LocalPlaceRepository())
-    places, city_names = repo.list_discovery_catalog(per_city=45)
+    places, city_names = repo.list_discovery_catalog(per_city=500)
 
-    # 1. Curated category photo pools (batched Wikipedia lookups, always real Indonesian photos)
+    # 1. Curated category & sub-topic photo pools (batched Wikipedia lookups)
     by_category = {}
     for cat, titles in CATEGORY_WIKI_TITLES.items():
         thumbs = _fetch_wiki_titles_images(titles, lang="id")
@@ -528,6 +599,19 @@ def main():
         f"Category photo pools: { {k: len(v) for k, v in by_category.items()} }",
         flush=True,
     )
+
+    by_topic = {}
+    for topic, titles in TOPIC_WIKI_TITLES.items():
+        thumbs = _fetch_wiki_titles_images(titles, lang="id")
+        if len(thumbs) < 2:
+            thumbs.extend(
+                t
+                for t in _fetch_wiki_titles_images(titles, lang="en")
+                if t not in thumbs
+            )
+        if thumbs:
+            by_topic[topic] = thumbs[:6]
+    print(f"Topic photo pools: {len(by_topic)}", flush=True)
 
     # 2. City & city-category pools from Indonesian Wikipedia with strict title-keyword checks
     by_city = {}
@@ -548,12 +632,20 @@ def main():
         flush=True,
     )
 
-    # 3. Wikidata P18 exact matches
+    # 3. Wikidata P18 exact matches (preserving existing verified place matches)
+    existing_by_place = {}
+    if OUT_PATH.exists():
+        try:
+            existing_by_place = json.loads(OUT_PATH.read_text(encoding="utf-8")).get(
+                "byPlaceId", {}
+            )
+        except Exception:
+            existing_by_place = {}
     wd_qids = [p.id[3:] for p in places if p.id.startswith("wd-Q")]
-    by_place = _fetch_wikidata_p18(wd_qids)
+    by_place = {**existing_by_place, **_fetch_wikidata_p18(wd_qids)}
     print(f"Wikidata P18 exact matches: {len(by_place)}", flush=True)
 
-    # 4. Wikipedia geosearch exact matches (excluding generic city titles)
+    # 4. Wikipedia geosearch exact matches (center + 4 offsets per city)
     by_dest = {}
     for p in places:
         by_dest.setdefault(p.destinationId, []).append(p)
@@ -569,7 +661,19 @@ def main():
         c_lng = sum(p.coordinates.lng for p in dest_places if p.coordinates) / len(
             dest_places
         )
-        wiki_cands = _fetch_wiki_geo_candidates(c_lat, c_lng)
+        wiki_cands = []
+        seen_titles = set()
+        for d_lat, d_lng in (
+            (0.0, 0.0),
+            (0.08, 0.0),
+            (-0.08, 0.0),
+            (0.0, 0.08),
+            (0.0, -0.08),
+        ):
+            for cand in _fetch_wiki_geo_candidates(c_lat + d_lat, c_lng + d_lng):
+                if cand["title"] not in seen_titles:
+                    seen_titles.add(cand["title"])
+                    wiki_cands.append(cand)
         for p in dest_places:
             if p.id in by_place or not p.coordinates:
                 continue
@@ -598,8 +702,15 @@ def main():
                 geo_matches += 1
     print(f"Wikipedia geosearch exact matches: {geo_matches}", flush=True)
 
-    # 5. Concurrent Wikipedia place-name search for remaining places
-    remaining = [p for p in places if p.id not in by_place]
+    # 5. Concurrent Wikipedia place-name search for top notable places per city
+    notable = []
+    for dest_places in by_dest.values():
+        notable.extend(
+            p
+            for p in dest_places[:25]
+            if p.id not in by_place and p.kind == "attraction"
+        )
+    remaining = notable[:260]
     search_matches = 0
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {
@@ -622,6 +733,7 @@ def main():
     payload = {
         "source": "Wikimedia Commons & Wikipedia (CC BY-SA / Public Domain)",
         "byPlaceId": by_place,
+        "byTopic": by_topic,
         "byCityCategory": by_city_category,
         "byCity": by_city,
         "byCategory": by_category,

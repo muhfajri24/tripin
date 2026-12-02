@@ -363,7 +363,7 @@ def test_api_local_repository():
     wrapped = create_app(Settings(_env_file=None))
     client = TestClient(wrapped)
     places = client.get("/api/v1/places").json()
-    assert len(places["places"]) == 9
+    assert len(places["places"]) >= 9
     assert client.get("/api/v1/places?destinationId=bali").status_code == 422
     assert client.get("/api/v1/places/missing").status_code == 404
     assert (

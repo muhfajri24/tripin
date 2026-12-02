@@ -11,6 +11,7 @@ import SavedPlacesPage from './pages/SavedPlacesPage';
 import SettingsPage from './pages/SettingsPage';
 import AppLayout from './layouts/AppLayout';
 import { CustomCursor, ToastContainer, SmoothScroll, PageTransition } from './motion';
+import { LanguageProvider } from './services/i18n';
 
 // Robust Error Boundary to guarantee the screen NEVER goes blank
 class ErrorBoundary extends Component {
@@ -66,8 +67,9 @@ function TripPage({ edit = false }) {
 export default function App() {
   return (
     <ErrorBoundary>
-      <BrowserRouter>
-        <SmoothScroll>
+      <LanguageProvider>
+        <BrowserRouter>
+          <SmoothScroll>
           {/* Awwwards Custom Dual-Layer Cursor */}
           <CustomCursor />
 
@@ -105,8 +107,9 @@ export default function App() {
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </SmoothScroll>
-      </BrowserRouter>
+          </SmoothScroll>
+        </BrowserRouter>
+      </LanguageProvider>
     </ErrorBoundary>
   );
 }
