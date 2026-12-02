@@ -126,7 +126,9 @@ class SupabasePlaceRepository:
                     with urlopen(req, timeout=self.timeout_seconds) as response:
                         raw = response.read(2_000_001)
                 except (HTTPError, URLError, TimeoutError, OSError) as exc:
-                    raise PlaceSourceError("Supabase places source unavailable") from exc
+                    raise PlaceSourceError(
+                        "Supabase places source unavailable"
+                    ) from exc
                 if len(raw) > 2_000_000:
                     raise PlaceSourceError("Supabase response exceeded safety limit")
                 rows = json.loads(raw)
@@ -137,8 +139,12 @@ class SupabasePlaceRepository:
                 if len(rows) > _PAGE_ROWS:
                     raise ValueError("Page exceeded row limit")
                 for row in rows:
-                    if not isinstance(row, dict) or not isinstance(row.get("place"), dict):
-                        raise ValueError("Expected each row to contain canonical JSON 'place'")
+                    if not isinstance(row, dict) or not isinstance(
+                        row.get("place"), dict
+                    ):
+                        raise ValueError(
+                            "Expected each row to contain canonical JSON 'place'"
+                        )
                     place = Place.model_validate(row["place"])
                     if place.id in ids:
                         raise ValueError("Duplicate place ID")

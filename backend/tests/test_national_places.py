@@ -19,13 +19,16 @@ def test_remote_national_seed_requires_exact_supabase_parity():
     from app.models import Place
 
     entry = json.loads(
-        (ROOT / "backend/app/data/national-osm-snapshot.json").read_text(encoding="utf-8")
+        (ROOT / "backend/app/data/national-osm-snapshot.json").read_text(
+            encoding="utf-8"
+        )
     )["destinations"][0]
     source = LocalPlaceRepository()
     expected = [Place.model_validate(p) for p in entry["places"]]
     source.list_places = lambda destination_id, query="", kind=None: (
         [p.model_copy(deep=True) for p in expected]
-        if destination_id == entry["destinationId"] else []
+        if destination_id == entry["destinationId"]
+        else []
     )
     source.get_place = lambda place_id: next(
         (p.model_copy(deep=True) for p in expected if p.id == place_id), None

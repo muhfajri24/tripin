@@ -421,12 +421,19 @@ class NationalPlaceRepository:
                 p.id: p.model_dump(mode="json") for p in expected
             }:
                 from .supabase_places import PlaceSourceError
-                raise PlaceSourceError("Supabase national catalog differs from bundled snapshot")
+
+                raise PlaceSourceError(
+                    "Supabase national catalog differs from bundled snapshot"
+                )
             words = query.casefold()
             return [
-                p for p in places
+                p
+                for p in places
                 if (not kind or p.kind == kind)
-                and words in (p.name + " " + (p.address or "") + " " + " ".join(p.categories)).casefold()
+                and words
+                in (
+                    p.name + " " + (p.address or "") + " " + " ".join(p.categories)
+                ).casefold()
             ]
         lat, lng = _destination_center(destination_id)
         with self._lock:
@@ -504,7 +511,14 @@ class NationalPlaceRepository:
         if self._remote_seed:
             place = self.base.get_place(place_id)
             if place and place.destinationId in self._seed_ids:
-                return next((p for p in self.list_places(place.destinationId) if p.id == place_id), None)
+                return next(
+                    (
+                        p
+                        for p in self.list_places(place.destinationId)
+                        if p.id == place_id
+                    ),
+                    None,
+                )
         for extras in self._extra_lodgings.values():
             if place_id in extras:
                 return extras[place_id].model_copy(deep=True)

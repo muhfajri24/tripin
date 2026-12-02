@@ -78,13 +78,14 @@ def test_missing_and_bad_rows_fail_closed(monkeypatch):
 
 def test_truncation_detected(monkeypatch):
     import app.repositories.supabase_places as module
+
     monkeypatch.setattr(module, "_MAX_ROWS", 500)
     place = LocalPlaceRepository().list_places("yogyakarta")[0].model_dump(mode="json")
     monkeypatch.setattr(
         "app.repositories.supabase_places.urlopen",
-        lambda req, timeout: FakeResponse([
-            {"place": {**place, "id": f"test-{i}"}} for i in range(500)
-        ]),
+        lambda req, timeout: FakeResponse(
+            [{"place": {**place, "id": f"test-{i}"}} for i in range(500)]
+        ),
     )
     with pytest.raises(PlaceSourceError, match="row limit"):
         adapter().list_places("yogyakarta")
@@ -96,12 +97,13 @@ def test_catalog_pages_without_silent_truncation(monkeypatch):
 
     def fake_open(req, timeout):
         from urllib.parse import parse_qs, urlsplit
+
         offset = int(parse_qs(urlsplit(req.full_url).query)["offset"][0])
         offsets.append(offset)
         size = 500 if offset == 0 else 1
-        return FakeResponse([
-            {"place": {**place, "id": f"test-{offset+i}"}} for i in range(size)
-        ])
+        return FakeResponse(
+            [{"place": {**place, "id": f"test-{offset + i}"}} for i in range(size)]
+        )
 
     monkeypatch.setattr("app.repositories.supabase_places.urlopen", fake_open)
     assert len(adapter().list_places("yogyakarta")) == 501
