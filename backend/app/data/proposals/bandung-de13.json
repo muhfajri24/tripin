@@ -1,0 +1,2136 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "bandung-de13-v0_1_0",
+  "destinationId": "osm--692185_10760708",
+  "places": [
+    {
+      "id": "osm-way-166968559",
+      "name": "Museum Konferensi Asia-Afrika",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.9210718,
+        "lng": 107.6095551
+      },
+      "address": "Jl. Asia Afrika No. 65, Braga, Sumur Bandung, Kota Bandung, Jawa Barat 40111",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://museumkaa.kemlu.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://museumkaa.kemlu.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/166968559",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/166968559",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-700628085",
+      "name": "Museum Pendidikan Nasional UPI",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.8597763,
+        "lng": 107.5941633
+      },
+      "address": "Jl. Dr. Setiabudi No. 229, Isola, Sukasari, Kota Bandung, Jawa Barat 40154",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "14:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 5000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://museumpendidikannasional.upi.edu/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://museumpendidikannasional.upi.edu/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/700628085",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/700628085",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-1124757470",
+      "name": "Museum Mandala Wangsit Siliwangi",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.917316,
+        "lng": 107.6111022
+      },
+      "address": "Jl. Lembong No. 38, Braga, Sumur Bandung, Kota Bandung, Jawa Barat 40111",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "14:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "14:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "14:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "14:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "14:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "14:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://bandung.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bandung.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1124757470",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1124757470",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-3348067546",
+      "name": "Rumah Bersejarah Inggit Garnasih",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.9314629,
+        "lng": 107.6024885
+      },
+      "address": "Jl. Inggit Garnasih No. 8, Ciateul, Regol, Kota Bandung, Jawa Barat 40252",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://disparbud.jabarprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://disparbud.jabarprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/3348067546",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/3348067546",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-456429998",
+      "name": "NuArt Sculpture Park",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.8771762,
+        "lng": 107.5727365
+      },
+      "address": "Jl. Setra Duta Raya No. L6, Ciwaruga, Parongpong, Kab. Bandung Barat, Jawa Barat 40559",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 50000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://nuartsculpturepark.com/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://nuartsculpturepark.com/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/456429998",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/456429998",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-530035434",
+      "name": "Museum Kota Bandung",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.9099764,
+        "lng": 107.6095781
+      },
+      "address": "Jl. Aceh No. 47, Babakan Ciamis, Sumur Bandung, Kota Bandung, Jawa Barat 40117",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "10:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "10:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "10:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "10:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "10:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "10:00",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://bandung.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bandung.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/530035434",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/530035434",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-1370429558",
+      "name": "Museum Sri Baduga",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.9377464,
+        "lng": 107.6035642
+      },
+      "address": "Jl. BKR No. 185, Pelindung Hewan, Astanaanyar, Kota Bandung, Jawa Barat 40243",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "14:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "14:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 3000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://disparbud.jabarprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://disparbud.jabarprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1370429558",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1370429558",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-5554688585",
+      "name": "Museum Gedung Sate",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.9025816,
+        "lng": 107.6190825
+      },
+      "address": "Jl. Diponegoro No. 22, Citarum, Bandung Wetan, Kota Bandung, Jawa Barat 40115",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "09:30",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:30",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:30",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:30",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:30",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "09:30",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 5000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://jabarprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://jabarprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/5554688585",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/5554688585",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-5586548849",
+      "name": "Museum Pos Indonesia",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.9020925,
+        "lng": 107.6198013
+      },
+      "address": "Jl. Cilaki No. 73, Citarum, Bandung Wetan, Kota Bandung, Jawa Barat 40115",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://www.posindonesia.co.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://www.posindonesia.co.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/5586548849",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/5586548849",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-95610582",
+      "name": "Kebun Binatang Bandung",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.8910285,
+        "lng": 107.6068745
+      },
+      "address": "Jl. Kebun Binatang No. 6, Lebak Siliwangi, Coblong, Kota Bandung, Jawa Barat 40132",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "09:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "09:00",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 50000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://bandung.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bandung.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/95610582",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/95610582",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-119880736",
+      "name": "Gedung Indonesia Menggugat",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.9134169,
+        "lng": 107.6079414
+      },
+      "address": "Jl. Perintis Kemerdekaan No. 5, Babakan Ciamis, Sumur Bandung, Kota Bandung, Jawa Barat 40117",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://disparbud.jabarprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://disparbud.jabarprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/119880736",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/119880736",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-167064114",
+      "name": "Saung Angklung Udjo",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.8982333,
+        "lng": 107.6552009
+      },
+      "address": "Jl. Padasuka No. 118, Pasirlayung, Cibeunying Kidul, Kota Bandung, Jawa Barat 40192",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "17:30"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 85000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://angklung-udjo.co.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://angklung-udjo.co.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/167064114",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/167064114",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-1381663440",
+      "name": "Kawasan Jalan Braga",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.9179393,
+        "lng": 107.6093249
+      },
+      "address": "Jl. Braga, Kel. Braga, Kec. Sumur Bandung, Kota Bandung, Jawa Barat 40111",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 1,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 2,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 3,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 4,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 5,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 6,
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://bandung.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bandung.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1381663440",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1381663440",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-125174070",
+      "name": "Museum Geologi",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.900453,
+        "lng": 107.6214745
+      },
+      "address": "Jl. Diponegoro No. 57, Cihaur Geulis, Cibeunying Kaler, Kota Bandung, Jawa Barat 40122",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "14:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "09:00",
+          "closes": "14:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://museum.geologi.esdm.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/125174070",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/125174070",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-1475160334",
+      "name": "Taman Braga",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.9198965,
+        "lng": 107.6101048
+      },
+      "address": "Jl. Naripan / Jl. Braga, Kel. Braga, Sumur Bandung, Kota Bandung, Jawa Barat 40111",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://bandung.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bandung.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1475160334",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1475160334",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bandung-tahura-djuanda",
+      "name": "Taman Hutan Raya Ir. H. Djuanda",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.8586,
+        "lng": 107.6326
+      },
+      "address": "Kompleks Tahura Ir. H. Djuanda No. 99, Ciburial, Cimenyan, Kab. Bandung, Jawa Barat 40198",
+      "categories": [
+        "nature",
+        "staycation",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 17000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tahuradjuanda.jabarprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tahuradjuanda.jabarprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bandung-tebing-keraton",
+      "name": "Tebing Keraton",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.8341,
+        "lng": 107.6636
+      },
+      "address": "Kampung Ciharegem Puncak, Ciburial, Cimenyan, Kab. Bandung, Jawa Barat 40198",
+      "categories": [
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 17000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tahuradjuanda.jabarprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tahuradjuanda.jabarprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bandung-forest-walk-babakan-siliwangi",
+      "name": "Forest Walk Babakan Siliwangi",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.8856,
+        "lng": 107.6085
+      },
+      "address": "Jl. Tamansari No. 73, Lebak Siliwangi, Coblong, Kota Bandung, Jawa Barat 40132",
+      "categories": [
+        "nature",
+        "staycation",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "18:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://bandung.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bandung.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bandung-dusun-bambu-lembang",
+      "name": "Dusun Bambu Lembang",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.7897,
+        "lng": 107.5788
+      },
+      "address": "Jl. Kolonel Masturi KM 11, Kertawangi, Cisarua, Kab. Bandung Barat, Jawa Barat 40551",
+      "categories": [
+        "staycation",
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "20:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://dusunbambu.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bandung-orchid-forest-cikole",
+      "name": "Orchid Forest Cikole",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.7805,
+        "lng": 107.6375
+      },
+      "address": "Genteng, Desa Cikole, Kec. Lembang, Kab. Bandung Barat, Jawa Barat 40391",
+      "categories": [
+        "nature",
+        "staycation",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "19:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 40000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://orchidforestcikole.co.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://orchidforestcikole.co.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bandung-batagor-kingsley",
+      "name": "Batagor Kingsley",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.9173,
+        "lng": 107.6143
+      },
+      "address": "Jl. Veteran No. 25, Kebon Pisang, Sumur Bandung, Kota Bandung, Jawa Barat 40112",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:30",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:30",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:30",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:30",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:30",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:30",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:30",
+          "closes": "20:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bandung.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bandung-warung-nasi-ibu-imas",
+      "name": "Warung Nasi Ibu Imas",
+      "destinationId": "osm--692185_10760708",
+      "coordinates": {
+        "lat": -6.9261,
+        "lng": 107.6041
+      },
+      "address": "Jl. Balonggede No. 67, Balonggede, Regol, Kota Bandung, Jawa Barat 40251",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "23:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bandung.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    }
+  ]
+}

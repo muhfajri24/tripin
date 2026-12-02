@@ -50,3 +50,18 @@ select count(*) as total_rows,
        count(*) filter (where coordinates is not null or opening_hours is not null
                         or ticket_price_idr is not null) as operational_claims
 from public.tripin_demo_places;
+
+-- TASTE_OPTIONS alignment: every row carries valid categories, staycation is populated,
+-- and unknown operational metadata stays null.
+select count(*) as total_rows,
+       count(*) filter (
+         where cardinality(categories) >= 1
+           and categories <@ array[
+             'nature', 'culture', 'food', 'staycation', 'craft', 'beach', 'attraction'
+           ]::text[]
+       ) as valid_taste_categories,
+       count(*) filter (where 'staycation' = any(categories)) as staycation_rows,
+       bool_and(coordinates is null and opening_hours is null
+                    and ticket_price_idr is null) as unknowns_preserved
+from public.tripin_demo_places
+where demo_version = 'jabodetabek-demo-v1';

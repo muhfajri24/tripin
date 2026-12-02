@@ -1,0 +1,2045 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "medan-de13-v0_1_0",
+  "destinationId": "osm-358946_9867416",
+  "places": [
+    {
+      "id": "osm-way-1124812637",
+      "name": "Rahmat International Wildlife Museum and Gallery",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5791574,
+        "lng": 98.6677098
+      },
+      "address": "Jl. Letjen S. Parman No. 309, Petisah Hulu, Medan Baru, Kota Medan, Sumatera Utara 20152",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 75000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://rahmatgallery.com/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://rahmatgallery.com/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1124812637",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/1124812637",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-961450067",
+      "name": "Museum Perjuangan Pers Sumatera Utara",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5858335,
+        "lng": 98.6520628
+      },
+      "address": "Jl. Sei Alas No. 8, Babura, Medan Baru, Kota Medan, Sumatera Utara 20153",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://disbudparekraf.sumutprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://disbudparekraf.sumutprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/961450067",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/961450067",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-60840262",
+      "name": "Mesjid Raya Al Mashun Medan",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5751653,
+        "lng": 98.6872977
+      },
+      "address": "Jl. Sisingamangaraja No. 61, Mesjid, Medan Kota, Kota Medan, Sumatera Utara 20212",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "04:30",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "04:30",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "04:30",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "04:30",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "04:30",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "04:30",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "04:30",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://pemkomedan.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/60840262",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/60840262",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-60825782",
+      "name": "Museum Negeri Sumatera Utara",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5680478,
+        "lng": 98.6962484
+      },
+      "address": "Jl. H. M. Joni No. 51, Teladan Barat, Medan Kota, Kota Medan, Sumatera Utara 20217",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "08:30",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:30",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:30",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:30",
+          "closes": "15:30"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:30",
+          "closes": "15:30"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:30",
+          "closes": "15:30"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 3000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://disbudparekraf.sumutprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://disbudparekraf.sumutprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/60825782",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/60825782",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-288727156",
+      "name": "Tjong A Fie Mansion",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5855707,
+        "lng": 98.6805566
+      },
+      "address": "Jl. Jend. Ahmad Yani No. 105, Kesawan, Medan Barat, Kota Medan, Sumatera Utara 20231",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 35000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tjongafiemansion.org/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tjongafiemansion.org/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/288727156",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/288727156",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-427989438",
+      "name": "Taman Tjong Yong Hian",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5861173,
+        "lng": 98.6693324
+      },
+      "address": "Jl. K.H. Zainul Arifin, Petisah Tengah, Medan Petisah, Kota Medan, Sumatera Utara 20152",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "20:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://pemkomedan.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/427989438",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/427989438",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-288727509",
+      "name": "Museum Perjuangan TNI",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5838746,
+        "lng": 98.6740148
+      },
+      "address": "Jl. K.H. Zainul Arifin No. 8, Madras Hulu, Medan Polonia, Kota Medan, Sumatera Utara 20152",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "15:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://pemkomedan.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/288727509",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/288727509",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-636328872",
+      "name": "Museum Perkebunan Indonesia",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5565191,
+        "lng": 98.6889838
+      },
+      "address": "Jl. Brigjen Katamso No. 53, Aur, Medan Maimun, Kota Medan, Sumatera Utara 20151",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 25000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://disbudparekraf.sumutprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://disbudparekraf.sumutprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/636328872",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/636328872",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-961812423",
+      "name": "Museum Uang Sumatera",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5820045,
+        "lng": 98.6823629
+      },
+      "address": "Jl. Pemuda No. 17, Aur, Medan Maimun, Kota Medan, Sumatera Utara 20151",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 10000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://disbudparekraf.sumutprov.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://disbudparekraf.sumutprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/961812423",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/961812423",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-386447284",
+      "name": "Pos Bloc Medan",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5919767,
+        "lng": 98.6773803
+      },
+      "address": "Jl. Pos No. 1, Kesawan, Medan Barat, Kota Medan, Sumatera Utara 20231",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "10:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://pemkomedan.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/386447284",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/386447284",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-289494045",
+      "name": "Istana Maimun",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5752371,
+        "lng": 98.683831
+      },
+      "address": "Jl. Brigjen Katamso No. 66, Aur, Medan Maimun, Kota Medan, Sumatera Utara 20151",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 10000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://pemkomedan.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/289494045",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/289494045",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-427989433",
+      "name": "Meriam Puntung",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5749256,
+        "lng": 98.6840526
+      },
+      "address": "Jl. Brigjen Katamso No. 66, Aur, Medan Maimun, Kota Medan, Sumatera Utara 20151",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://pemkomedan.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/427989433",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/427989433",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-medan-taman-ahmad-yani",
+      "name": "Taman Ahmad Yani Medan",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5784,
+        "lng": 98.6788
+      },
+      "address": "Jl. Imam Bonjol, Jati, Medan Maimun, Kota Medan, Sumatera Utara 20152",
+      "categories": [
+        "nature",
+        "staycation",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "21:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://pemkomedan.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-medan-taman-cadika-pramuka",
+      "name": "Taman Cadika Pramuka Medan",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5335,
+        "lng": 98.6656
+      },
+      "address": "Jl. Karya Wisata, Pangkalan Masyhur, Medan Johor, Kota Medan, Sumatera Utara 20143",
+      "categories": [
+        "nature",
+        "staycation",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "21:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://pemkomedan.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-medan-danau-siombak-marelan",
+      "name": "Danau Siombak Marelan",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.7222,
+        "lng": 98.6656
+      },
+      "address": "Jl. Ps. Nippon, Paya Pasir, Medan Marelan, Kota Medan, Sumatera Utara 20255",
+      "categories": [
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "18:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-medan-pantai-olo-belawan",
+      "name": "Pantai Olo Belawan",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.7819,
+        "lng": 98.6852
+      },
+      "address": "Jl. Raya Pelabuhan, Bagan Deli, Medan Belawan, Kota Medan, Sumatera Utara 20414",
+      "categories": [
+        "beach",
+        "nature"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "18:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-medan-pantai-putra-deli",
+      "name": "Pantai Putra Deli",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.6714,
+        "lng": 98.9022
+      },
+      "address": "Desa Denai Kuala, Kec. Pantai Labu, Kab. Deli Serdang, Sumatera Utara 20553",
+      "categories": [
+        "beach",
+        "nature",
+        "staycation"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "18:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://disbudparekraf.sumutprov.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-medan-merdeka-walk-medan",
+      "name": "Merdeka Walk Medan",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5913,
+        "lng": 98.6775
+      },
+      "address": "Jl. Balai Kota No. 2, Kesawan, Medan Barat, Kota Medan, Sumatera Utara 20231",
+      "categories": [
+        "staycation",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "10:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "10:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "10:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "10:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "10:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "10:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "10:00",
+          "closes": "23:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://pemkomedan.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-medan-ucok-durian-medan",
+      "name": "Ucok Durian Medan",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5772,
+        "lng": 98.6593
+      },
+      "address": "Jl. K.H. Wahid Hasyim No. 30-32, Babura, Medan Baru, Kota Medan, Sumatera Utara 20154",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "09:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 6,
+          "opens": "09:00",
+          "closes": "23:59"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-medan-soto-kesawan-medan",
+      "name": "Soto Kesawan Medan",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.588,
+        "lng": 98.6795
+      },
+      "address": "Jl. Jend. Ahmad Yani No. 116, Kesawan, Medan Barat, Kota Medan, Sumatera Utara 20231",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "15:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-medan-bihun-bebek-asie-kumango",
+      "name": "Bihun Bebek Asie Kumango",
+      "destinationId": "osm-358946_9867416",
+      "coordinates": {
+        "lat": 3.5877,
+        "lng": 98.6808
+      },
+      "address": "Jl. Kumango No. 15, Kesawan, Medan Barat, Kota Medan, Sumatera Utara 20231",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "13:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "13:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "13:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "13:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "13:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "13:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://pemkomedan.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    }
+  ]
+}

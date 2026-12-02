@@ -1,0 +1,2056 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "bali-de13-v0_1_0",
+  "destinationId": "osm--822713_11519192",
+  "places": [
+    {
+      "id": "osm-node-6694512216",
+      "name": "Buda's Homestay Lemukih",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.1853873,
+        "lng": 115.1880099
+      },
+      "address": "Desa Lemukih, Kec. Sawan, Kab. Buleleng, Bali 81171",
+      "categories": [
+        "lodging"
+      ],
+      "kind": "lodging",
+      "visitDurationMin": 1,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "room_night",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/6694512216",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/6694512216",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-11188107520",
+      "name": "Handara Golf & Resort",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.246016,
+        "lng": 115.1625752
+      },
+      "address": "Jl. Raya Singaraja-Denpasar, Pancasari, Sukasada, Kab. Buleleng, Bali 81161",
+      "categories": [
+        "lodging",
+        "staycation"
+      ],
+      "kind": "lodging",
+      "visitDurationMin": 1,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 1,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 2,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 3,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 4,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 5,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 6,
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "room_night",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://www.handaragolfresort.com/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/11188107520",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/11188107520",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-6654400185",
+      "name": "Warung Makan Asta Rasa",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.2547524,
+        "lng": 115.1587946
+      },
+      "address": "Jl. Raya Singaraja-Bedugul, Wanagiri, Sukasada, Kab. Buleleng, Bali 81161",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "20:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/6654400185",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/6654400185",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-5052509468",
+      "name": "Hillside Guest House",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.2091807,
+        "lng": 115.1718503
+      },
+      "address": "Desa Munduk, Kec. Banjar, Kab. Buleleng, Bali 81152",
+      "categories": [
+        "lodging"
+      ],
+      "kind": "lodging",
+      "visitDurationMin": 1,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "room_night",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/5052509468",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/5052509468",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-3924761487",
+      "name": "Seoul Garden",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.2553135,
+        "lng": 115.1592553
+      },
+      "address": "Jl. Raya Lovina, Kalibukbuk, Kec. Buleleng, Kab. Buleleng, Bali 81152",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "10:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/3924761487",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/3924761487",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-4872453421",
+      "name": "Paon Bali",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.190544,
+        "lng": 115.1843464
+      },
+      "address": "Jl. Pantai Lovina, Kalibukbuk, Kec. Buleleng, Kab. Buleleng, Bali 81152",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "09:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "09:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/4872453421",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/4872453421",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-5603834223",
+      "name": "Tenten Bamboe",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.2495506,
+        "lng": 115.1530272
+      },
+      "address": "Jl. Singaraja-Bedugul, Sukasada, Kab. Buleleng, Bali 81161",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "09:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "09:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "09:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "09:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "09:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "09:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "09:00",
+          "closes": "21:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/5603834223",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/5603834223",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-5925702885",
+      "name": "Mungseng Breeze",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.1918253,
+        "lng": 115.1842805
+      },
+      "address": "Desa Munduk, Kec. Banjar, Kab. Buleleng, Bali 81152",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "21:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/5925702885",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/5925702885",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-pura-ulun-danu-beratan",
+      "name": "Pura Ulun Danu Beratan Bedugul",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.2752,
+        "lng": 115.1668
+      },
+      "address": "Jl. Bedugul - Singaraja, Candikuning, Baturiti, Kab. Tabanan, Bali 82191",
+      "categories": [
+        "culture",
+        "nature",
+        "staycation"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "19:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 30000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://ulundanu.com/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://ulundanu.com/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-kebun-raya-bali-bedugul",
+      "name": "Kebun Raya Bali Bedugul",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.2793,
+        "lng": 115.1538
+      },
+      "address": "Jl. Kebun Raya, Candikuning, Baturiti, Kab. Tabanan, Bali 82191",
+      "categories": [
+        "nature",
+        "staycation",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://kebunraya.id/bali",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-air-terjun-gitgit",
+      "name": "Air Terjun Gitgit",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.1932,
+        "lng": 115.1361
+      },
+      "address": "Desa Gitgit, Kec. Sukasada, Kab. Buleleng, Bali 81161",
+      "categories": [
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-air-terjun-sekumpul",
+      "name": "Air Terjun Sekumpul",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.1711,
+        "lng": 115.1859
+      },
+      "address": "Desa Sekumpul, Kec. Sawan, Kab. Buleleng, Bali 81171",
+      "categories": [
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-danau-buyan-wanagiri",
+      "name": "Danau Buyan & Wanagiri",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.243,
+        "lng": 115.1257
+      },
+      "address": "Desa Wanagiri, Kec. Sukasada, Kab. Buleleng, Bali 81161",
+      "categories": [
+        "nature",
+        "staycation",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "18:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-pantai-lovina",
+      "name": "Pantai Lovina",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.1597,
+        "lng": 115.0255
+      },
+      "address": "Desa Kalibukbuk, Kec. Buleleng, Kab. Buleleng, Bali 81152",
+      "categories": [
+        "beach",
+        "nature",
+        "staycation"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://bulelengkab.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-pantai-penimbangan",
+      "name": "Pantai Penimbangan Singaraja",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.111,
+        "lng": 115.0694
+      },
+      "address": "Desa Pemaron, Kec. Buleleng, Kab. Buleleng, Bali 81119",
+      "categories": [
+        "beach",
+        "nature"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://bulelengkab.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-pantai-kerobokan-buleleng",
+      "name": "Pantai Kerobokan Buleleng",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.0815,
+        "lng": 115.1583
+      },
+      "address": "Desa Kerobokan, Kec. Sawan, Kab. Buleleng, Bali 81171",
+      "categories": [
+        "beach",
+        "nature"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "20:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://bulelengkab.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-pura-beji-sangsit",
+      "name": "Pura Beji Sangsit",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.0858,
+        "lng": 115.1364
+      },
+      "address": "Desa Sangsit, Kec. Sawan, Kab. Buleleng, Bali 81171",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-museum-gedong-kirtya",
+      "name": "Museum Gedong Kirtya Singaraja",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.1167,
+        "lng": 115.0913
+      },
+      "address": "Jl. Veteran No. 20, Paket Agung, Kec. Buleleng, Kab. Buleleng, Bali 81118",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "13:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 10000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://bulelengkab.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-air-panas-banjar",
+      "name": "Pemandian Air Panas Banjar",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.2104,
+        "lng": 114.9672
+      },
+      "address": "Jl. Raya Air Panas Banjar, Desa Banjar, Kec. Banjar, Kab. Buleleng, Bali 81152",
+      "categories": [
+        "staycation",
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:30",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:30",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:30",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:30",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:30",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:30",
+          "closes": "17:30"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:30",
+          "closes": "17:30"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 20000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://bulelengkab.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-rm-saras-bedugul",
+      "name": "Rumah Makan Saras Bedugul",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.2768,
+        "lng": 115.1636
+      },
+      "address": "Jl. Raya Denpasar-Singaraja KM 48, Candikuning, Baturiti, Kab. Tabanan, Bali 82191",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "19:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tabanankab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-bali-warung-bambu-pemaron",
+      "name": "Warung Bambu Pemaron Lovina",
+      "destinationId": "osm--822713_11519192",
+      "coordinates": {
+        "lat": -8.146,
+        "lng": 115.0439
+      },
+      "address": "Jl. Raya Singaraja-Seririt, Pemaron, Kec. Buleleng, Kab. Buleleng, Bali 81119",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "21:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://bulelengkab.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    }
+  ]
+}

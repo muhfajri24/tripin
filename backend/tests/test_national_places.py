@@ -9,9 +9,62 @@ from app.config import Settings
 from app.main import create_app
 from app.repositories import national_places
 from app.repositories.places import LocalPlaceRepository
+from app.repositories.supabase_places import PlaceSourceError
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_remote_national_seed_requires_exact_supabase_parity():
+    from app.models import Place
+
+    entry = json.loads(
+        (ROOT / "backend/app/data/national-osm-snapshot.json").read_text(
+            encoding="utf-8"
+        )
+    )["destinations"][0]
+    source = LocalPlaceRepository()
+    expected = [Place.model_validate(p) for p in entry["places"]]
+    source.list_places = lambda destination_id, query="", kind=None: (
+        [p.model_copy(deep=True) for p in expected]
+        if destination_id == entry["destinationId"]
+        else []
+    )
+    source.get_place = lambda place_id: next(
+        (p.model_copy(deep=True) for p in expected if p.id == place_id), None
+    )
+    repo = national_places.NationalPlaceRepository(source, remote_seed=True)
+    assert len(repo.lookup(entry["name"])["places"]) == len(expected)
+    assert repo.get_place(expected[0].id).id == expected[0].id
+    expected[0].name = "Changed in remote catalog"
+    with pytest.raises(PlaceSourceError, match="differs"):
+        repo.list_places(entry["destinationId"])
+
+
+def test_osm_explicit_free_admission_and_hours_keep_source_evidence():
+    element = {
+        "type": "node",
+        "id": 123,
+        "lat": -8.7,
+        "lon": 115.2,
+        "tags": {
+            "name": "Pantai Contoh",
+            "natural": "beach",
+            "fee": "no",
+            "opening_hours": "Mo-Su 06:00-18:00",
+        },
+    }
+    place = national_places._convert(element, "osm--870000_11520000")
+    assert place.categories == ["beach", "nature"]
+    assert place.prices[0].amountIdr == 0
+    assert place.prices[0].evidence.status == "estimated"
+    assert len(place.openingWindows) == 7
+    assert place.openingEvidence.sourceRef.endswith("/node/123")
+    element["tags"]["fee"] = "yes"
+    assert (
+        national_places._convert(element, "osm--870000_11520000").prices[0].amountIdr
+        is None
+    )
 
 
 def test_indonesian_lookup_catalog_and_plan(monkeypatch):
@@ -445,16 +498,16 @@ def test_indonesia_divisions_resolve_cities_without_nominatim(monkeypatch):
     found = repo.lookup("Tanjungpinang")
     assert found["destinationId"].startswith("osm-")
     assert found["places"][0].name == "Pulau Penyengat"
-    lombok = repo.lookup("Lombok & Gili")
-    assert lombok["name"] == "Lombok"
-    assert len(lombok["places"]) > 0
+    bajo = repo.lookup("Labuan Bajo & Komodo")
+    assert bajo["name"] == "Labuan Bajo"
+    assert len(bajo["places"]) > 0
 
 
 def test_discovery_catalog_covers_multiple_indonesian_cities():
     repo = national_places.NationalPlaceRepository(LocalPlaceRepository())
     places, city_names = repo.list_discovery_catalog(per_city=12)
     assert "yogyakarta" in city_names
-    assert len(city_names) >= 15
+    assert len(city_names) >= 14
     assert len(places) >= 150
     wrapped = create_app(Settings(_env_file=None))
     client = TestClient(wrapped)
@@ -462,7 +515,7 @@ def test_discovery_catalog_covers_multiple_indonesian_cities():
     assert resp.status_code == 200
     body = resp.json()
     assert len(body["places"]) >= 150
-    assert "Lombok" in body["cityNames"].values()
+    assert "Padang" in body["cityNames"].values()
     image_urls = body.get("imageUrls") or {}
     assert len(image_urls) == len(body["places"])
     assert all(

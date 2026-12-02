@@ -1,0 +1,2161 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "surabaya-de13-v0_1_0",
+  "destinationId": "osm--724628_11273777",
+  "places": [
+    {
+      "id": "osm-node-12894718172",
+      "name": "Kebun Raya Mangrove Gunung Anyar",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.3309692,
+        "lng": 112.8172351
+      },
+      "address": "Jl. Raya Kebun Binatang No. 1, Darmo, Wonokromo, Kota Surabaya, Jawa Timur 60241",
+      "categories": [
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://surabayazoo.co.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/12894718172",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/12894718172",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-12030146605",
+      "name": "Monumen Nol Kilometer Surabaya",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2456622,
+        "lng": 112.738727
+      },
+      "address": "Jl. Pahlawan, Alun-alun Contong, Bubutan, Kota Surabaya, Jawa Timur 60174",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 1,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 2,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 3,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 4,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 5,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 6,
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/12030146605",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/12030146605",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-422271506",
+      "name": "Monumen Kapal Selam",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2654793,
+        "lng": 112.750307
+      },
+      "address": "Jl. Pemuda No. 39, Embong Kaliasin, Genteng, Kota Surabaya, Jawa Timur 60271",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "21:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 15000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://monkasel-surabaya.com/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://monkasel-surabaya.com/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/422271506",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/422271506",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-4193017421",
+      "name": "Ekowisata Mangrove Wonorejo",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.3075505,
+        "lng": 112.823368
+      },
+      "address": "Jl. Raya Wonorejo No. 1, Wonorejo, Rungkut, Kota Surabaya, Jawa Timur 60296",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tiketwisata.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tiketwisata.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/4193017421",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/4193017421",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-35600961",
+      "name": "Komplek Tugu Pahlawan",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2460984,
+        "lng": 112.737814
+      },
+      "address": "Jl. Pahlawan, Alun-alun Contong, Bubutan, Kota Surabaya, Jawa Timur 60174",
+      "categories": [
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "15:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 8000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tiketwisata.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tiketwisata.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/35600961",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/35600961",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-412341170",
+      "name": "Tugu Bambu Runcing",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2677393,
+        "lng": 112.7444085
+      },
+      "address": "Jl. Panglima Sudirman, Embong Kaliasin, Genteng, Kota Surabaya, Jawa Timur 60271",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 1,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 2,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 3,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 4,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 5,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 6,
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/412341170",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/412341170",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-5772242754",
+      "name": "Museum Dr. Soetomo",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2509058,
+        "lng": 112.7353452
+      },
+      "address": "Jl. Bubutan No. 85-87, Bubutan, Kec. Bubutan, Kota Surabaya, Jawa Timur 60174",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "15:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "15:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tiketwisata.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tiketwisata.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/5772242754",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/5772242754",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-6770915615",
+      "name": "Kebun Bibit Wonorejo",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.3123005,
+        "lng": 112.7890001
+      },
+      "address": "Jl. Kendalsari Blok RK, Wonorejo, Rungkut, Kota Surabaya, Jawa Timur 60296",
+      "categories": [
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "18:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/6770915615",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/6770915615",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-119354933",
+      "name": "Taman Flora",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2956159,
+        "lng": 112.7617608
+      },
+      "address": "Jl. Raya Manyar, Baratajaya, Gubeng, Kota Surabaya, Jawa Timur 60284",
+      "categories": [
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "17:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "17:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/119354933",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/119354933",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-122097160",
+      "name": "Taman Pelangi",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.3277722,
+        "lng": 112.7311756
+      },
+      "address": "Jl. Ahmad Yani No. 138, Gayungan, Kec. Gayungan, Kota Surabaya, Jawa Timur 60235",
+      "categories": [
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 1,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 2,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 3,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 4,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 5,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 6,
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/122097160",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/122097160",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-way-280320641",
+      "name": "Taman Apsari",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2638133,
+        "lng": 112.7427924
+      },
+      "address": "Jl. Gubernur Suryo, Embong Kaliasin, Genteng, Kota Surabaya, Jawa Timur 60271",
+      "categories": [
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 1,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 2,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 3,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 4,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 5,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 6,
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/280320641",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/way/280320641",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-6770906368",
+      "name": "Taman Ekspresi",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2572028,
+        "lng": 112.7436857
+      },
+      "address": "Jl. Taman Ekspresi, Ketabang, Genteng, Kota Surabaya, Jawa Timur 60272",
+      "categories": [
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "21:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/6770906368",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/6770906368",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-12715087410",
+      "name": "Museum Etnografi",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2725027,
+        "lng": 112.7595332
+      },
+      "address": "Jl. Dharmawangsa Dalam, Airlangga, Gubeng, Kota Surabaya, Jawa Timur 60286",
+      "categories": [
+        "culture",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "13:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "13:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "13:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "13:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "13:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "13:00"
+        }
+      ],
+      "dateExceptions": [
+        {
+          "date": "2026-12-25",
+          "closed": true
+        }
+      ],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://etnografi.fisip.unair.ac.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://etnografi.fisip.unair.ac.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/12715087410",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/12715087410",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-13436674180",
+      "name": "Taman Prestasi",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2605405,
+        "lng": 112.7426806
+      },
+      "address": "Jl. Ketabang Kali No. 6, Ketabang, Genteng, Kota Surabaya, Jawa Timur 60272",
+      "categories": [
+        "nature",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "21:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/13436674180",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/13436674180",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-8155483346",
+      "name": "Patung Surabaya",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2253554,
+        "lng": 112.7882081
+      },
+      "address": "Jl. Setail No. 1, Darmo, Wonokromo, Kota Surabaya, Jawa Timur 60241",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 1,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 2,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 3,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 4,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 5,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 6,
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/8155483346",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/8155483346",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-node-9395626078",
+      "name": "SBY Northquay",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.1968459,
+        "lng": 112.7323307
+      },
+      "address": "Jl. Perak Utara, Perak Utara, Pabean Cantikan, Kota Surabaya, Jawa Timur 60165",
+      "categories": [
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "Planning estimate; not an OSM visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "12:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "12:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "12:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "12:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "12:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "12:00",
+          "closes": "20:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "12:00",
+          "closes": "20:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 10000,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/9395626078",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "provider",
+        "sourceRef": "https://www.openstreetmap.org/node/9395626078",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "provider",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-surabaya-thp-kenjeran",
+      "name": "Taman Hiburan Pantai (THP) Kenjeran",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2512,
+        "lng": 112.7966
+      },
+      "address": "Jl. Pantai Lama Kenjeran No. 1, Kenjeran, Bulak, Kota Surabaya, Jawa Timur 60123",
+      "categories": [
+        "beach",
+        "nature",
+        "staycation"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "16:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "16:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tiketwisata.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-surabaya-pantai-kenjeran-lama",
+      "name": "Pantai Kenjeran Lama",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2371,
+        "lng": 112.7988
+      },
+      "address": "Jl. Pantai Kenjeran, Kenjeran, Bulak, Kota Surabaya, Jawa Timur 60123",
+      "categories": [
+        "beach",
+        "nature"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "06:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "06:00",
+          "closes": "18:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-surabaya-kenjeran-park-batu-batu",
+      "name": "Kenjeran Park & Pantai Batu-Batu",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2518,
+        "lng": 112.8012
+      },
+      "address": "Jl. Sukolilo No. 100, Sukolilo Baru, Bulak, Kota Surabaya, Jawa Timur 60122",
+      "categories": [
+        "beach",
+        "staycation",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "18:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-surabaya-taman-bungkul-surabaya",
+      "name": "Taman Bungkul Surabaya",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2913,
+        "lng": 112.7398
+      },
+      "address": "Jl. Taman Bungkul, Darmo, Wonokromo, Kota Surabaya, Jawa Timur 60241",
+      "categories": [
+        "nature",
+        "staycation",
+        "attraction"
+      ],
+      "kind": "attraction",
+      "visitDurationMin": 90,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 1,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 2,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 3,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 4,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 5,
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        {
+          "weekday": 6,
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": 0,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": "https://tourism.surabaya.go.id/",
+            "checkedAt": "2026-12-01T22:25:00+07:00",
+            "status": "checked"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-surabaya-rawon-setan-embong-malang",
+      "name": "Rawon Setan Embong Malang",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2597,
+        "lng": 112.738
+      },
+      "address": "Jl. Embong Malang No. 78/I, Genteng, Kec. Genteng, Kota Surabaya, Jawa Timur 60275",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "08:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "08:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "08:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "08:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "08:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "08:00",
+          "closes": "23:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "08:00",
+          "closes": "23:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    },
+    {
+      "id": "osm-curated-surabaya-sate-klopo-ondomohen",
+      "name": "Sate Klopo Ondomohen Bu Asih",
+      "destinationId": "osm--724628_11273777",
+      "coordinates": {
+        "lat": -7.2602,
+        "lng": 112.7484
+      },
+      "address": "Jl. Walikota Mustajab No. 36, Ketabang, Genteng, Kota Surabaya, Jawa Timur 60272",
+      "categories": [
+        "food"
+      ],
+      "kind": "food",
+      "visitDurationMin": 60,
+      "durationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "Editorial planning assumption; not provider visit duration",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "openingWindows": [
+        {
+          "weekday": 0,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 1,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opens": "07:00",
+          "closes": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opens": "07:00",
+          "closes": "22:00"
+        }
+      ],
+      "dateExceptions": [],
+      "prices": [
+        {
+          "amountIdr": null,
+          "basis": "person",
+          "evidence": {
+            "sourceType": "curated",
+            "sourceRef": null,
+            "checkedAt": null,
+            "status": "unverified"
+          }
+        }
+      ],
+      "openingEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "https://tourism.surabaya.go.id/",
+        "checkedAt": "2026-12-01T22:25:00+07:00",
+        "status": "checked"
+      },
+      "locationEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (approximate coordinates; verify before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "identityEvidence": {
+        "sourceType": "curated",
+        "sourceRef": "DE-14 curated national catalog (verify operational status before departure)",
+        "checkedAt": null,
+        "status": "estimated"
+      },
+      "isLocalBusiness": null,
+      "localBusinessEvidence": {
+        "sourceType": "curated",
+        "sourceRef": null,
+        "checkedAt": null,
+        "status": "unverified"
+      },
+      "googlePlaceId": null
+    }
+  ]
+}

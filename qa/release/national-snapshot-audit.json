@@ -1,227 +1,904 @@
 {
   "source": "OpenStreetMap contributors (ODbL)",
-  "updatedAt": "2026-11-28T04:25:37.749590+00:00",
+  "updatedAt": "2026-12-01T22:25:00+07:00",
+  "auditTotals": {
+    "totalAreas": 13,
+    "totalPlaces": 1281,
+    "totalRemovedNoise": 237,
+    "totalRemovedDuplicates": 42,
+    "totalCuratedAdded": 128,
+    "totalCuratedTopReady": 109,
+    "totalCheckedPrices": 69
+  },
   "areas": [
     {
       "area": "Bandung",
       "destinationId": "osm--692185_10760708",
+      "coastal": false,
+      "priorityCity": true,
       "collectedAt": null,
       "counts": {
-        "total": 147,
-        "attraction": 57,
-        "food": 50,
+        "total": 133,
+        "attraction": 46,
+        "food": 47,
         "lodging": 40,
-        "coordinates": 147,
-        "openingHours": 0,
-        "knownPrice": 0,
+        "staycation": 4,
+        "staycationLodging": 0,
+        "nature": 6,
+        "culture": 25,
+        "beach": 0,
+        "coordinates": 133,
+        "openingHours": 22,
+        "knownPrice": 18,
+        "completeAddress": 56,
+        "checkedOpeningHours": 22,
+        "checkedPrice": 18,
+        "curatedTopReady": 22,
+        "withDateExceptions": 11,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": true
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": true,
+      "cleaningAudit": {
+        "inputCount": 147,
+        "outputCount": 133,
+        "removedNoiseCount": 17,
+        "removedDuplicateCount": 4,
+        "noiseReasons": {
+          "generic_or_non_tourism": 11,
+          "noise_prefix": 4,
+          "short_name": 2
+        },
+        "removedSample": [
+          "Egioto.com (generic_or_non_tourism)",
+          "Pintu Masuk Forest Walk Babakan Siliwangi (noise_prefix)",
+          "Flyover Pelangi Antapani (generic_or_non_tourism)",
+          "Shoes and bags shopping street (generic_or_non_tourism)",
+          "Gedung Denzibang (generic_or_non_tourism)",
+          "Jalan Cipaera (noise_prefix)",
+          "Dago Car Free Day (generic_or_non_tourism)",
+          "Jalan Majalengka Dalam (noise_prefix)",
+          "Jalan Sukasari II (noise_prefix)",
+          "Kutipan Pidi Baiq (generic_or_non_tourism)",
+          "Kutipan M.A.W. Brouwer (generic_or_non_tourism)",
+          "Saritem Redlight Disrtict (generic_or_non_tourism)",
+          "PTDI Factory tour Bandros start (generic_or_non_tourism)",
+          "Rumah Makan Padang (generic_or_non_tourism)",
+          "KFC (short_name)"
+        ],
+        "curatedAddedCount": 7
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "totalStops": 30,
+        "validationErrors": [],
+        "ok": true
+      }
     },
     {
       "area": "Denpasar",
       "destinationId": "osm--866533_11521762",
+      "coastal": true,
+      "priorityCity": false,
       "collectedAt": null,
       "counts": {
-        "total": 132,
-        "attraction": 42,
+        "total": 127,
+        "attraction": 38,
         "food": 50,
-        "lodging": 40,
-        "coordinates": 132,
+        "lodging": 39,
+        "staycation": 4,
+        "staycationLodging": 3,
+        "nature": 7,
+        "culture": 9,
+        "beach": 7,
+        "coordinates": 127,
         "openingHours": 0,
         "knownPrice": 0,
+        "completeAddress": 38,
+        "checkedOpeningHours": 0,
+        "checkedPrice": 0,
+        "curatedTopReady": 0,
+        "withDateExceptions": 0,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": true
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": null,
+      "cleaningAudit": {
+        "inputCount": 132,
+        "outputCount": 127,
+        "removedNoiseCount": 13,
+        "removedDuplicateCount": 0,
+        "noiseReasons": {
+          "generic_or_non_tourism": 10,
+          "short_name": 3
+        },
+        "removedSample": [
+          "rice field view (generic_or_non_tourism)",
+          "Toko (generic_or_non_tourism)",
+          "Kuul stufff lampe (generic_or_non_tourism)",
+          "Wave coworking (generic_or_non_tourism)",
+          "sea vu play (generic_or_non_tourism)",
+          "Small night market for food (generic_or_non_tourism)",
+          "Pusa theater (generic_or_non_tourism)",
+          "Kuta Jin Legian (generic_or_non_tourism)",
+          "5GX (short_name)",
+          "Santo Paulus Kulibul (generic_or_non_tourism)",
+          "KFC (short_name)",
+          "Raw (short_name)",
+          "FIXME Losmen (generic_or_non_tourism)"
+        ],
+        "curatedAddedCount": 8
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          5,
+          5,
+          5,
+          6,
+          5
+        ],
+        "totalStops": 26,
+        "validationErrors": [],
+        "ok": true
+      }
     },
     {
       "area": "Makassar",
       "destinationId": "osm--513430_11941243",
+      "coastal": true,
+      "priorityCity": false,
       "collectedAt": null,
       "counts": {
-        "total": 99,
-        "attraction": 9,
-        "food": 50,
-        "lodging": 40,
-        "coordinates": 99,
+        "total": 93,
+        "attraction": 11,
+        "food": 46,
+        "lodging": 36,
+        "staycation": 4,
+        "staycationLodging": 0,
+        "nature": 5,
+        "culture": 5,
+        "beach": 4,
+        "coordinates": 93,
         "openingHours": 0,
         "knownPrice": 0,
+        "completeAddress": 18,
+        "checkedOpeningHours": 0,
+        "checkedPrice": 0,
+        "curatedTopReady": 0,
+        "withDateExceptions": 0,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": true
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": null,
+      "cleaningAudit": {
+        "inputCount": 99,
+        "outputCount": 93,
+        "removedNoiseCount": 11,
+        "removedDuplicateCount": 3,
+        "noiseReasons": {
+          "generic_or_non_tourism": 9,
+          "short_name": 2
+        },
+        "removedSample": [
+          "KC PANAKUKANG (generic_or_non_tourism)",
+          "KL TELLO BARU (generic_or_non_tourism)",
+          "KFC (short_name)",
+          "ORANGE KARAOKE (generic_or_non_tourism)",
+          "Warkop (generic_or_non_tourism)",
+          "Rumah Makan Padang (generic_or_non_tourism)",
+          "Nasi Campur (generic_or_non_tourism)",
+          "KFC (short_name)",
+          "Rumah Susun UMI (generic_or_non_tourism)",
+          "Penginapan dan Kost Eksklusif Mallengkeri (generic_or_non_tourism)",
+          "Ina Kost (generic_or_non_tourism)"
+        ],
+        "curatedAddedCount": 8
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          4,
+          3,
+          3,
+          4,
+          5
+        ],
+        "totalStops": 19,
+        "validationErrors": [],
+        "ok": true
+      }
     },
     {
       "area": "Jayapura",
       "destinationId": "osm--253875_14070374",
+      "coastal": true,
+      "priorityCity": false,
       "collectedAt": null,
       "counts": {
-        "total": 23,
-        "attraction": 5,
+        "total": 28,
+        "attraction": 10,
         "food": 11,
         "lodging": 7,
-        "coordinates": 23,
+        "staycation": 4,
+        "staycationLodging": 0,
+        "nature": 8,
+        "culture": 5,
+        "beach": 3,
+        "coordinates": 28,
         "openingHours": 0,
         "knownPrice": 0,
+        "completeAddress": 17,
+        "checkedOpeningHours": 0,
+        "checkedPrice": 0,
+        "curatedTopReady": 0,
+        "withDateExceptions": 0,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": true
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": null,
+      "cleaningAudit": {
+        "inputCount": 23,
+        "outputCount": 28,
+        "removedNoiseCount": 7,
+        "removedDuplicateCount": 0,
+        "noiseReasons": {
+          "generic_or_non_tourism": 6,
+          "short_name": 1
+        },
+        "removedSample": [
+          "3 WWII rusty tanks (generic_or_non_tourism)",
+          "Jayapura City Sign (generic_or_non_tourism)",
+          "81 Cafe (generic_or_non_tourism)",
+          "Coconut Stop (generic_or_non_tourism)",
+          "KFC (short_name)",
+          "Eating courts (generic_or_non_tourism)",
+          "Eating courts (generic_or_non_tourism)"
+        ],
+        "curatedAddedCount": 12
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          4,
+          3,
+          4,
+          4,
+          5
+        ],
+        "totalStops": 20,
+        "validationErrors": [],
+        "ok": true
+      }
     },
     {
       "area": "Medan",
       "destinationId": "osm-358946_9867416",
+      "coastal": true,
+      "priorityCity": true,
       "collectedAt": null,
       "counts": {
-        "total": 113,
-        "attraction": 23,
-        "food": 50,
-        "lodging": 40,
-        "coordinates": 113,
-        "openingHours": 0,
-        "knownPrice": 0,
+        "total": 109,
+        "attraction": 21,
+        "food": 49,
+        "lodging": 39,
+        "staycation": 4,
+        "staycationLodging": 0,
+        "nature": 5,
+        "culture": 9,
+        "beach": 2,
+        "coordinates": 109,
+        "openingHours": 21,
+        "knownPrice": 15,
+        "completeAddress": 53,
+        "checkedOpeningHours": 21,
+        "checkedPrice": 15,
+        "curatedTopReady": 21,
+        "withDateExceptions": 4,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": true
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": true,
+      "cleaningAudit": {
+        "inputCount": 113,
+        "outputCount": 109,
+        "removedNoiseCount": 9,
+        "removedDuplicateCount": 4,
+        "noiseReasons": {
+          "generic_or_non_tourism": 5,
+          "short_name": 4
+        },
+        "removedSample": [
+          "Bank Mandiri (generic_or_non_tourism)",
+          "PDAM Menara Air Tirtanadi (generic_or_non_tourism)",
+          "PT PP London Sumatera (generic_or_non_tourism)",
+          "Gallery UMSU (generic_or_non_tourism)",
+          "A&W (short_name)",
+          "KFC (short_name)",
+          "KFC (short_name)",
+          "KFC (short_name)",
+          "Perumahan Pertamina no 6H (generic_or_non_tourism)"
+        ],
+        "curatedAddedCount": 9
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          4,
+          5,
+          6,
+          5,
+          5
+        ],
+        "totalStops": 25,
+        "validationErrors": [],
+        "ok": true
+      }
     },
     {
       "area": "Banjarmasin",
       "destinationId": "osm--331875_11459258",
+      "coastal": false,
+      "priorityCity": false,
       "collectedAt": null,
       "counts": {
-        "total": 95,
-        "attraction": 5,
-        "food": 50,
-        "lodging": 40,
-        "coordinates": 95,
+        "total": 93,
+        "attraction": 11,
+        "food": 46,
+        "lodging": 36,
+        "staycation": 3,
+        "staycationLodging": 0,
+        "nature": 4,
+        "culture": 6,
+        "beach": 0,
+        "coordinates": 93,
         "openingHours": 0,
         "knownPrice": 0,
+        "completeAddress": 20,
+        "checkedOpeningHours": 0,
+        "checkedPrice": 0,
+        "curatedTopReady": 0,
+        "withDateExceptions": 0,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": true
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": null,
+      "cleaningAudit": {
+        "inputCount": 95,
+        "outputCount": 93,
+        "removedNoiseCount": 6,
+        "removedDuplicateCount": 5,
+        "noiseReasons": {
+          "generic_or_non_tourism": 4,
+          "short_name": 2
+        },
+        "removedSample": [
+          "Gedung legiun vetran (generic_or_non_tourism)",
+          "BSP (short_name)",
+          "KFC (short_name)",
+          "RedDoorz (generic_or_non_tourism)",
+          "RedDoorz (generic_or_non_tourism)",
+          "Kos Putri Nisa (generic_or_non_tourism)"
+        ],
+        "curatedAddedCount": 9
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          4,
+          4,
+          4,
+          4,
+          3
+        ],
+        "totalStops": 19,
+        "validationErrors": [],
+        "ok": true
+      }
     },
     {
       "area": "Jakarta",
       "destinationId": "osm--617540_10682717",
+      "coastal": true,
+      "priorityCity": false,
       "collectedAt": null,
       "counts": {
-        "total": 125,
-        "attraction": 36,
-        "food": 49,
-        "lodging": 40,
-        "coordinates": 125,
+        "total": 114,
+        "attraction": 31,
+        "food": 44,
+        "lodging": 39,
+        "staycation": 5,
+        "staycationLodging": 0,
+        "nature": 6,
+        "culture": 20,
+        "beach": 3,
+        "coordinates": 114,
         "openingHours": 0,
         "knownPrice": 0,
+        "completeAddress": 53,
+        "checkedOpeningHours": 0,
+        "checkedPrice": 0,
+        "curatedTopReady": 0,
+        "withDateExceptions": 0,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": true
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": null,
+      "cleaningAudit": {
+        "inputCount": 125,
+        "outputCount": 114,
+        "removedNoiseCount": 15,
+        "removedDuplicateCount": 4,
+        "noiseReasons": {
+          "generic_or_non_tourism": 13,
+          "short_name": 2
+        },
+        "removedSample": [
+          "Patung Ondel-ondel (generic_or_non_tourism)",
+          "De' Gosbaster (generic_or_non_tourism)",
+          "De' Gosbaster (generic_or_non_tourism)",
+          "China town (generic_or_non_tourism)",
+          "Fish Feeding Riverside Rasuna Epicentrum (generic_or_non_tourism)",
+          "Chinese Food Street (generic_or_non_tourism)",
+          "Night Street Food (generic_or_non_tourism)",
+          "Kerta Jaya Billard (generic_or_non_tourism)",
+          "Celebrity KTV Glamz (generic_or_non_tourism)",
+          "Old town (generic_or_non_tourism)",
+          "Panser M-8 (generic_or_non_tourism)",
+          "KFC (short_name)",
+          "CFC (short_name)",
+          "Kantin Mega Rasa (generic_or_non_tourism)",
+          "Guest House (generic_or_non_tourism)"
+        ],
+        "curatedAddedCount": 8
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "totalStops": 30,
+        "validationErrors": [],
+        "ok": true
+      }
     },
     {
       "area": "Padang",
       "destinationId": "osm--92476_10036326",
+      "coastal": true,
+      "priorityCity": true,
       "collectedAt": null,
       "counts": {
-        "total": 108,
-        "attraction": 18,
-        "food": 50,
-        "lodging": 40,
-        "coordinates": 108,
-        "openingHours": 0,
-        "knownPrice": 0,
+        "total": 100,
+        "attraction": 19,
+        "food": 45,
+        "lodging": 36,
+        "staycation": 4,
+        "staycationLodging": 0,
+        "nature": 7,
+        "culture": 12,
+        "beach": 5,
+        "coordinates": 100,
+        "openingHours": 23,
+        "knownPrice": 14,
+        "completeAddress": 40,
+        "checkedOpeningHours": 23,
+        "checkedPrice": 14,
+        "curatedTopReady": 23,
+        "withDateExceptions": 5,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": true
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": true,
+      "cleaningAudit": {
+        "inputCount": 108,
+        "outputCount": 100,
+        "removedNoiseCount": 18,
+        "removedDuplicateCount": 3,
+        "noiseReasons": {
+          "generic_or_non_tourism": 14,
+          "short_name": 3,
+          "lodging_as_attraction": 1
+        },
+        "removedSample": [
+          "View Towards The River (generic_or_non_tourism)",
+          "Entrance (generic_or_non_tourism)",
+          "Papan Nama Padang (generic_or_non_tourism)",
+          "Markas Gerunduk (generic_or_non_tourism)",
+          "Rumah Senicoretan (generic_or_non_tourism)",
+          "MENTAWAI SURF (generic_or_non_tourism)",
+          "RUMAH MAKAN (generic_or_non_tourism)",
+          "Pondok Salero Katering (generic_or_non_tourism)",
+          "Caffetaria (generic_or_non_tourism)",
+          "Cfc ambacang padang (generic_or_non_tourism)",
+          "KFC (short_name)",
+          "KFC (short_name)",
+          "cheap warung with delicious food (generic_or_non_tourism)",
+          "Food Stalls at Afternoon (generic_or_non_tourism)",
+          "Hotel Ibis (lodging_as_attraction)"
+        ],
+        "curatedAddedCount": 13
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          5,
+          5,
+          5,
+          5,
+          6
+        ],
+        "totalStops": 26,
+        "validationErrors": [],
+        "ok": true
+      }
     },
     {
       "area": "Labuan Bajo",
       "destinationId": "osm--848993_11987646",
+      "coastal": true,
+      "priorityCity": false,
       "collectedAt": null,
       "counts": {
-        "total": 103,
-        "attraction": 13,
-        "food": 50,
-        "lodging": 40,
-        "coordinates": 103,
+        "total": 102,
+        "attraction": 16,
+        "food": 47,
+        "lodging": 39,
+        "staycation": 4,
+        "staycationLodging": 2,
+        "nature": 13,
+        "culture": 4,
+        "beach": 3,
+        "coordinates": 102,
         "openingHours": 0,
         "knownPrice": 0,
+        "completeAddress": 21,
+        "checkedOpeningHours": 0,
+        "checkedPrice": 0,
+        "curatedTopReady": 0,
+        "withDateExceptions": 0,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": true
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": null,
+      "cleaningAudit": {
+        "inputCount": 103,
+        "outputCount": 102,
+        "removedNoiseCount": 7,
+        "removedDuplicateCount": 2,
+        "noiseReasons": {
+          "generic_or_non_tourism": 7
+        },
+        "removedSample": [
+          "sunset (generic_or_non_tourism)",
+          "wooden bridge (generic_or_non_tourism)",
+          "Sunset boat (generic_or_non_tourism)",
+          "path down (generic_or_non_tourism)",
+          "Warung Warung (generic_or_non_tourism)",
+          "Airport wahrung (generic_or_non_tourism)",
+          "Grilled fish (generic_or_non_tourism)"
+        ],
+        "curatedAddedCount": 8
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "totalStops": 25,
+        "validationErrors": [],
+        "ok": true
+      }
     },
     {
       "area": "Raja Ampat",
       "destinationId": "osm--71256_13030345",
+      "coastal": true,
+      "priorityCity": false,
       "collectedAt": null,
       "counts": {
-        "total": 2,
-        "attraction": 1,
-        "food": 0,
-        "lodging": 1,
-        "coordinates": 2,
+        "total": 20,
+        "attraction": 11,
+        "food": 5,
+        "lodging": 4,
+        "staycation": 5,
+        "staycationLodging": 3,
+        "nature": 8,
+        "culture": 3,
+        "beach": 6,
+        "coordinates": 20,
         "openingHours": 0,
         "knownPrice": 0,
+        "completeAddress": 19,
+        "checkedOpeningHours": 0,
+        "checkedPrice": 0,
+        "curatedTopReady": 0,
+        "withDateExceptions": 0,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": false
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": null,
+      "cleaningAudit": {
+        "inputCount": 2,
+        "outputCount": 20,
+        "removedNoiseCount": 1,
+        "removedDuplicateCount": 0,
+        "noiseReasons": {
+          "generic_or_non_tourism": 1
+        },
+        "removedSample": [
+          "Swarm (generic_or_non_tourism)"
+        ],
+        "curatedAddedCount": 19
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          3,
+          3,
+          4,
+          3,
+          3
+        ],
+        "totalStops": 16,
+        "validationErrors": [],
+        "ok": true
+      }
     },
     {
       "area": "Bali",
       "destinationId": "osm--822713_11519192",
+      "coastal": true,
+      "priorityCity": true,
       "collectedAt": null,
       "counts": {
-        "total": 19,
-        "attraction": 2,
-        "food": 12,
+        "total": 27,
+        "attraction": 11,
+        "food": 11,
         "lodging": 5,
-        "coordinates": 19,
-        "openingHours": 0,
-        "knownPrice": 0,
+        "staycation": 5,
+        "staycationLodging": 1,
+        "nature": 9,
+        "culture": 3,
+        "beach": 3,
+        "coordinates": 27,
+        "openingHours": 21,
+        "knownPrice": 6,
+        "completeAddress": 21,
+        "checkedOpeningHours": 21,
+        "checkedPrice": 6,
+        "curatedTopReady": 21,
+        "withDateExceptions": 1,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": true
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": true,
+      "cleaningAudit": {
+        "inputCount": 19,
+        "outputCount": 27,
+        "removedNoiseCount": 4,
+        "removedDuplicateCount": 1,
+        "noiseReasons": {
+          "generic_or_non_tourism": 3,
+          "short_name": 1
+        },
+        "removedSample": [
+          "Above sky view (generic_or_non_tourism)",
+          "FREE waterfall entrance! (generic_or_non_tourism)",
+          "Gado gado (generic_or_non_tourism)",
+          "ACK (short_name)"
+        ],
+        "curatedAddedCount": 13
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          5,
+          3,
+          4,
+          4,
+          5
+        ],
+        "totalStops": 21,
+        "validationErrors": [],
+        "ok": true
+      }
     },
     {
       "area": "Surabaya",
       "destinationId": "osm--724628_11273777",
+      "coastal": true,
+      "priorityCity": true,
       "collectedAt": null,
       "counts": {
-        "total": 248,
-        "attraction": 158,
-        "food": 50,
-        "lodging": 40,
-        "coordinates": 248,
-        "openingHours": 0,
-        "knownPrice": 0,
+        "total": 164,
+        "attraction": 75,
+        "food": 51,
+        "lodging": 38,
+        "staycation": 3,
+        "staycationLodging": 1,
+        "nature": 45,
+        "culture": 25,
+        "beach": 3,
+        "coordinates": 164,
+        "openingHours": 22,
+        "knownPrice": 16,
+        "completeAddress": 100,
+        "checkedOpeningHours": 22,
+        "checkedPrice": 16,
+        "curatedTopReady": 22,
+        "withDateExceptions": 3,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": true
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": true,
+      "cleaningAudit": {
+        "inputCount": 248,
+        "outputCount": 164,
+        "removedNoiseCount": 88,
+        "removedDuplicateCount": 3,
+        "noiseReasons": {
+          "generic_or_non_tourism": 81,
+          "short_name": 2,
+          "noise_prefix": 5
+        },
+        "removedSample": [
+          "Bundaran ITS (generic_or_non_tourism)",
+          "Monumen Titik Nol ITS (generic_or_non_tourism)",
+          "QTH. (generic_or_non_tourism)",
+          "Atrium Tunjungan Plaza TP 3 (generic_or_non_tourism)",
+          "My QTH. (generic_or_non_tourism)",
+          "KDO 12 (generic_or_non_tourism)",
+          "Test (generic_or_non_tourism)",
+          "Atraction (generic_or_non_tourism)",
+          "Wisma Tropodo Jln. Mahakam BO-03 (generic_or_non_tourism)",
+          "Timezone arcade (generic_or_non_tourism)",
+          "Primata (generic_or_non_tourism)",
+          "Elang (generic_or_non_tourism)",
+          "Area Outbond (generic_or_non_tourism)",
+          "Tunggang Gajah (generic_or_non_tourism)",
+          "Area Tunggang Onta (generic_or_non_tourism)"
+        ],
+        "curatedAddedCount": 7
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "totalStops": 30,
+        "validationErrors": [],
+        "ok": true
+      }
     },
     {
       "area": "Semarang",
       "destinationId": "osm--699040_11042291",
+      "coastal": true,
+      "priorityCity": false,
       "collectedAt": null,
       "counts": {
-        "total": 218,
-        "attraction": 128,
-        "food": 50,
-        "lodging": 40,
-        "coordinates": 218,
+        "total": 171,
+        "attraction": 105,
+        "food": 32,
+        "lodging": 34,
+        "staycation": 3,
+        "staycationLodging": 0,
+        "nature": 76,
+        "culture": 23,
+        "beach": 4,
+        "coordinates": 171,
         "openingHours": 0,
         "knownPrice": 0,
+        "completeAddress": 56,
+        "checkedOpeningHours": 0,
+        "checkedPrice": 0,
+        "curatedTopReady": 0,
+        "withDateExceptions": 0,
         "checkedIdentity": 0,
         "checkedLocalBusiness": 0
       },
-      "minimumCandidateMix": true
+      "minimumCandidateMix": true,
+      "categorySufficiency": true,
+      "priorityCuratedReady": null,
+      "cleaningAudit": {
+        "inputCount": 218,
+        "outputCount": 171,
+        "removedNoiseCount": 41,
+        "removedDuplicateCount": 13,
+        "noiseReasons": {
+          "generic_or_non_tourism": 37,
+          "short_name": 3,
+          "residential_lodging": 1
+        },
+        "removedSample": [
+          "Lek ulin (generic_or_non_tourism)",
+          "Graha Fatma (generic_or_non_tourism)",
+          "ganesha Statue (generic_or_non_tourism)",
+          "Kolam ikan fountain (generic_or_non_tourism)",
+          "C 2301 (generic_or_non_tourism)",
+          "Garuda (generic_or_non_tourism)",
+          "Themis (generic_or_non_tourism)",
+          "tugu suharto (generic_or_non_tourism)",
+          "Taman (generic_or_non_tourism)",
+          "Taman (generic_or_non_tourism)",
+          "Taman (generic_or_non_tourism)",
+          "bundaran air mancur (generic_or_non_tourism)",
+          "KIW EDGE (generic_or_non_tourism)",
+          "Patung Dinosaurus (generic_or_non_tourism)",
+          "Alun-alun mini (generic_or_non_tourism)"
+        ],
+        "curatedAddedCount": 7
+      },
+      "smokePlan": {
+        "days": 5,
+        "planFound": true,
+        "stopsPerDay": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "totalStops": 30,
+        "validationErrors": [],
+        "ok": true
+      }
     }
   ],
   "errors": []

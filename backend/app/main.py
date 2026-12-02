@@ -6,6 +6,7 @@ from .api.health import router
 from .errors import install_error_handlers
 from .api.planner import router as planner_router
 from .api.demo_places import router as demo_places_router
+from .api.visit_progress import router as visit_progress_router
 from .repositories.places import LocalPlaceRepository
 from .repositories.supabase_places import SupabasePlaceRepository
 from .repositories.national_places import NationalPlaceRepository
@@ -27,9 +28,12 @@ def create_app(settings: Settings | None = None):
         )
     else:
         application.state.places = LocalPlaceRepository()
-    application.state.places = NationalPlaceRepository(application.state.places)
+    application.state.places = NationalPlaceRepository(
+        application.state.places, remote_seed=settings.place_source == "supabase"
+    )
     application.include_router(planner_router, prefix="/api/v1")
     application.include_router(demo_places_router, prefix="/api/v1")
+    application.include_router(visit_progress_router, prefix="/api/v1")
     if settings.serve_frontend:
         from .static import install_frontend
 

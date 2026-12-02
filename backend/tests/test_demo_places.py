@@ -24,6 +24,7 @@ def test_demo_catalog_filters_and_preserves_unknown(monkeypatch):
         "metro_area": "Depok",
         "administrative_area": "Kota Depok",
         "kind": "attraction",
+        "categories": ["nature", "staycation"],
         "name": "Situ Pengasinan",
         "address": "Sawangan, Kota Depok",
         "source_url": "https://porprov.depok.go.id/city-guide?page=24",
@@ -31,6 +32,15 @@ def test_demo_catalog_filters_and_preserves_unknown(monkeypatch):
         "coordinates": None,
         "opening_hours": None,
         "ticket_price_idr": None,
+    }
+    expected = {
+        **row,
+        "provenance": {
+            "sourceType": "curated",
+            "sourceRef": "https://porprov.depok.go.id/city-guide?page=24",
+            "checkedAt": "2026-11-27",
+            "status": "checked",
+        },
     }
 
     class Response(BytesIO):
@@ -70,7 +80,7 @@ def test_demo_catalog_filters_and_preserves_unknown(monkeypatch):
     )
     assert result.status_code == 200
     assert result.json() == {
-        "places": [row],
+        "places": [expected],
         "datasetVersion": "jabodetabek-demo-v1",
         "complete": False,
         "limit": 1,
@@ -131,3 +141,64 @@ def test_demo_catalog_paginates_after_upstream_filter(monkeypatch):
     assert result.status_code == 200
     assert [p["id"] for p in result.json()["places"]] == [r["id"] for r in rows[:2]]
     assert result.json()["hasMore"] is True
+
+
+def test_demo_catalog_supports_staycation_category_address_format_and_provenance(
+    monkeypatch,
+):
+    row = {
+        "id": "jbd-depok-situ-pengasinan",
+        "demo_version": "jabodetabek-demo-v1",
+        "metro_area": "Depok",
+        "administrative_area": "Kota Depok",
+        "kind": "lodging",
+        "categories": ["staycation", "staycation"],
+        "name": "The Margo Hotel",
+        "address": "Jl. Margonda No.358, Beji",
+        "source_url": "https://porprov.depok.go.id/city-guide?page=25",
+        "checked_on": "2026-11-27",
+        "coordinates": None,
+        "opening_hours": None,
+        "ticket_price_idr": None,
+    }
+
+    class Response(BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            self.close()
+
+    queries = []
+
+    def fake_open(request, timeout):
+        queries.append(parse_qs(urlsplit(request.full_url).query))
+        return Response(json.dumps([row]).encode())
+
+    monkeypatch.setattr("app.api.demo_places.urlopen", fake_open)
+    client = TestClient(
+        create_app(
+            Settings(
+                _env_file=None,
+                supabase_url="https://example.supabase.co",
+                supabase_anon_key="sb_publishable_test",
+            )
+        )
+    )
+    result = client.get("/api/v1/demo/places?category=staycation&kind=lodging")
+    assert result.status_code == 200
+    assert queries[0]["categories"] == ["cs.{staycation}"]
+    assert queries[0]["kind"] == ["eq.lodging"]
+    place = result.json()["places"][0]
+    assert place["categories"] == ["staycation"]
+    assert place["address"] == "Jl. Margonda No. 358, Beji, Kota Depok"
+    assert place["provenance"] == {
+        "sourceType": "curated",
+        "sourceRef": "https://porprov.depok.go.id/city-guide?page=25",
+        "checkedAt": "2026-11-27",
+        "status": "checked",
+    }
+    assert client.get("/api/v1/demo/places?category=invalid").status_code == 422
+    staycation_kind_res = client.get("/api/v1/demo/places?kind=staycation")
+    assert staycation_kind_res.status_code == 200
+    assert queries[1]["kind"] == ["eq.staycation"]
