@@ -1,9 +1,19 @@
 import json
 from io import BytesIO
+from pathlib import Path
 
 import pytest
 from app.repositories.supabase_places import SupabasePlaceRepository, PlaceSourceError
 from app.repositories.places import LocalPlaceRepository
+from app.repositories.national_places import national_snapshot_version
+
+NATIONAL_VERSION = national_snapshot_version(
+    json.loads(
+        (
+            Path(__file__).resolve().parents[1] / "app/data/national-osm-snapshot.json"
+        ).read_text(encoding="utf-8")
+    )["destinations"]
+)
 
 
 class FakeResponse:
@@ -144,7 +154,7 @@ def test_source_error_is_http_503_without_local_substitution(monkeypatch):
                 supabase_url="https://example.supabase.co",
                 supabase_anon_key="sb_publishable_test",
                 supabase_places_view="approved_places_view",
-                supabase_dataset_version="test-v1",
+                supabase_dataset_version=NATIONAL_VERSION,
             )
         )
     )
@@ -212,7 +222,7 @@ def test_empty_catalog_is_unavailable_without_local_substitution(monkeypatch):
                 supabase_url="https://example.supabase.co",
                 supabase_anon_key="sb_publishable_test",
                 supabase_places_view="approved_places_view",
-                supabase_dataset_version="test-v1",
+                supabase_dataset_version=NATIONAL_VERSION,
             )
         )
     )

@@ -5,6 +5,7 @@ import pytest
 from pydantic import ValidationError
 
 from app.repositories.places import LocalPlaceRepository, PlaceCatalog
+from app.repositories.national_places import national_snapshot_version
 from app.repositories.supabase_places import PlaceSourceError
 from scripts.check_catalog_quality import quality_errors
 from scripts.check_place_source import compare_catalogs
@@ -55,6 +56,20 @@ def test_parity_detects_same_version_content_drift_and_version_drift():
         compare_catalogs(PlaceCatalog(list(reversed(rows)), local.version), local)[
             "localLiveParity"
         ]
+        == "passed"
+    )
+    national_entries = json.loads(
+        (
+            Path(__file__).resolve().parents[1] / "app/data/national-osm-snapshot.json"
+        ).read_text(encoding="utf8")
+    )["destinations"]
+    national_version = national_snapshot_version(national_entries)
+    assert (
+        compare_catalogs(
+            PlaceCatalog(rows, national_version),
+            local,
+            expected_version=national_version,
+        )["localLiveParity"]
         == "passed"
     )
     rows[0].address = "Unexpected content drift"

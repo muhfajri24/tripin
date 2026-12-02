@@ -53,6 +53,14 @@ def snapshot_version(entry):
     return "osm_snapshot_" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
 
 
+def national_snapshot_version(entries):
+    """Version of the reviewed multi-area snapshot stored in Supabase."""
+    canonical = json.dumps(
+        entries, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    )
+    return "national_osm_" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+
+
 def _json_request(url, data=None, timeout=12):
     request = Request(
         url, data=data, headers={"User-Agent": USER_AGENT, "Accept": "application/json"}
@@ -287,6 +295,7 @@ class NationalPlaceRepository:
         self.base = base
         self._remote_seed = remote_seed
         self.version = base.version
+        self._yogyakarta_version = base.version
         self._cache = {}
         self._source_failures = {}
         self._lock = Lock()
@@ -304,6 +313,15 @@ class NationalPlaceRepository:
         )
         if use_seed and seed_path.exists():
             snapshot = json.loads(seed_path.read_text(encoding="utf-8"))
+            if remote_seed:
+                expected_version = national_snapshot_version(snapshot["destinations"])
+                if base.version != expected_version:
+                    raise ValueError(
+                        "Configured national dataset version differs from snapshot"
+                    )
+                from .places import LocalPlaceRepository
+
+                self._yogyakarta_version = LocalPlaceRepository().version
             for entry in snapshot.get("destinations", []):
                 destination_id = entry["destinationId"]
                 places = [Place.model_validate(p) for p in entry["places"]]
@@ -321,7 +339,7 @@ class NationalPlaceRepository:
 
     def version_for(self, destination_id):
         return (
-            self.base.version
+            self._yogyakarta_version
             if destination_id == "yogyakarta"
             else self._seed_versions[destination_id]
             if destination_id in self._seed_versions
