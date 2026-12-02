@@ -240,7 +240,8 @@
     "parserSource": {
       "enum": [
         "deterministic-id-v2",
-        "deterministic-id-v3"
+        "deterministic-id-v3",
+        "deterministic-id-v3+nlu"
       ],
       "title": "Parsersource",
       "type": "string"

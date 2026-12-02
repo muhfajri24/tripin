@@ -1,7 +1,13 @@
 import { api } from './plannerApi';
-import { mapDemoPlace, mapPlanningPlace, searchPlacesAcrossIndonesia } from './placesService';
+import {
+  listDiscoveryPlaces,
+  lookupPlanningDestination,
+  mapDemoPlace,
+  mapPlanningPlace,
+  searchPlacesAcrossIndonesia,
+} from './placesService';
 
-jest.mock('./plannerApi', () => ({ api: jest.fn() }));
+jest.mock('./plannerApi', () => ({ api: jest.fn(), listPlaces: jest.fn() }));
 
 test('demo search uses the backend and keeps missing metadata unknown', async () => {
   api.mockResolvedValueOnce({ places: [{
@@ -20,6 +26,11 @@ test('planning catalog identity does not imply verified hours or free entry', ()
   const place = mapPlanningPlace({ id: 'osm-1', name: 'Tempat', kind: 'attraction',
     destinationId: 'yogyakarta', coordinates: { lat: -7.8, lng: 110.3 }, prices: [] });
   expect(place).toMatchObject({ priceLabel: null, openHour: null, isVerified: false });
+  const withHours = mapPlanningPlace({
+    id: 'yog-1', name: 'Museum', kind: 'attraction', destinationId: 'yogyakarta',
+    openingWindows: [{ weekday: 0, opens: '08:00', closes: '15:30' }], prices: [],
+  });
+  expect(withHours.openHour).toBe('08:00–15:30');
   expect(mapDemoPlace({ id: 'free', name: 'Taman', kind: 'attraction', metro_area: 'Jakarta',
     ticket_price_idr: 0 }).priceLabel).toBe('Gratis');
 });
@@ -53,4 +64,70 @@ test('demo catalog follows hasMore without presenting the first page as complete
   const places = await searchPlacesAcrossIndonesia();
   expect(places.map((place) => place.id)).toEqual(['a', 'b']);
   expect(api).toHaveBeenNthCalledWith(2, '/demo/places?limit=100&offset=100');
+});
+
+test('lookupPlanningDestination maps city name, craft category, and Indonesian region', async () => {
+  api.mockResolvedValueOnce({
+    destinationId: 'osm--858330_11611670',
+    name: 'Lombok',
+    places: [
+      {
+        id: 'ovt-1',
+        name: 'Desa Tenun Sukarara',
+        kind: 'attraction',
+        destinationId: 'osm--858330_11611670',
+        categories: ['craft'],
+        coordinates: { lat: -8.65, lng: 116.29 },
+        prices: [],
+      },
+    ],
+  });
+  const res = await lookupPlanningDestination('Lombok');
+  expect(api).toHaveBeenCalledWith('/destinations/lookup?q=Lombok', undefined, undefined);
+  expect(res.name).toBe('Lombok');
+  expect(res.places[0]).toMatchObject({
+    city: 'Lombok',
+    category: 'Craft',
+    region: 'bali-nusra',
+  });
+});
+
+test('listDiscoveryPlaces maps multi-city Indonesian catalog with cityNames, imageUrls, and regions', async () => {
+  api.mockResolvedValueOnce({
+    cityNames: {
+      'osm--92476_10036326': 'Padang',
+      'osm--44000_13072000': 'Raja Ampat',
+    },
+    imageUrls: {
+      'p-1': 'https://upload.wikimedia.org/wikipedia/commons/example-padang.jpg',
+    },
+    places: [
+      {
+        id: 'p-1',
+        name: 'Pantai Air Manis',
+        kind: 'attraction',
+        destinationId: 'osm--92476_10036326',
+        categories: ['beach'],
+        coordinates: { lat: -0.996, lng: 100.36 },
+        prices: [],
+      },
+      {
+        id: 'p-2',
+        name: 'Piaynemo',
+        kind: 'attraction',
+        destinationId: 'osm--44000_13072000',
+        categories: ['nature'],
+        coordinates: { lat: -0.56, lng: 130.27 },
+        prices: [],
+      },
+    ],
+  });
+  const items = await listDiscoveryPlaces();
+  expect(api).toHaveBeenCalledWith('/discovery/places', undefined, undefined);
+  expect(items[0]).toMatchObject({
+    city: 'Padang',
+    region: 'sumatra',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/example-padang.jpg',
+  });
+  expect(items[1]).toMatchObject({ city: 'Raja Ampat', region: 'maluku-papua', image: null });
 });

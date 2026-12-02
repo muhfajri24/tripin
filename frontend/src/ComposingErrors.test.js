@@ -313,4 +313,28 @@ describe("ComposingCanvas Component", () => {
     const btnWrapper = buttons[0].parentElement;
     expect(btnWrapper.className).toContain("flex-wrap");
   });
+
+  test("renders concrete backend conflict reasons when no_plan_found provides them", async () => {
+    await act(async () => {
+      root.render(
+        <ComposingCanvas
+          reduced={true}
+          error={null}
+          emptyResult={true}
+          emptyReasons={[
+            "Biaya diketahui melebihi budget setelah cadangan",
+            "Jam buka belum terverifikasi: Pantai A",
+          ]}
+          hasResult={false}
+          onBackToReview={jest.fn()}
+          onStartOver={jest.fn()}
+        />,
+      );
+    });
+
+    const reasons = container.querySelector('[data-testid="composing-empty-reasons"]');
+    expect(reasons).not.toBeNull();
+    expect(reasons.textContent).toContain("Biaya diketahui melebihi budget setelah cadangan");
+    expect(reasons.textContent).toContain("Jam buka belum terverifikasi: Pantai A");
+  });
 });

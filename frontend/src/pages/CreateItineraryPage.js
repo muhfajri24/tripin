@@ -27,7 +27,9 @@ import { extractDestinationFromQuery } from "../services/regionService";
 function destinationFromBrief(value) {
   const text = String(value || "").trim();
   const known = extractDestinationFromQuery(text)?.name;
-  if (known) return known;
+  if (known) {
+    return known.replace(/\s*\([^)]*\)/g, "").split(/\s*&\s*/)[0].trim();
+  }
   const match = text.match(
     /\b(?:ke|menuju|di)\s+([a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s-]{1,60}?)(?=\s+(?:selama|untuk|bersama|dengan|bareng|sama|budget|anggaran|biaya|staycation|kuliner|alam|budaya|\d+\s*hari)|[,.;]|$)/i,
   );
@@ -607,6 +609,7 @@ export function ComposingCanvas({
   reduced,
   error,
   emptyResult,
+  emptyReasons = [],
   hasResult,
   onRetry,
   onBackToReview,
@@ -873,6 +876,16 @@ export function ComposingCanvas({
             >
               Berdasarkan batasan durasi, anggaran, dan kriteria rute, belum ada kombinasi tempat yang sesuai di katalog destinasi ini. Silakan sesuaikan preferensi atau coba pilihan lain.
             </p>
+            {Array.isArray(emptyReasons) && emptyReasons.length > 0 && (
+              <ul
+                data-testid="composing-empty-reasons"
+                className="text-xs text-[#FFD166] bg-[#0A1A1C]/50 border border-[#FFD166]/25 rounded-2xl p-3 max-w-md mx-auto text-left space-y-1"
+              >
+                {emptyReasons.slice(0, 3).map((reason, idx) => (
+                  <li key={idx}>• {reason}</li>
+                ))}
+              </ul>
+            )}
             <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
@@ -986,6 +999,7 @@ export default function CreateItineraryPage() {
   const [error, setError] = useState("");
   const errorMessage = typeof error === "string" ? error : error?.message || "";
   const [emptyResult, setEmptyResult] = useState(false);
+  const [emptyReasons, setEmptyReasons] = useState([]);
   const [resultTrip, setResultTrip] = useState(savedSession?.resultTrip || null);
   const [savedResult, setSavedResult] = useState(Boolean(savedSession?.savedResult));
   const [typedSummary, setTypedSummary] = useState("");
@@ -1211,6 +1225,7 @@ export default function CreateItineraryPage() {
     setResultTrip(null);
     setSavedResult(false);
     setEmptyResult(false);
+    setEmptyReasons([]);
     setError("");
     try {
       sessionStorage.removeItem(SESSION_DRAFT_KEY);
@@ -1235,6 +1250,7 @@ export default function CreateItineraryPage() {
     setBusy(true);
     setError("");
     setEmptyResult(false);
+    setEmptyReasons([]);
     setResultTrip(null);
     setSavedResult(false);
     setViewMode("composing");
@@ -1265,6 +1281,9 @@ export default function CreateItineraryPage() {
       }
       const stopsCount = countStops(result);
       if (!result.itinerary || stopsCount === 0) {
+        setEmptyReasons(
+          Array.isArray(result.conflicts) ? result.conflicts.filter(Boolean) : [],
+        );
         setEmptyResult(true);
         return;
       }
@@ -1884,6 +1903,15 @@ export default function CreateItineraryPage() {
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
                   {TASTE_OPTIONS.map((opt) => {
                     const active = form.interests.includes(opt.id);
+                    const nonLodgingPlaces = places.filter((p) => p.kind !== "lodging");
+                    const hasCategoryData = nonLodgingPlaces.some(
+                      (p) => Array.isArray(p.categories) && p.categories.length > 0,
+                    );
+                    const catCount = hasCategoryData
+                      ? nonLodgingPlaces.filter((p) =>
+                          Array.isArray(p.categories) && p.categories.includes(opt.id),
+                        ).length
+                      : null;
                     return (
                       <motion.button
                         key={opt.id}
@@ -1913,6 +1941,17 @@ export default function CreateItineraryPage() {
                             )}
                           </div>
                           <p className="text-sm text-[#FBF5E9]/75">{opt.subtitle}</p>
+                          {catCount !== null && (
+                            <p
+                              className={`text-xs font-medium pt-0.5 ${
+                                catCount > 0 ? "text-[#2EC4B6]" : "text-[#FBF5E9]/50"
+                              }`}
+                            >
+                              {catCount > 0
+                                ? `${catCount} tempat tersedia`
+                                : "Katalog terbatas — alternatif dicari"}
+                            </p>
+                          )}
                         </div>
                       </motion.button>
                     );
@@ -2185,6 +2224,7 @@ export default function CreateItineraryPage() {
                   reduced={reduced}
                   error={error}
                   emptyResult={emptyResult}
+                  emptyReasons={emptyReasons}
                   hasResult={Boolean(resultTrip)}
                   onRetry={() => executePlan(form)}
                   onBackToReview={() => {

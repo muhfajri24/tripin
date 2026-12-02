@@ -63,6 +63,13 @@ def test_cors(client):
 
 def test_settings(monkeypatch):
     monkeypatch.setenv("TRPIN_CORS_ORIGINS", '["http://localhost:4000"]')
-    assert Settings(_env_file=None).cors_origins == ["http://localhost:4000"]
+    monkeypatch.setenv("ORS_API_KEY", "dummy-ors")
+    monkeypatch.setenv("GROQ_API_KEY", "dummy-groq")
+    monkeypatch.setenv("GEMINI_API_KEY", "dummy-gemini")
+    loaded = Settings(_env_file=None)
+    assert loaded.cors_origins == ["http://localhost:4000"]
+    assert loaded.ors_api_key == "dummy-ors"
+    assert loaded.groq_api_key == "dummy-groq"
+    assert loaded.gemini_api_key == "dummy-gemini"
     with pytest.raises(ValidationError):
         Settings(cors_origins=["*"], _env_file=None)

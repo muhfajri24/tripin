@@ -377,3 +377,96 @@ def test_national_convert_hours_staycation_and_indonesian_address():
     )
     assert bath.kind == "attraction"
     assert "staycation" in bath.categories
+
+
+def test_national_convert_craft_fee_charge_and_name_categories():
+    destination_id = "osm--691750_10761910"
+    base = {"type": "node", "id": 300, "lat": -6.9175, "lon": 107.6191}
+
+    craft = national_places._convert(
+        {**base, "tags": {"name": "Galeri Batik", "shop": "craft", "fee": "no"}},
+        destination_id,
+    )
+    assert craft.kind == "attraction"
+    assert "craft" in craft.categories
+    assert craft.prices[0].amountIdr == 0
+    assert craft.prices[0].evidence.status == "estimated"
+
+    charged = national_places._convert(
+        {
+            **base,
+            "id": 301,
+            "tags": {
+                "name": "Pantai Indah",
+                "tourism": "attraction",
+                "charge": "IDR 15.000",
+            },
+        },
+        destination_id,
+    )
+    assert "beach" in charged.categories
+    assert charged.prices[0].amountIdr == 15000
+    assert charged.prices[0].evidence.status == "estimated"
+
+    foreign = national_places._convert(
+        {
+            **base,
+            "id": 302,
+            "tags": {
+                "name": "Museum Asing",
+                "tourism": "museum",
+                "charge": "USD 10",
+            },
+        },
+        destination_id,
+    )
+    assert foreign.prices[0].amountIdr is None
+    assert foreign.prices[0].evidence.status == "unverified"
+
+
+def test_indonesia_divisions_resolve_cities_without_nominatim(monkeypatch):
+    def overpass_only(url, data=None, timeout=12):
+        assert "nominatim" not in url
+        return {
+            "elements": [
+                {
+                    "type": "node",
+                    "id": 777,
+                    "lat": 0.918,
+                    "lon": 104.46,
+                    "tags": {"name": "Pulau Penyengat", "tourism": "attraction"},
+                }
+            ]
+        }
+
+    monkeypatch.setattr(national_places, "_json_request", overpass_only)
+    repo = national_places.NationalPlaceRepository(LocalPlaceRepository())
+    assert len(repo._divisions_by_name) >= 500
+    found = repo.lookup("Tanjungpinang")
+    assert found["destinationId"].startswith("osm-")
+    assert found["places"][0].name == "Pulau Penyengat"
+    lombok = repo.lookup("Lombok & Gili")
+    assert lombok["name"] == "Lombok"
+    assert len(lombok["places"]) > 0
+
+
+def test_discovery_catalog_covers_multiple_indonesian_cities():
+    repo = national_places.NationalPlaceRepository(LocalPlaceRepository())
+    places, city_names = repo.list_discovery_catalog(per_city=12)
+    assert "yogyakarta" in city_names
+    assert len(city_names) >= 15
+    assert len(places) >= 150
+    wrapped = create_app(Settings(_env_file=None))
+    client = TestClient(wrapped)
+    resp = client.get("/api/v1/discovery/places")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert len(body["places"]) >= 150
+    assert "Lombok" in body["cityNames"].values()
+    image_urls = body.get("imageUrls") or {}
+    assert len(image_urls) == len(body["places"])
+    assert all(
+        isinstance(image_urls.get(p["id"]), str)
+        and image_urls[p["id"]].startswith("https://")
+        for p in body["places"]
+    )

@@ -1,4 +1,4 @@
-from pydantic import Field, field_validator
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,6 +13,18 @@ class Settings(BaseSettings):
     supabase_anon_key: str = ""
     supabase_places_view: str = ""
     supabase_dataset_version: str = ""
+    ors_api_key: str = Field(
+        default="",
+        validation_alias=AliasChoices("TRPIN_ORS_API_KEY", "ORS_API_KEY"),
+    )
+    groq_api_key: str = Field(
+        default="",
+        validation_alias=AliasChoices("TRPIN_GROQ_API_KEY", "GROQ_API_KEY"),
+    )
+    gemini_api_key: str = Field(
+        default="",
+        validation_alias=AliasChoices("TRPIN_GEMINI_API_KEY", "GEMINI_API_KEY"),
+    )
 
     @field_validator("place_source")
     @classmethod

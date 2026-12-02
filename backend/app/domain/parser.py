@@ -2,6 +2,7 @@
 
 import re
 from datetime import date, timedelta
+from app.domain.nlu import extract_nlu_slots, merge_nlu_into_draft
 
 
 _MONTHS_ID = {
@@ -87,7 +88,13 @@ def _parse_dates(q: str):
     return None, None, None
 
 
-def parse_brief(text: str):
+def parse_brief(
+    text: str,
+    *,
+    groq_api_key: str = "",
+    gemini_api_key: str = "",
+    http_post=None,
+):
     q = text.casefold()
     fields = {}
     ambiguities = []
@@ -96,11 +103,13 @@ def parse_brief(text: str):
         r"budget[\s-]*friendly|time[\s-]*efficient|explore[\s-]*more|"
         r"kulineran|kuliner|wisata|alam|budaya|staycation|healing|relaksasi|"
         r"pantai|museum|kerajinan|petualangan|sendiri|solo|berdua|bertiga|berempat|"
+        r"berlima|berenam|bernam|buat|"
         r"keluarga|pasangan|teman|rombongan|terdekat|hemat|seimbang|"
-        r"tanggal|tgl|mulai|\d{4}-\d{2}-\d{2}|\d+\s*(?:hari|orang|org|wisatawan|dewasa|juta|jt|ribu|rb)"
+        r"tanggal|tgl|mulai|\d{4}-\d{2}-\d{2}|\d+\s*(?:hari|orang|org|wisatawan|dewasa|juta|jt|ribu|rb)|"
+        r"sehari|(?:satu|dua|tiga|empat|lima|enam|tujuh)\s+hari(?:an)?"
     )
     destination = re.search(
-        rf"\b(?:ke|di|menuju)\s+([a-zà-ÿ][a-zà-ÿ\s-]{{1,60}}?)(?=\s+(?:{stop_tokens})|[,.;]|$)",
+        rf"\b(?:ke|di|menuju)(?:\s+(?:daerah|wilayah|area))?\s+([a-zà-ÿ][a-zà-ÿ\s-]{{1,60}}?)(?=\s+(?:{stop_tokens})|[,.;]|$)",
         q,
     )
     destination_span = None
@@ -184,6 +193,8 @@ def parse_brief(text: str):
         (r"\b(?:pasangan|pacar|istri|suami|berdua)\b", "couple", 2),
         (r"\bbertiga\b", "friends", 3),
         (r"\b(?:keluarga|anak-anak|berempat)\b", "family", 4),
+        (r"\bberlima\b", "friends", 5),
+        (r"\b(?:berenam|bernam)\b", "group", 6),
         (r"\b(?:teman|sahabat|bestie|bareng teman)\b", "friends", 4),
         (r"\b(?:rombongan|grup|group)\b", "group", 6),
     ]:
@@ -236,6 +247,29 @@ def parse_brief(text: str):
                 )
         except ValueError:
             ambiguities.append("Format budget tidak dikenali; isi angka IDR pada form.")
+    elif "Budget harus" not in " ".join(ambiguities):
+        word_money = re.search(
+            r"\b(satu|se|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh)\s*"
+            r"(?:setengah\s+)?(juta|jutaan|ratus\s+ribu)\b",
+            q,
+        )
+        if word_money:
+            base = {
+                "se": 1,
+                "satu": 1,
+                "dua": 2,
+                "tiga": 3,
+                "empat": 4,
+                "lima": 5,
+                "enam": 6,
+                "tujuh": 7,
+                "delapan": 8,
+                "sembilan": 9,
+                "sepuluh": 10,
+            }[word_money[1]]
+            mult = 100_000 if "ratus" in word_money[2] else 1_000_000
+            half = mult // 2 if "setengah" in word_money[0] else 0
+            fields["budgetAmountIdr"] = base * mult + half
 
     if "mobil" in q:
         fields["transportMode"] = "driving"
@@ -333,23 +367,37 @@ def parse_brief(text: str):
                     {"period": period, "categories": cats}
                 )
 
-    missing = [
-        k
-        for k in [
-            "destinationName",
-            "days",
-            "startDate",
-            "interests",
-            "adults",
-            "companionId",
-            "budgetAmountIdr",
-            "objective",
+    def _missing_keys():
+        return [
+            k
+            for k in [
+                "destinationName",
+                "days",
+                "startDate",
+                "interests",
+                "adults",
+                "companionId",
+                "budgetAmountIdr",
+                "objective",
+            ]
+            if k not in fields or (k == "interests" and not fields["interests"])
         ]
-        if k not in fields or (k == "interests" and not fields["interests"])
-    ]
+
+    missing = _missing_keys()
+    parser_source = "deterministic-id-v3"
+    if missing and (groq_api_key or gemini_api_key):
+        nlu_data = extract_nlu_slots(
+            text,
+            groq_api_key=groq_api_key,
+            gemini_api_key=gemini_api_key,
+            http_post=http_post,
+        )
+        if merge_nlu_into_draft(fields, ambiguities, nlu_data):
+            missing = _missing_keys()
+            parser_source = "deterministic-id-v3+nlu"
     return {
         "draft": fields,
         "missingFields": missing,
         "ambiguities": ambiguities,
-        "parserSource": "deterministic-id-v3",
+        "parserSource": parser_source,
     }

@@ -4,6 +4,11 @@ from datetime import datetime, timedelta, timezone
 from math import radians, sin, cos, sqrt, atan2, ceil
 import re
 from uuid import uuid4
+from app.domain.routing import (
+    ORS_SOURCE_REF,
+    build_request_road_matrix,
+    get_cached_leg,
+)
 from app.models.contracts import (
     Itinerary,
     ScheduledStop,
@@ -67,7 +72,27 @@ def scope(c, destination_id="yogyakarta"):
     return distance <= 30000
 
 
-def travel(a, b, from_id, to_id):
+def travel(a, b, from_id, to_id, road_matrix=None):
+    key = ((round(a.lat, 5), round(a.lng, 5)), (round(b.lat, 5), round(b.lng, 5)))
+    if road_matrix and key in road_matrix:
+        meters, duration_min, checked_at = road_matrix[key]
+        if meters == 0:
+            duration_min = 0
+        return TravelLeg(
+            fromId=from_id,
+            toId=to_id,
+            mode="driving",
+            distanceMeters=meters,
+            estimatedDurationMin=duration_min,
+            schedulingBufferMin=5 if meters else 0,
+            source="provider",
+            evidence=Evidence(
+                sourceType="provider",
+                sourceRef=ORS_SOURCE_REF,
+                checkedAt=checked_at,
+                status="checked",
+            ),
+        )
     la1, la2 = radians(a.lat), radians(b.lat)
     dl = radians(b.lat - a.lat)
     dn = radians(b.lng - a.lng)
@@ -165,6 +190,7 @@ def schedule(
     disruption=None,
     locks=None,
     catalog=None,
+    road_matrix=None,
 ):
     frozen = frozen or {}
     locks = locks or {}
@@ -254,7 +280,7 @@ def schedule(
                 raise Conflict("Penutupan dilaporkan: " + p.name)
             if p.kind == "food" and food_stops >= 2:
                 raise Conflict("Maksimal makan siang dan makan malam per hari")
-            leg = travel(pos, p.coordinates, last, p.id)
+            leg = travel(pos, p.coordinates, last, p.id, road_matrix=road_matrix)
             arrival = now + timedelta(
                 minutes=leg.estimatedDurationMin + leg.schedulingBufferMin
             )
@@ -343,7 +369,7 @@ def schedule(
             now = stop.departureAt
             pos = p.coordinates
             last = pid
-        final = travel(pos, end, last, "end-" + str(i))
+        final = travel(pos, end, last, "end-" + str(i), road_matrix=road_matrix)
         if (
             now
             + timedelta(minutes=final.estimatedDurationMin + final.schedulingBufferMin)
@@ -394,15 +420,25 @@ def schedule(
                 "Mode Hemat hanya membandingkan biaya yang diketahui atau estimasi pengguna; "
                 "tempat dengan harga belum diketahui belum dapat dipastikan paling murah"
             )
-    uncertainties.append(
-        "Jarak garis lurus dan waktu driving heuristic, bukan rute jalan atau lalu lintas aktual"
-    )
+    used = {s.placeId for s in all_stops} | ({lodging.id} if lodging else set())
+    legs = [s.incomingLeg for s in all_stops] + [d["finalLeg"] for d in days]
+    non_zero_legs = [leg for leg in legs if leg and leg.distanceMeters > 0]
+    if non_zero_legs and all(leg.source == "provider" for leg in non_zero_legs):
+        uncertainties.append(
+            "Jarak dan estimasi waktu tempuh mobil dihitung dengan jaringan jalan OpenRouteService (tanpa data kemacetan real-time)"
+        )
+    elif any(leg.source == "provider" for leg in non_zero_legs):
+        uncertainties.append(
+            "Sebagian rute memakai jaringan jalan OpenRouteService dan sebagian memakai estimasi garis lurus; bukan kondisi lalu lintas aktual"
+        )
+    else:
+        uncertainties.append(
+            "Jarak garis lurus dan waktu driving heuristic, bukan rute jalan atau lalu lintas aktual"
+        )
     if lodging:
         uncertainties.append(
             "Ketersediaan kamar dan ketentuan check-in hotel harus dikonfirmasi; tanpa booking"
         )
-    used = {s.placeId for s in all_stops} | ({lodging.id} if lodging else set())
-    legs = [s.incomingLeg for s in all_stops] + [d["finalLeg"] for d in days]
     return dict(
         schemaVersion=1,
         id=previous.id if previous else str(uuid4()),
@@ -429,7 +465,43 @@ def schedule(
     )
 
 
-def validate_schedule(itinerary, repo):
+def _leg_matches(actual_leg, a, b, from_id, to_id, road_matrix=None):
+    expected = travel(a, b, from_id, to_id, road_matrix=road_matrix)
+    if expected.source == "provider":
+        return actual_leg == expected
+    if actual_leg.source == "haversine":
+        return actual_leg == expected
+    if actual_leg.source == "provider":
+        if (
+            actual_leg.fromId != from_id
+            or actual_leg.toId != to_id
+            or actual_leg.mode != "driving"
+            or actual_leg.evidence.status != "checked"
+        ):
+            return False
+        cached = get_cached_leg(a, b)
+        if cached is not None:
+            meters, dur_min, _ = cached
+            return (
+                actual_leg.distanceMeters == meters
+                and actual_leg.estimatedDurationMin == dur_min
+                and actual_leg.schedulingBufferMin == (5 if meters else 0)
+            )
+        expected_buf = 5 if actual_leg.distanceMeters else 0
+        min_road_min = (
+            ceil(expected.distanceMeters / 100000 * 60)
+            if expected.distanceMeters
+            else 0
+        )
+        return (
+            actual_leg.schedulingBufferMin == expected_buf
+            and actual_leg.distanceMeters >= int(expected.distanceMeters * 0.9)
+            and actual_leg.estimatedDurationMin >= min_road_min
+        )
+    return False
+
+
+def validate_schedule(itinerary, repo, road_matrix=None):
     """Independent known-constraint pass; never trusts a client feasibility flag."""
     errors = []
     seen = set()
@@ -479,8 +551,14 @@ def validate_schedule(itinerary, repo):
             if not p or not scope(p.coordinates, req.destinationId):
                 errors.append("PLACE_UNAVAILABLE")
                 continue
-            expected_leg = travel(pos, p.coordinates, last, p.id)
-            if stop.incomingLeg != expected_leg:
+            if not _leg_matches(
+                stop.incomingLeg,
+                pos,
+                p.coordinates,
+                last,
+                p.id,
+                road_matrix=road_matrix,
+            ):
                 errors.append("TRAVEL_LEG")
             if stop.placeId in req.excludedPlaceIds:
                 errors.append("EXCLUDED_PLACE")
@@ -519,7 +597,14 @@ def validate_schedule(itinerary, repo):
             cursor = progress.notBefore
             pos = progress.location
             last = "current-location"
-        if day.finalLeg != travel(pos, expected_end, last, "end-" + str(i)):
+        if not day.finalLeg or not _leg_matches(
+            day.finalLeg,
+            pos,
+            expected_end,
+            last,
+            "end-" + str(i),
+            road_matrix=road_matrix,
+        ):
             errors.append("FINAL_LEG")
         end = (
             cursor
@@ -655,7 +740,16 @@ def _interleave_by_category(candidates, interests):
     return ordered
 
 
-def generate(req, repo, previous=None, disruption=None, selection=None, locks=None):
+def generate(
+    req,
+    repo,
+    previous=None,
+    disruption=None,
+    selection=None,
+    locks=None,
+    ors_api_key="",
+    road_matrix=None,
+):
     frozen = {}
     orders = [[] for _ in range(req.days)]
     locks = locks or {}
@@ -673,12 +767,6 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
     )
     catalog_places = repo.list_places(req.destinationId)
     catalog = {p.id: p for p in catalog_places}
-    try:
-        result = schedule(
-            req, repo, orders, frozen, previous, disruption, locks, catalog
-        )
-    except Conflict as exc:
-        return None, [str(exc)]
     if disruption and disruption.disruption.type == "edit":
         if not selection:
             return None, ["Pilih setidaknya satu aktivitas untuk itinerary."]
@@ -686,27 +774,43 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
         for pid in selection or []:
             if pid not in frozen_ids:
                 orders[mapping.get(pid, 0)].append(pid)
+        if road_matrix is None and ors_api_key:
+            selected_places = [
+                catalog[pid] for pid in (selection or []) if pid in catalog
+            ]
+            road_matrix = build_request_road_matrix(
+                req, catalog, selected_places, ors_api_key
+            )
         try:
             result = schedule(
-                req, repo, orders, frozen, previous, disruption, locks, catalog
+                req,
+                repo,
+                orders,
+                frozen,
+                previous,
+                disruption,
+                locks,
+                catalog,
+                road_matrix=road_matrix,
             )
             itinerary = Itinerary.model_validate(result)
-            errors = validate_schedule(itinerary, repo)
+            errors = validate_schedule(itinerary, repo, road_matrix=road_matrix)
             return (None, errors) if errors else (itinerary, [])
         except Conflict as exc:
             return None, [str(exc)]
     effective_interests = set(req.interests)
     if "staycation" in effective_interests:
         effective_interests |= {"staycation", "nature", "food", "beach", "culture"}
-    candidates = catalog_places
-    candidates = [
+    base_candidates = [
         p
-        for p in candidates
+        for p in catalog_places
         if p.kind != "lodging"
         and not _is_generic_osm_junk(p)
         and scope(p.coordinates, req.destinationId)
         and p.id not in req.excludedPlaceIds
-        and bool(set(p.categories) & effective_interests)
+    ]
+    candidates = [
+        p for p in base_candidates if bool(set(p.categories) & effective_interests)
     ]
 
     def score(p):
@@ -744,19 +848,57 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
             p.id,
         )
 
-    invalid_prices = []
-    valid_candidates = []
-    for p in candidates:
-        try:
-            visit_price(p, req)
-            valid_candidates.append(p)
-        except Conflict as exc:
-            if p.id in required:
-                return None, [str(exc)]
-            invalid_prices.append(str(exc))
-    candidates = sorted(valid_candidates, key=score)
+    def prepare_batch(raw_list):
+        invalid = []
+        valid = []
+        for p in raw_list:
+            try:
+                visit_price(p, req)
+                valid.append(p)
+            except Conflict as exc:
+                if p.id in required:
+                    return None, [], [str(exc)]
+                invalid.append(str(exc))
+        ranked = sorted(valid, key=score)
+        if selection is None:
+            ranked = _interleave_by_category(ranked, effective_interests)
+        return ranked, invalid, None
+
+    candidates, invalid_prices, mandatory_err = prepare_batch(candidates)
+    if mandatory_err:
+        return None, mandatory_err
+
+    fallback_candidates = []
+    fallback_invalid = []
     if selection is None:
-        candidates = _interleave_by_category(candidates, effective_interests)
+        primary_ids = {p.id for p in candidates}
+        fallback_raw = [p for p in base_candidates if p.id not in primary_ids]
+        fallback_candidates, fallback_invalid, _ = prepare_batch(fallback_raw)
+
+    if road_matrix is None and ors_api_key:
+        if selection is not None:
+            matrix_pool = [catalog[pid] for pid in selection if pid in catalog]
+        elif candidates:
+            matrix_pool = candidates[:18]
+        else:
+            matrix_pool = fallback_candidates[:18]
+        road_matrix = build_request_road_matrix(req, catalog, matrix_pool, ors_api_key)
+
+    try:
+        result = schedule(
+            req,
+            repo,
+            orders,
+            frozen,
+            previous,
+            disruption,
+            locks,
+            catalog,
+            road_matrix=road_matrix,
+        )
+    except Conflict as exc:
+        return None, [str(exc)]
+
     pending = [catalog.get(x) for x in required if x not in frozen_ids]
     if any(x is None for x in pending):
         return None, ["Mandatory place tidak ditemukan"]
@@ -777,90 +919,128 @@ def generate(req, repo, previous=None, disruption=None, selection=None, locks=No
     )
     used = set(frozen_ids)
     failures = list(invalid_prices)
-    for p in pending:
-        if not p:
-            continue
-        if p.id in used:
-            continue
-        best = None
-        reason = "Tidak ada penyisipan feasible"
-        for i in range(req.days):
-            if len(orders[i]) + len(frozen.get(i, [])) >= (
-                6 if req.objective in {"budget", "explore"} else 4
-            ):
+
+    def insert_batch(batch_items):
+        nonlocal orders, result
+        for p in batch_items:
+            if not p or p.id in used:
                 continue
-            for position in range(len(orders[i]) + 1):
-                trial = [list(x) for x in orders]
-                trial[i].insert(position, p.id)
-                try:
-                    value = schedule(
-                        req, repo, trial, frozen, previous, disruption, locks, catalog
-                    )
-                    # Fit period preference, then balance day density; distance is a soft objective.
-                    stop = next(
-                        s
-                        for d in value["days"]
-                        for s in d["stops"]
-                        if s.placeId == p.id
-                    )
-                    period = (
-                        "morning"
-                        if stop.arrivalAt.hour < 12
-                        else "afternoon"
-                        if stop.arrivalAt.hour < 17
-                        else "evening"
-                    )
-                    fit = sum(
-                        bool(set(pref.categories) & set(p.categories))
-                        for pref in req.periodPreferences
-                        if pref.period == period
-                    )
-                    travel_minutes = value["totals"]["travelMin"]
-                    cost = value["totals"]["knownCostIdr"]
-                    if req.objective == "travel_time":
-                        metric = (-fit, travel_minutes, len(orders[i]), i, position)
-                    elif req.objective == "budget":
-                        metric = (
-                            -fit,
-                            cost,
-                            len(orders[i]),
-                            travel_minutes,
-                            i,
-                            position,
+            best = None
+            reason = "Tidak ada penyisipan feasible"
+            for i in range(req.days):
+                if len(orders[i]) + len(frozen.get(i, [])) >= (
+                    6 if req.objective in {"budget", "explore"} else 4
+                ):
+                    continue
+                for position in range(len(orders[i]) + 1):
+                    trial = [list(x) for x in orders]
+                    trial[i].insert(position, p.id)
+                    try:
+                        value = schedule(
+                            req,
+                            repo,
+                            trial,
+                            frozen,
+                            previous,
+                            disruption,
+                            locks,
+                            catalog,
+                            road_matrix=road_matrix,
                         )
-                    else:
-                        metric = (
-                            -fit,
-                            len(orders[i]),
-                            travel_minutes + cost / 10000,
-                            i,
-                            position,
+                        # Fit period preference, then balance day density; distance is a soft objective.
+                        stop = next(
+                            s
+                            for d in value["days"]
+                            for s in d["stops"]
+                            if s.placeId == p.id
                         )
-                    if best is None or metric < best[0]:
-                        best = (metric, trial, value)
-                except Conflict as exc:
-                    reason = str(exc)
-        if best:
-            _, orders, result = best
-            used.add(p.id)
-        elif p.id in required:
-            return None, [reason]
-        else:
-            failures.append(p.name + ": " + reason)
+                        period = (
+                            "morning"
+                            if stop.arrivalAt.hour < 12
+                            else "afternoon"
+                            if stop.arrivalAt.hour < 17
+                            else "evening"
+                        )
+                        fit = sum(
+                            bool(set(pref.categories) & set(p.categories))
+                            for pref in req.periodPreferences
+                            if pref.period == period
+                        )
+                        travel_minutes = value["totals"]["travelMin"]
+                        cost = value["totals"]["knownCostIdr"]
+                        if req.objective == "travel_time":
+                            metric = (-fit, travel_minutes, len(orders[i]), i, position)
+                        elif req.objective == "budget":
+                            metric = (
+                                -fit,
+                                cost,
+                                len(orders[i]),
+                                travel_minutes,
+                                i,
+                                position,
+                            )
+                        else:
+                            metric = (
+                                -fit,
+                                len(orders[i]),
+                                travel_minutes + cost / 10000,
+                                i,
+                                position,
+                            )
+                        if best is None or metric < best[0]:
+                            best = (metric, trial, value)
+                    except Conflict as exc:
+                        reason = str(exc)
+            if best:
+                _, orders, result = best
+                used.add(p.id)
+            elif p.id in required:
+                return [reason]
+            else:
+                failures.append(p.name + ": " + reason)
+        return None
+
+    req_err = insert_batch(pending)
+    if req_err:
+        return None, req_err
+
+    category_fallback_used = False
+    if (
+        selection is None
+        and not any(d["stops"] for d in result["days"])
+        and fallback_candidates
+    ):
+        insert_batch(
+            [
+                p
+                for p in fallback_candidates
+                if p.id not in required and p.id not in frozen_ids
+            ]
+        )
+        if any(d["stops"] for d in result["days"]):
+            category_fallback_used = True
+            invalid_prices += fallback_invalid
+
     if not any(d["stops"] for d in result["days"]):
         return None, [
             "Tidak ada kandidat sesuai data dan constraint. " + "; ".join(failures[:3])
         ]
     # Retain actionable catalog price errors; scheduling rejections are internal diagnostics.
     result["uncertainties"] += invalid_prices[:1]
+    if category_fallback_used:
+        result["uncertainties"].append(
+            f"Kategori pilihan ({', '.join(req.interests)}) belum tersedia atau tidak muat di katalog saat ini; "
+            "menampilkan alternatif tervalidasi terdekat"
+        )
+    result["uncertainties"] = list(dict.fromkeys(result["uncertainties"]))
     itinerary = Itinerary.model_validate(result)
-    errors = validate_schedule(itinerary, repo)
+    errors = validate_schedule(itinerary, repo, road_matrix=road_matrix)
     if errors:
         return None, errors
     return itinerary, []
 
 
-def replan(payload, repo):
+def replan(payload, repo, ors_api_key="", road_matrix=None):
     original = payload.itinerary
     change = payload.disruption
     req = original.request.model_copy(deep=True)
@@ -928,7 +1108,16 @@ def replan(payload, repo):
     revised = None
     errors = []
     if not reason:
-        revised, errors = generate(req, repo, original, payload, selection, locks)
+        revised, errors = generate(
+            req,
+            repo,
+            original,
+            payload,
+            selection,
+            locks,
+            ors_api_key=ors_api_key,
+            road_matrix=road_matrix,
+        )
     if reason:
         errors = [reason]
     violations = [

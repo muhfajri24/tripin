@@ -487,3 +487,99 @@ def test_malformed_money_needs_review_not_server_error(text):
 def test_periods_do_not_leak_into_each_other():
     result = parse_brief("pagi kuliner siang budaya sore santai")
     assert result["draft"]["periodPreferences"][0]["categories"] == ["food"]
+
+
+def test_category_fallback_schedules_validated_alternatives():
+    repo = Repo()
+    req = request()
+    req.interests = ["craft"]
+    itinerary, errors = generate(req, repo)
+    assert itinerary is not None and not errors
+    assert any(d.stops for d in itinerary.days)
+    assert not validate_schedule(itinerary, repo)
+    assert any("Kategori pilihan (craft)" in note for note in itinerary.uncertainties)
+
+
+def test_ors_road_matrix_integration_and_forged_provider_rejection():
+    from app.domain.routing import build_request_road_matrix, clear_road_cache
+
+    clear_road_cache()
+    repo = Repo()
+    req = request()
+
+    def fake_post(url, headers, payload, timeout=6):
+        n = len(payload["locations"])
+        return {
+            "distances": [[0 if i == j else 2400 for j in range(n)] for i in range(n)],
+            "durations": [[0 if i == j else 420 for j in range(n)] for i in range(n)],
+        }
+
+    places_by_id = {p.id: p for p in repo.items}
+    matrix = build_request_road_matrix(
+        req,
+        places_by_id,
+        [p for p in repo.items if p.kind != "lodging"],
+        api_key="test-ors-key",
+        http_post=fake_post,
+    )
+    itinerary, errors = generate(req, repo, road_matrix=matrix)
+    assert itinerary is not None and not errors
+    first_leg = itinerary.days[0].stops[0].incomingLeg
+    assert first_leg.source == "provider"
+    assert first_leg.distanceMeters == 2400
+    assert first_leg.estimatedDurationMin == 7
+    assert first_leg.evidence.status == "checked"
+    assert not validate_schedule(itinerary, repo, road_matrix=matrix)
+    assert any("OpenRouteService" in note for note in itinerary.uncertainties)
+
+    # Forged zero-duration / zero-distance provider leg must still fail offline validator
+    clear_road_cache()
+    tampered = itinerary.model_copy(deep=True)
+    tampered.days[0].stops[0].incomingLeg.distanceMeters = 50
+    tampered.days[0].stops[0].incomingLeg.estimatedDurationMin = 0
+    assert "TRAVEL_LEG" in validate_schedule(tampered, repo)
+
+
+def test_long_indonesian_sentence_word_numbers_and_nlu_fallback():
+    long_brief = (
+        "aku pengen liburan ke Malang selama 4 hari berlima bareng sahabat "
+        "dengan budget dua setengah juta buat healing dan kulineran santai"
+    )
+    det = parse_brief(long_brief)
+    assert det["draft"]["destinationName"] == "Malang"
+    assert det["draft"]["days"] == 4
+    assert det["draft"]["adults"] == 5
+    assert det["draft"]["companionId"] == "friends"
+    assert det["draft"]["budgetAmountIdr"] == 2_500_000
+    assert det["draft"]["interests"] == ["food", "staycation"]
+    assert det["parserSource"] == "deterministic-id-v3"
+
+    # When deterministic parser misses an informal objective or date, NLU supplements
+    # ONLY missing fields without overriding already deterministic slots.
+    def fake_nlu(url, headers, payload, timeout=6):
+        return {
+            "choices": [
+                {
+                    "message": {
+                        "content": json.dumps(
+                            {
+                                "destinationName": "Yogyakarta",
+                                "days": 9,
+                                "objective": "budget",
+                                "startDate": "2026-12-20",
+                                "interests": ["culture"],
+                            }
+                        )
+                    }
+                }
+            ]
+        }
+
+    hybrid = parse_brief(long_brief, groq_api_key="test-groq-key", http_post=fake_nlu)
+    assert hybrid["parserSource"] == "deterministic-id-v3+nlu"
+    assert hybrid["draft"]["destinationName"] == "Malang"
+    assert hybrid["draft"]["days"] == 4
+    assert hybrid["draft"]["objective"] == "budget"
+    assert hybrid["draft"]["startDate"] == "2026-12-20"
+    assert hybrid["draft"]["endDate"] == "2026-12-23"
+    assert hybrid["draft"]["interests"] == ["food", "staycation"]

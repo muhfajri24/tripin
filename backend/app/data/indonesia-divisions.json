@@ -1,0 +1,6744 @@
+{
+  "source": "Overture Maps Foundation Divisions (2026-11-18.0, CDLA-Permissive-2.0)",
+  "updatedAt": "2026-12-01T12:46:53.370226+00:00",
+  "count": 541,
+  "divisions": [
+    {
+      "id": "1cdbca94-c646-47bf-b9a1-b8818d60896a",
+      "name": "Aceh Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-444225_9619298",
+      "center": {
+        "lat": 4.44225,
+        "lng": 96.19298
+      }
+    },
+    {
+      "id": "39a14498-05bc-49da-a6e2-6fb775e44e46",
+      "name": "Aceh Barat Daya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-383359_9685161",
+      "center": {
+        "lat": 3.83359,
+        "lng": 96.85161
+      }
+    },
+    {
+      "id": "a0b2d1e1-0622-4573-b5d5-bd4de3798164",
+      "name": "Aceh Besar",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-535425_9549615",
+      "center": {
+        "lat": 5.35425,
+        "lng": 95.49615
+      }
+    },
+    {
+      "id": "351374f2-5aeb-4df2-961d-f4aab5e2bcf2",
+      "name": "Aceh Jaya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-481148_9570020",
+      "center": {
+        "lat": 4.81148,
+        "lng": 95.7002
+      }
+    },
+    {
+      "id": "6949e492-d9a0-45b2-a300-991177e6c783",
+      "name": "Aceh Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-306798_9746877",
+      "center": {
+        "lat": 3.06798,
+        "lng": 97.46877
+      }
+    },
+    {
+      "id": "010491cc-797e-419d-924e-9150b1863412",
+      "name": "Aceh Singkil",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-237588_9792442",
+      "center": {
+        "lat": 2.37588,
+        "lng": 97.92442
+      }
+    },
+    {
+      "id": "42731df8-8b1f-4643-aa78-2dc440edd68b",
+      "name": "Aceh Tamiang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-421226_9791467",
+      "center": {
+        "lat": 4.21226,
+        "lng": 97.91467
+      }
+    },
+    {
+      "id": "a6fb7db8-6b13-4f55-a28e-1a0de30c4314",
+      "name": "Aceh Tengah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-456427_9696190",
+      "center": {
+        "lat": 4.56427,
+        "lng": 96.9619
+      }
+    },
+    {
+      "id": "96ad954e-0eda-4eb4-a4cf-4afadd2e711e",
+      "name": "Aceh Tenggara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-333892_9774557",
+      "center": {
+        "lat": 3.33892,
+        "lng": 97.74557
+      }
+    },
+    {
+      "id": "1fba5eb0-cd4f-46fe-be32-9508278df34f",
+      "name": "Aceh Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-470166_9764503",
+      "center": {
+        "lat": 4.70166,
+        "lng": 97.64503
+      }
+    },
+    {
+      "id": "e6d483a0-e189-44a9-b854-439c33a8f2d2",
+      "name": "Aceh Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-499119_9715873",
+      "center": {
+        "lat": 4.99119,
+        "lng": 97.15873
+      }
+    },
+    {
+      "id": "3edf9fa5-55f2-4ebb-ba89-f199640fc80a",
+      "name": "Agam",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--25472_10017004",
+      "center": {
+        "lat": -0.25472,
+        "lng": 100.17004
+      }
+    },
+    {
+      "id": "58519615-8a56-4bb8-a68d-5357a95bcbf0",
+      "name": "Alor",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--829114_12477771",
+      "center": {
+        "lat": -8.29114,
+        "lng": 124.77771
+      }
+    },
+    {
+      "id": "5f77f150-56b4-49ac-abad-05c03657a128",
+      "name": "Ambon",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku",
+      "destinationId": "osm--368382_12824361",
+      "center": {
+        "lat": -3.68382,
+        "lng": 128.24361
+      }
+    },
+    {
+      "id": "d70b41a8-ab1f-486d-a55f-35eb9c9d429f",
+      "name": "Asahan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-285180_9962331",
+      "center": {
+        "lat": 2.8518,
+        "lng": 99.62331
+      }
+    },
+    {
+      "id": "8963253e-5edc-40cc-aad8-83e2d3dfdd1e",
+      "name": "Asmat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Selatan",
+      "destinationId": "osm--553145_13878970",
+      "center": {
+        "lat": -5.53145,
+        "lng": 138.7897
+      }
+    },
+    {
+      "id": "ce8458b6-22b1-4020-a7f0-2ee6085db523",
+      "name": "Badung",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bali",
+      "destinationId": "osm--854433_11519843",
+      "center": {
+        "lat": -8.54433,
+        "lng": 115.19843
+      }
+    },
+    {
+      "id": "8cc9ebcc-1918-434d-8087-9e21bcd75b41",
+      "name": "Balangan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--228790_11562055",
+      "center": {
+        "lat": -2.2879,
+        "lng": 115.62055
+      }
+    },
+    {
+      "id": "c8489314-6d8f-4752-b865-0f1603bbdc92",
+      "name": "Balikpapan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Timur",
+      "destinationId": "osm--123987_11685934",
+      "center": {
+        "lat": -1.23987,
+        "lng": 116.85934
+      }
+    },
+    {
+      "id": "fb536aba-28a9-42c9-98e8-6ae359d1d77d",
+      "name": "Banda Aceh",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-555285_9531930",
+      "center": {
+        "lat": 5.55285,
+        "lng": 95.3193
+      }
+    },
+    {
+      "id": "77b0d904-3280-43be-bd8d-32c43bd9003c",
+      "name": "Bandar Lampung",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--542939_10526261",
+      "center": {
+        "lat": -5.42939,
+        "lng": 105.26261
+      }
+    },
+    {
+      "id": "8d757789-120d-45a1-87d8-039bee2b6157",
+      "name": "Bandung Barat",
+      "aliases": [
+        "West Bandung"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--689775_10741242",
+      "center": {
+        "lat": -6.89775,
+        "lng": 107.41242
+      }
+    },
+    {
+      "id": "7ddfff74-e3b9-48da-8f30-8096c75abcda",
+      "name": "Banggai",
+      "aliases": [
+        "Banggai Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm--92105_12269750",
+      "center": {
+        "lat": -0.92105,
+        "lng": 122.6975
+      }
+    },
+    {
+      "id": "c36ce916-2e2c-4163-8263-417704289b26",
+      "name": "Banggai Kepulauan",
+      "aliases": [
+        "Banggai Islands Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm--135185_12318086",
+      "center": {
+        "lat": -1.35185,
+        "lng": 123.18086
+      }
+    },
+    {
+      "id": "5c9ee361-7bf7-43b4-b10a-f061a2ca34c2",
+      "name": "Banggai Laut",
+      "aliases": [
+        "Banggai Laut Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm--184281_12310258",
+      "center": {
+        "lat": -1.84281,
+        "lng": 123.10258
+      }
+    },
+    {
+      "id": "1feb6fe9-bd07-490b-8535-c02a2a586257",
+      "name": "Bangka",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Bangka Belitung",
+      "destinationId": "osm--192509_10593652",
+      "center": {
+        "lat": -1.92509,
+        "lng": 105.93652
+      }
+    },
+    {
+      "id": "6793e2a8-f823-4935-94ee-8669dfce3ca3",
+      "name": "Bangka Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Bangka Belitung",
+      "destinationId": "osm--184124_10555186",
+      "center": {
+        "lat": -1.84124,
+        "lng": 105.55186
+      }
+    },
+    {
+      "id": "62472bda-efa0-440e-8f87-20e8fa00a954",
+      "name": "Bangka Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Bangka Belitung",
+      "destinationId": "osm--277690_10629395",
+      "center": {
+        "lat": -2.7769,
+        "lng": 106.29395
+      }
+    },
+    {
+      "id": "7c15d1da-b2b6-43a4-80b2-531b68ab05a6",
+      "name": "Bangka Tengah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Bangka Belitung",
+      "destinationId": "osm--243052_10610015",
+      "center": {
+        "lat": -2.43052,
+        "lng": 106.10015
+      }
+    },
+    {
+      "id": "82501026-b2bb-427c-905d-7daa2bf18e75",
+      "name": "Bangkalan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--704636_11289619",
+      "center": {
+        "lat": -7.04636,
+        "lng": 112.89619
+      }
+    },
+    {
+      "id": "fcafc9ac-06d1-4b7c-8b62-ceef7eed0994",
+      "name": "Bangli",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bali",
+      "destinationId": "osm--833357_11536805",
+      "center": {
+        "lat": -8.33357,
+        "lng": 115.36805
+      }
+    },
+    {
+      "id": "89aaf403-b7c4-4e37-93fc-86a8a1f1e5bd",
+      "name": "Banjar",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--736956_10854153",
+      "center": {
+        "lat": -7.36956,
+        "lng": 108.54153
+      }
+    },
+    {
+      "id": "03604167-1dad-4b3d-83e0-91e651e22d92",
+      "name": "Banjarbaru",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--344305_11483084",
+      "center": {
+        "lat": -3.44305,
+        "lng": 114.83084
+      }
+    },
+    {
+      "id": "e31d8f62-76e2-4e84-9496-6d2fabdf0a72",
+      "name": "Banjarmasin",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--331875_11459259",
+      "center": {
+        "lat": -3.31875,
+        "lng": 114.59259
+      }
+    },
+    {
+      "id": "1c4d3e2a-4367-4aa5-8932-f48c76d7af0d",
+      "name": "Banjarnegara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--735587_10966008",
+      "center": {
+        "lat": -7.35587,
+        "lng": 109.66008
+      }
+    },
+    {
+      "id": "859e2af9-4cb5-45c1-8793-a4306f023686",
+      "name": "Bantaeng",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--547094_11998717",
+      "center": {
+        "lat": -5.47094,
+        "lng": 119.98717
+      }
+    },
+    {
+      "id": "22a5cc34-53e4-43fb-a55d-a12c5fed2d05",
+      "name": "Bantul",
+      "aliases": [
+        "Bantul Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Daerah Istimewa Yogyakarta",
+      "destinationId": "osm--789825_11038556",
+      "center": {
+        "lat": -7.89825,
+        "lng": 110.38556
+      }
+    },
+    {
+      "id": "879d0f26-e7fc-4e9d-8d5a-52b08a1422ff",
+      "name": "Banyuasin",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--239389_10475480",
+      "center": {
+        "lat": -2.39389,
+        "lng": 104.7548
+      }
+    },
+    {
+      "id": "9ebfc904-be4c-4630-9808-6f6ee8cea845",
+      "name": "Banyumas",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--745507_10911675",
+      "center": {
+        "lat": -7.45507,
+        "lng": 109.11675
+      }
+    },
+    {
+      "id": "a2a04e25-d9a2-4ae4-bdcb-f8212410c657",
+      "name": "Banyuwangi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--833257_11414159",
+      "center": {
+        "lat": -8.33257,
+        "lng": 114.14159
+      }
+    },
+    {
+      "id": "814991f1-8d7b-43fb-bd4c-428d39eab0b6",
+      "name": "Barito Kuala",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--301930_11467793",
+      "center": {
+        "lat": -3.0193,
+        "lng": 114.67793
+      }
+    },
+    {
+      "id": "3b319455-83b9-4cb3-9362-a3f82c45d1ad",
+      "name": "Barito Selatan",
+      "aliases": [
+        "South Barito"
+      ],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--192288_11478889",
+      "center": {
+        "lat": -1.92288,
+        "lng": 114.78889
+      }
+    },
+    {
+      "id": "27d53799-d1dc-4fe1-b3ff-986d4ffc304b",
+      "name": "Barito Timur",
+      "aliases": [
+        "East Barito"
+      ],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--198191_11518038",
+      "center": {
+        "lat": -1.98191,
+        "lng": 115.18038
+      }
+    },
+    {
+      "id": "773aa64e-f187-4c10-a100-c08c296e07cc",
+      "name": "Barito Utara",
+      "aliases": [
+        "North Barito"
+      ],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--75421_11504515",
+      "center": {
+        "lat": -0.75421,
+        "lng": 115.04515
+      }
+    },
+    {
+      "id": "be340444-ba90-4379-8f09-d42d83533243",
+      "name": "Barru",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--443373_11967783",
+      "center": {
+        "lat": -4.43373,
+        "lng": 119.67783
+      }
+    },
+    {
+      "id": "a97b75d6-b169-4455-81db-263ad75fcbfd",
+      "name": "Batam",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Riau",
+      "destinationId": "osm-110308_10403838",
+      "center": {
+        "lat": 1.10308,
+        "lng": 104.03838
+      }
+    },
+    {
+      "id": "a09907ba-de52-4c25-bae2-004020faf586",
+      "name": "Batang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--703235_10986796",
+      "center": {
+        "lat": -7.03235,
+        "lng": 109.86796
+      }
+    },
+    {
+      "id": "7b466fe3-35fc-4353-ac99-86cecf7daac3",
+      "name": "Batang Hari",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jambi",
+      "destinationId": "osm--185910_10300527",
+      "center": {
+        "lat": -1.8591,
+        "lng": 103.00527
+      }
+    },
+    {
+      "id": "2f9beab0-89d9-4f31-8dfd-d049b7d4a5d6",
+      "name": "Batu Bara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-322406_9950359",
+      "center": {
+        "lat": 3.22406,
+        "lng": 99.50359
+      }
+    },
+    {
+      "id": "5ea54d81-e085-48b5-9ad8-66fa2e2ab02b",
+      "name": "Baubau",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--546203_12260576",
+      "center": {
+        "lat": -5.46203,
+        "lng": 122.60576
+      }
+    },
+    {
+      "id": "f092692b-ef8d-42b2-8998-611dc17ed880",
+      "name": "Bekasi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--623499_10699454",
+      "center": {
+        "lat": -6.23499,
+        "lng": 106.99454
+      }
+    },
+    {
+      "id": "68ca212c-8721-4137-a60e-ce7dfc7bbf8f",
+      "name": "Belitung",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Bangka Belitung",
+      "destinationId": "osm--288428_10766315",
+      "center": {
+        "lat": -2.88428,
+        "lng": 107.66315
+      }
+    },
+    {
+      "id": "a533641f-34bb-40a3-9a29-68931866129c",
+      "name": "Belitung Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Bangka Belitung",
+      "destinationId": "osm--291646_10800372",
+      "center": {
+        "lat": -2.91646,
+        "lng": 108.00372
+      }
+    },
+    {
+      "id": "b9d2c1ca-e6a9-4736-acac-4a8444176fb2",
+      "name": "Belu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--917597_12491636",
+      "center": {
+        "lat": -9.17597,
+        "lng": 124.91636
+      }
+    },
+    {
+      "id": "397a997e-7cd1-4879-8ebf-682849b19d5a",
+      "name": "Bener Meriah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-477388_9697800",
+      "center": {
+        "lat": 4.77388,
+        "lng": 96.978
+      }
+    },
+    {
+      "id": "56f5688c-38cb-404b-953c-7e861f6bac06",
+      "name": "Bengkalis",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Riau",
+      "destinationId": "osm-176972_10191245",
+      "center": {
+        "lat": 1.76972,
+        "lng": 101.91245
+      }
+    },
+    {
+      "id": "83080587-e4e5-431d-9160-a5511105a97d",
+      "name": "Bengkayang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm-101578_10970804",
+      "center": {
+        "lat": 1.01578,
+        "lng": 109.70804
+      }
+    },
+    {
+      "id": "23cca5b3-d057-4a88-952d-e54993bb6f53",
+      "name": "Bengkulu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bengkulu",
+      "destinationId": "osm--379229_10226237",
+      "center": {
+        "lat": -3.79229,
+        "lng": 102.26237
+      }
+    },
+    {
+      "id": "5ec337e1-3e1b-4567-a327-837d6f7a3be7",
+      "name": "Bengkulu Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bengkulu",
+      "destinationId": "osm--435899_10300204",
+      "center": {
+        "lat": -4.35899,
+        "lng": 103.00204
+      }
+    },
+    {
+      "id": "1984a219-2b3a-40ac-8707-4a2d8ff57109",
+      "name": "Bengkulu Tengah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bengkulu",
+      "destinationId": "osm--367123_10238756",
+      "center": {
+        "lat": -3.67123,
+        "lng": 102.38756
+      }
+    },
+    {
+      "id": "68caa676-afa6-4ec8-8ce0-2e32d2a47a22",
+      "name": "Bengkulu Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bengkulu",
+      "destinationId": "osm--318913_10185764",
+      "center": {
+        "lat": -3.18913,
+        "lng": 101.85764
+      }
+    },
+    {
+      "id": "113b2580-802a-4a87-b523-f6bdce07d073",
+      "name": "Berau",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Timur",
+      "destinationId": "osm-177675_11726918",
+      "center": {
+        "lat": 1.77675,
+        "lng": 117.26918
+      }
+    },
+    {
+      "id": "16ce9bf9-4e7b-4e7b-9469-eaec8a32f4da",
+      "name": "Biak Numfor",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua",
+      "destinationId": "osm--94260_13594141",
+      "center": {
+        "lat": -0.9426,
+        "lng": 135.94141
+      }
+    },
+    {
+      "id": "69b6ad22-19e3-4862-ae59-8877c9556b3e",
+      "name": "Bima",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Barat",
+      "destinationId": "osm--845341_11872768",
+      "center": {
+        "lat": -8.45341,
+        "lng": 118.72768
+      }
+    },
+    {
+      "id": "de8a3131-0f27-4d37-978a-8ae14f1fe9ef",
+      "name": "Bintan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Riau",
+      "destinationId": "osm-101966_10456982",
+      "center": {
+        "lat": 1.01966,
+        "lng": 104.56982
+      }
+    },
+    {
+      "id": "73e16404-db24-4e19-a401-c244827bfe66",
+      "name": "Bireuen",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-508274_9659212",
+      "center": {
+        "lat": 5.08274,
+        "lng": 96.59212
+      }
+    },
+    {
+      "id": "efca5175-4ee3-4959-9bcb-b04fc8a2329b",
+      "name": "Bitung",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-144344_12519408",
+      "center": {
+        "lat": 1.44344,
+        "lng": 125.19408
+      }
+    },
+    {
+      "id": "70d14080-05bf-441f-b383-389b26a95c90",
+      "name": "Blitar",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--809596_11216622",
+      "center": {
+        "lat": -8.09596,
+        "lng": 112.16622
+      }
+    },
+    {
+      "id": "d62125db-c135-4e97-bce0-2f9714618637",
+      "name": "Blora",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--711061_11142043",
+      "center": {
+        "lat": -7.11061,
+        "lng": 111.42043
+      }
+    },
+    {
+      "id": "338ea3f1-4fe5-4e60-8a98-45ac617d8336",
+      "name": "Boalemo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Gorontalo",
+      "destinationId": "osm-68762_12233568",
+      "center": {
+        "lat": 0.68762,
+        "lng": 122.33568
+      }
+    },
+    {
+      "id": "c35a727f-3597-47fb-921f-4f73f57b2dda",
+      "name": "Bogor",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--659636_10679733",
+      "center": {
+        "lat": -6.59636,
+        "lng": 106.79733
+      }
+    },
+    {
+      "id": "b9ca703f-e03a-442f-97c4-62e0d2296dda",
+      "name": "Bojonegoro",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--722787_11181461",
+      "center": {
+        "lat": -7.22787,
+        "lng": 111.81461
+      }
+    },
+    {
+      "id": "fe97dae2-cc41-469c-9d94-ea3a75c406c4",
+      "name": "Bolaang Mongondow",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-72077_12398703",
+      "center": {
+        "lat": 0.72077,
+        "lng": 123.98703
+      }
+    },
+    {
+      "id": "b966cca0-f9ae-4b7a-9f94-debd62d3ae0b",
+      "name": "Bolaang Mongondow Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-45334_12417963",
+      "center": {
+        "lat": 0.45334,
+        "lng": 124.17963
+      }
+    },
+    {
+      "id": "1d54a1ff-d095-4f11-a682-977231fea255",
+      "name": "Bolaang Mongondow Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-71157_12448952",
+      "center": {
+        "lat": 0.71157,
+        "lng": 124.48952
+      }
+    },
+    {
+      "id": "ab580277-616a-4e82-99cd-a460ae6e5549",
+      "name": "Bolaang Mongondow Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-75991_12348493",
+      "center": {
+        "lat": 0.75991,
+        "lng": 123.48493
+      }
+    },
+    {
+      "id": "67b5a042-4d67-4c0e-b86d-3ad87ee9d442",
+      "name": "Bombana",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--463926_12175722",
+      "center": {
+        "lat": -4.63926,
+        "lng": 121.75722
+      }
+    },
+    {
+      "id": "b768128a-fc3a-4ac3-a7dd-692a49304dfa",
+      "name": "Bondowoso",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--794513_11388206",
+      "center": {
+        "lat": -7.94513,
+        "lng": 113.88206
+      }
+    },
+    {
+      "id": "bb369f53-1ec6-4b63-9f72-ced9e1cfca91",
+      "name": "Bone",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--468010_12009468",
+      "center": {
+        "lat": -4.6801,
+        "lng": 120.09468
+      }
+    },
+    {
+      "id": "b63745b5-618e-4045-a4bc-1e989bd49653",
+      "name": "Bone Bolango",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Gorontalo",
+      "destinationId": "osm-55640_12330997",
+      "center": {
+        "lat": 0.5564,
+        "lng": 123.30997
+      }
+    },
+    {
+      "id": "0d80984d-2fbb-4f8d-b3ea-92aca350f568",
+      "name": "Bontang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Timur",
+      "destinationId": "osm-12365_11747170",
+      "center": {
+        "lat": 0.12365,
+        "lng": 117.4717
+      }
+    },
+    {
+      "id": "d8c06820-cbf6-4fcc-95ac-efbfe4202d2d",
+      "name": "Boven Digoel",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Selatan",
+      "destinationId": "osm--603917_14042992",
+      "center": {
+        "lat": -6.03917,
+        "lng": 140.42992
+      }
+    },
+    {
+      "id": "dba158f9-8d2a-4bfc-9c60-0df1a837a8cc",
+      "name": "Boyolali",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--738721_11070387",
+      "center": {
+        "lat": -7.38721,
+        "lng": 110.70387
+      }
+    },
+    {
+      "id": "6e4f199f-170d-4dac-977b-9d0e85b14226",
+      "name": "Brebes",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--705207_10888813",
+      "center": {
+        "lat": -7.05207,
+        "lng": 108.88813
+      }
+    },
+    {
+      "id": "e13c8550-fa43-42db-a456-e8a591bb52eb",
+      "name": "Bukittinggi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--30520_10036950",
+      "center": {
+        "lat": -0.3052,
+        "lng": 100.3695
+      }
+    },
+    {
+      "id": "88d992cb-9f84-4ab5-8314-75081f39a337",
+      "name": "Buleleng",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bali",
+      "destinationId": "osm--822214_11499491",
+      "center": {
+        "lat": -8.22214,
+        "lng": 114.99491
+      }
+    },
+    {
+      "id": "a55417d6-bdc9-4ee1-bb41-01ef49f0e0c9",
+      "name": "Bulukumba",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--545462_12024522",
+      "center": {
+        "lat": -5.45462,
+        "lng": 120.24522
+      }
+    },
+    {
+      "id": "0532a1e2-aa3e-41bb-9bc5-4414fcceed46",
+      "name": "Bulungan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Utara",
+      "destinationId": "osm-276203_11707434",
+      "center": {
+        "lat": 2.76203,
+        "lng": 117.07434
+      }
+    },
+    {
+      "id": "446b78db-a58a-42bc-9a5d-18da7c7dcdb8",
+      "name": "Bungo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jambi",
+      "destinationId": "osm--151611_10198475",
+      "center": {
+        "lat": -1.51611,
+        "lng": 101.98475
+      }
+    },
+    {
+      "id": "5d630b12-6bb3-4c35-a6a1-c7706a7fbce9",
+      "name": "Buol",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm-101237_12131206",
+      "center": {
+        "lat": 1.01237,
+        "lng": 121.31206
+      }
+    },
+    {
+      "id": "8a6a35e3-f2bd-44c2-94eb-fa0bb3255a17",
+      "name": "Buru",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku",
+      "destinationId": "osm--335391_12664893",
+      "center": {
+        "lat": -3.35391,
+        "lng": 126.64893
+      }
+    },
+    {
+      "id": "382ba7e3-9e82-4d2b-ba12-2acd78d02a26",
+      "name": "Buru Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku",
+      "destinationId": "osm--348668_12635016",
+      "center": {
+        "lat": -3.48668,
+        "lng": 126.35016
+      }
+    },
+    {
+      "id": "30629be8-05e3-4841-a13c-57ac69848c17",
+      "name": "Buton",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--535435_12295065",
+      "center": {
+        "lat": -5.35435,
+        "lng": 122.95065
+      }
+    },
+    {
+      "id": "9aedec9f-cd94-456c-8b8f-06e08040b03e",
+      "name": "Buton Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--559139_12270189",
+      "center": {
+        "lat": -5.59139,
+        "lng": 122.70189
+      }
+    },
+    {
+      "id": "fdd6b838-f15a-453b-a3f4-119435a3f68d",
+      "name": "Buton Tengah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--529181_12238828",
+      "center": {
+        "lat": -5.29181,
+        "lng": 122.38828
+      }
+    },
+    {
+      "id": "56e1d689-46ee-4954-8083-d5fed33390d3",
+      "name": "Buton Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--475650_12294892",
+      "center": {
+        "lat": -4.7565,
+        "lng": 122.94892
+      }
+    },
+    {
+      "id": "316298e6-b6ab-42a2-b0c5-685ff55f9e49",
+      "name": "Ciamis",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--731316_10840490",
+      "center": {
+        "lat": -7.31316,
+        "lng": 108.4049
+      }
+    },
+    {
+      "id": "7e9f23f1-b5c2-42d0-adf6-64353b03adc3",
+      "name": "Cianjur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--705399_10706924",
+      "center": {
+        "lat": -7.05399,
+        "lng": 107.06924
+      }
+    },
+    {
+      "id": "4e34cceb-7148-44d3-9c05-9cf959ed638f",
+      "name": "Cilacap",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--746167_10880462",
+      "center": {
+        "lat": -7.46167,
+        "lng": 108.80462
+      }
+    },
+    {
+      "id": "48f0d478-be68-4597-9d97-521557e31d34",
+      "name": "Cilegon",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Banten",
+      "destinationId": "osm--601739_10605376",
+      "center": {
+        "lat": -6.01739,
+        "lng": 106.05376
+      }
+    },
+    {
+      "id": "6ad3f51a-b0ad-4a34-a23d-0aa1842c9149",
+      "name": "Cimahi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--687315_10754230",
+      "center": {
+        "lat": -6.87315,
+        "lng": 107.5423
+      }
+    },
+    {
+      "id": "0d7f141a-9b81-4ad0-a7cc-a6a7454e1155",
+      "name": "Deiyai",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Tengah",
+      "destinationId": "osm--418794_13644532",
+      "center": {
+        "lat": -4.18794,
+        "lng": 136.44532
+      }
+    },
+    {
+      "id": "df63e5d3-d2dd-4073-9cd3-a065dd64c7e5",
+      "name": "Demak",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--692309_11062766",
+      "center": {
+        "lat": -6.92309,
+        "lng": 110.62766
+      }
+    },
+    {
+      "id": "56bd67c0-fe0d-42e2-9a74-9e6fbe7eab02",
+      "name": "Denpasar",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bali",
+      "destinationId": "osm--866538_11521761",
+      "center": {
+        "lat": -8.66538,
+        "lng": 115.21761
+      }
+    },
+    {
+      "id": "3bf426f4-28f8-4923-b42e-8c87a1629b86",
+      "name": "Depok",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--640719_10681584",
+      "center": {
+        "lat": -6.40719,
+        "lng": 106.81584
+      }
+    },
+    {
+      "id": "0b27e6d3-5d53-422f-91df-dfe855a7012c",
+      "name": "Dharmasraya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--125864_10157991",
+      "center": {
+        "lat": -1.25864,
+        "lng": 101.57991
+      }
+    },
+    {
+      "id": "f681546b-d501-43ff-a547-fc3511052fda",
+      "name": "Dogiyai",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Tengah",
+      "destinationId": "osm--400475_13571670",
+      "center": {
+        "lat": -4.00475,
+        "lng": 135.7167
+      }
+    },
+    {
+      "id": "343c35d8-87eb-47d9-b603-a8dd32e83c51",
+      "name": "Dompu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Barat",
+      "destinationId": "osm--851648_11833122",
+      "center": {
+        "lat": -8.51648,
+        "lng": 118.33122
+      }
+    },
+    {
+      "id": "e3670dd2-cd68-4d05-b997-3af2c6b18c92",
+      "name": "Donggala",
+      "aliases": [
+        "Donggala Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm--104782_11967584",
+      "center": {
+        "lat": -1.04782,
+        "lng": 119.67584
+      }
+    },
+    {
+      "id": "5549336d-7481-4c33-99d4-764f77ef3971",
+      "name": "Dumai",
+      "aliases": [
+        "Dumai City"
+      ],
+      "subtype": "county",
+      "regionName": "Riau",
+      "destinationId": "osm-166320_10144704",
+      "center": {
+        "lat": 1.6632,
+        "lng": 101.44704
+      }
+    },
+    {
+      "id": "de94995e-022e-4e8d-8107-4b663216df46",
+      "name": "Empat Lawang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--371548_10293248",
+      "center": {
+        "lat": -3.71548,
+        "lng": 102.93248
+      }
+    },
+    {
+      "id": "31d816f5-56ae-4684-90ab-139cb38c448c",
+      "name": "Ende",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--867287_12169292",
+      "center": {
+        "lat": -8.67287,
+        "lng": 121.69292
+      }
+    },
+    {
+      "id": "cb305ef4-09eb-45b5-a3c2-7c62f5451f82",
+      "name": "Enrekang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--348801_11986585",
+      "center": {
+        "lat": -3.48801,
+        "lng": 119.86585
+      }
+    },
+    {
+      "id": "7900f568-9ed3-42e5-941c-e519856e3fd2",
+      "name": "Fakfak",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Barat",
+      "destinationId": "osm--327040_13308884",
+      "center": {
+        "lat": -3.2704,
+        "lng": 133.08884
+      }
+    },
+    {
+      "id": "f86972b0-dd18-44b2-a131-21aa89dd4f9e",
+      "name": "Flores Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--831846_12316580",
+      "center": {
+        "lat": -8.31846,
+        "lng": 123.1658
+      }
+    },
+    {
+      "id": "c2f5ae63-5b94-4497-b68b-84bcc5d8480c",
+      "name": "Garut",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--734301_10770302",
+      "center": {
+        "lat": -7.34301,
+        "lng": 107.70302
+      }
+    },
+    {
+      "id": "19d93eff-32be-4f75-895d-137345076143",
+      "name": "Gayo Lues",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-397760_9733206",
+      "center": {
+        "lat": 3.9776,
+        "lng": 97.33206
+      }
+    },
+    {
+      "id": "7c1c8c07-5278-462e-b73a-5fe1af0afe07",
+      "name": "Gianyar",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bali",
+      "destinationId": "osm--848202_11528560",
+      "center": {
+        "lat": -8.48202,
+        "lng": 115.2856
+      }
+    },
+    {
+      "id": "31c45e77-c050-4151-b3ec-5d39f1769c1d",
+      "name": "Gorontalo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Gorontalo",
+      "destinationId": "osm-53844_12305950",
+      "center": {
+        "lat": 0.53844,
+        "lng": 123.0595
+      }
+    },
+    {
+      "id": "c0712bf3-2590-4329-9eff-5fd5fc8e8fb8",
+      "name": "Gorontalo Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Gorontalo",
+      "destinationId": "osm-86620_12304952",
+      "center": {
+        "lat": 0.8662,
+        "lng": 123.04952
+      }
+    },
+    {
+      "id": "8cbcd564-23b3-48cb-8670-66ded00ce9f5",
+      "name": "Gowa",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--532909_11976602",
+      "center": {
+        "lat": -5.32909,
+        "lng": 119.76602
+      }
+    },
+    {
+      "id": "ce37e78a-0c56-465c-9aa9-5815627929b5",
+      "name": "Gresik",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--579335_11265983",
+      "center": {
+        "lat": -5.79335,
+        "lng": 112.65983
+      }
+    },
+    {
+      "id": "38dcd392-b387-405b-aa09-8e8d62bd343f",
+      "name": "Grobogan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--709646_11089489",
+      "center": {
+        "lat": -7.09646,
+        "lng": 110.89489
+      }
+    },
+    {
+      "id": "52c1d316-cf4a-40da-ad58-6e0ef573db66",
+      "name": "Gunung Mas",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--96779_11353572",
+      "center": {
+        "lat": -0.96779,
+        "lng": 113.53572
+      }
+    },
+    {
+      "id": "e5e77fac-daca-440d-a9e6-32cf15f37f6a",
+      "name": "Gunungkidul",
+      "aliases": [
+        "Gunungkidul Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Daerah Istimewa Yogyakarta",
+      "destinationId": "osm--799304_11055794",
+      "center": {
+        "lat": -7.99304,
+        "lng": 110.55794
+      }
+    },
+    {
+      "id": "df0c5ce5-fdf3-42e3-be4c-7c7755174989",
+      "name": "Halmahera Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku Utara",
+      "destinationId": "osm-136311_12757379",
+      "center": {
+        "lat": 1.36311,
+        "lng": 127.57379
+      }
+    },
+    {
+      "id": "11f15b4b-d7a2-41d9-b2d8-6bb9618f8753",
+      "name": "Halmahera Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku Utara",
+      "destinationId": "osm--153437_12771655",
+      "center": {
+        "lat": -1.53437,
+        "lng": 127.71655
+      }
+    },
+    {
+      "id": "d9fa1506-22c7-4bcf-adf7-5db1de8bc8d6",
+      "name": "Halmahera Tengah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku Utara",
+      "destinationId": "osm-38888_12858323",
+      "center": {
+        "lat": 0.38888,
+        "lng": 128.58323
+      }
+    },
+    {
+      "id": "ddccfa66-44fb-4cef-b530-b252989b3519",
+      "name": "Halmahera Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku Utara",
+      "destinationId": "osm-100279_12824879",
+      "center": {
+        "lat": 1.00279,
+        "lng": 128.24879
+      }
+    },
+    {
+      "id": "7a154bd6-7406-42ea-8893-cb3a892e9fdb",
+      "name": "Halmahera Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku Utara",
+      "destinationId": "osm-161787_12785847",
+      "center": {
+        "lat": 1.61787,
+        "lng": 127.85847
+      }
+    },
+    {
+      "id": "790261f9-652c-4022-bf78-fb9c49790b8b",
+      "name": "Hulu Sungai Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--271258_11515878",
+      "center": {
+        "lat": -2.71258,
+        "lng": 115.15878
+      }
+    },
+    {
+      "id": "8de47997-f1b0-4443-8abe-85a188e12604",
+      "name": "Hulu Sungai Tengah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--261876_11542931",
+      "center": {
+        "lat": -2.61876,
+        "lng": 115.42931
+      }
+    },
+    {
+      "id": "8d49cad0-0292-4751-af8e-5d1662f7ef99",
+      "name": "Hulu Sungai Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--242424_11515970",
+      "center": {
+        "lat": -2.42424,
+        "lng": 115.1597
+      }
+    },
+    {
+      "id": "041b4857-8f33-4e2f-8aba-452179607f8a",
+      "name": "Indragiri Hilir",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Riau",
+      "destinationId": "osm--27089_10333208",
+      "center": {
+        "lat": -0.27089,
+        "lng": 103.33208
+      }
+    },
+    {
+      "id": "bd22265f-0007-457b-8180-d4caae43eb1c",
+      "name": "Indragiri Hulu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Riau",
+      "destinationId": "osm--49790_10230082",
+      "center": {
+        "lat": -0.4979,
+        "lng": 102.30082
+      }
+    },
+    {
+      "id": "e00d1d64-b660-4e39-ac62-dc89395abdca",
+      "name": "Indramayu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--644182_10817648",
+      "center": {
+        "lat": -6.44182,
+        "lng": 108.17648
+      }
+    },
+    {
+      "id": "4574ab22-b500-44cd-bfa2-b72c53071a93",
+      "name": "Intan Jaya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Tengah",
+      "destinationId": "osm--352299_13671847",
+      "center": {
+        "lat": -3.52299,
+        "lng": 136.71847
+      }
+    },
+    {
+      "id": "e02c6844-49e9-4bf8-b8b3-1937132af240",
+      "name": "Jakarta Barat",
+      "aliases": [
+        "West Jakarta"
+      ],
+      "subtype": "county",
+      "regionName": "Daerah Khusus Ibukota Jakarta",
+      "destinationId": "osm--616157_10674390",
+      "center": {
+        "lat": -6.16157,
+        "lng": 106.7439
+      }
+    },
+    {
+      "id": "322a853d-4e24-4563-87e2-f68b5c4a5b81",
+      "name": "Jakarta Pusat",
+      "aliases": [
+        "Central Jakarta"
+      ],
+      "subtype": "county",
+      "regionName": "Daerah Khusus Ibukota Jakarta",
+      "destinationId": "osm--618234_10684286",
+      "center": {
+        "lat": -6.18234,
+        "lng": 106.84286
+      }
+    },
+    {
+      "id": "3624dc58-f6c9-46c2-a43d-0a2458576e1d",
+      "name": "Jakarta Selatan",
+      "aliases": [
+        "South Jakarta"
+      ],
+      "subtype": "county",
+      "regionName": "Daerah Khusus Ibukota Jakarta",
+      "destinationId": "osm--628387_10680482",
+      "center": {
+        "lat": -6.28387,
+        "lng": 106.80482
+      }
+    },
+    {
+      "id": "81ddbb89-8a1d-47bf-9c93-fe11f66f8cb9",
+      "name": "Jakarta Timur",
+      "aliases": [
+        "East Jakarta"
+      ],
+      "subtype": "county",
+      "regionName": "Daerah Khusus Ibukota Jakarta",
+      "destinationId": "osm--626289_10688223",
+      "center": {
+        "lat": -6.26289,
+        "lng": 106.88223
+      }
+    },
+    {
+      "id": "bc8971f2-157d-4a35-8298-bac2a23d336f",
+      "name": "Jakarta Utara",
+      "aliases": [
+        "North Jakarta"
+      ],
+      "subtype": "county",
+      "regionName": "Daerah Khusus Ibukota Jakarta",
+      "destinationId": "osm--613520_10689349",
+      "center": {
+        "lat": -6.1352,
+        "lng": 106.89349
+      }
+    },
+    {
+      "id": "92ce1d7c-8e15-467c-875f-d16573b2329c",
+      "name": "Jambi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jambi",
+      "destinationId": "osm--162969_10360779",
+      "center": {
+        "lat": -1.62969,
+        "lng": 103.60779
+      }
+    },
+    {
+      "id": "59edcb19-837b-46ae-a4bc-5ddd4e16ecc7",
+      "name": "Jayapura",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua",
+      "destinationId": "osm--303712_13994703",
+      "center": {
+        "lat": -3.03712,
+        "lng": 139.94703
+      }
+    },
+    {
+      "id": "9597e940-abf9-48d0-a4ce-9028d8734e12",
+      "name": "Jayawijaya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Pegunungan",
+      "destinationId": "osm--411528_13896503",
+      "center": {
+        "lat": -4.11528,
+        "lng": 138.96503
+      }
+    },
+    {
+      "id": "0ca438c7-0dc2-4d46-98d2-e1be270d0730",
+      "name": "Jember",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--826332_11362786",
+      "center": {
+        "lat": -8.26332,
+        "lng": 113.62786
+      }
+    },
+    {
+      "id": "ffa0dcad-492d-4924-a472-891b8ccb196e",
+      "name": "Jembrana",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bali",
+      "destinationId": "osm--831397_11466847",
+      "center": {
+        "lat": -8.31397,
+        "lng": 114.66847
+      }
+    },
+    {
+      "id": "9ba8f76e-b928-42a5-9454-bbef978c71dd",
+      "name": "Jeneponto",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--554449_11961011",
+      "center": {
+        "lat": -5.54449,
+        "lng": 119.61011
+      }
+    },
+    {
+      "id": "24a95538-db5c-4750-b2d5-790a9345ae24",
+      "name": "Jepara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--659950_11078323",
+      "center": {
+        "lat": -6.5995,
+        "lng": 110.78323
+      }
+    },
+    {
+      "id": "ca595b6a-333c-477a-a914-9b9052a80d55",
+      "name": "Jombang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--756146_11224131",
+      "center": {
+        "lat": -7.56146,
+        "lng": 112.24131
+      }
+    },
+    {
+      "id": "a5adfdfb-254d-4f8c-95f1-0a5c5c65b8ba",
+      "name": "Kab Bekasi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--620279_10716491",
+      "center": {
+        "lat": -6.20279,
+        "lng": 107.16491
+      }
+    },
+    {
+      "id": "7c4cac64-b437-4ba8-a317-3e86da81c940",
+      "name": "Kab Bogor",
+      "aliases": [
+        "Bogor",
+        "Bogor"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--654539_10700178",
+      "center": {
+        "lat": -6.54539,
+        "lng": 107.00178
+      }
+    },
+    {
+      "id": "f5d0d572-af7c-4496-bacb-9a6563ea817e",
+      "name": "Kab Serang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Banten",
+      "destinationId": "osm--610573_10598843",
+      "center": {
+        "lat": -6.10573,
+        "lng": 105.98843
+      }
+    },
+    {
+      "id": "67e2b8a8-e931-4429-88dd-e2702eeea806",
+      "name": "Kab Sukabumi",
+      "aliases": [
+        "Sukabumi",
+        "Sukabumi"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--707645_10673466",
+      "center": {
+        "lat": -7.07645,
+        "lng": 106.73466
+      }
+    },
+    {
+      "id": "5c965d74-081f-4758-bcef-be198edd11c5",
+      "name": "Kabupaten Bandung",
+      "aliases": [
+        "Bandung"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--706134_10763429",
+      "center": {
+        "lat": -7.06134,
+        "lng": 107.63429
+      }
+    },
+    {
+      "id": "5ec41a33-1d1a-403e-b73a-3b8e4a8fae42",
+      "name": "Kabupaten Cirebon",
+      "aliases": [
+        "Cirebon",
+        "Cirebon"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--676119_10845643",
+      "center": {
+        "lat": -6.76119,
+        "lng": 108.45643
+      }
+    },
+    {
+      "id": "2ae10451-b805-4add-ba8a-f42c4ac09679",
+      "name": "Kabupaten Dairi",
+      "aliases": [
+        "Dairi"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-282896_9831227",
+      "center": {
+        "lat": 2.82896,
+        "lng": 98.31227
+      }
+    },
+    {
+      "id": "a4f0bf9c-da14-4111-a6df-553702466a09",
+      "name": "Kabupaten Deli Serdang",
+      "aliases": [
+        "Deli Serdang"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-347445_9871590",
+      "center": {
+        "lat": 3.47445,
+        "lng": 98.7159
+      }
+    },
+    {
+      "id": "771e72ca-4367-4b5c-83d4-2f1446aaced9",
+      "name": "Kabupaten Humbang Hasundutan",
+      "aliases": [
+        "Humbang Hasundutan"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-223770_9860068",
+      "center": {
+        "lat": 2.2377,
+        "lng": 98.60068
+      }
+    },
+    {
+      "id": "3924bd51-afbf-4998-9818-a37ad3b4edc8",
+      "name": "Kabupaten Karo",
+      "aliases": [
+        "Karo"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-308039_9833275",
+      "center": {
+        "lat": 3.08039,
+        "lng": 98.33275
+      }
+    },
+    {
+      "id": "2f9d9f38-eea3-4468-adf3-b0455f3a9c4b",
+      "name": "Kabupaten Kediri",
+      "aliases": [
+        "Kediri Regency",
+        "Kediri"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--780263_11216862",
+      "center": {
+        "lat": -7.80263,
+        "lng": 112.16862
+      }
+    },
+    {
+      "id": "5addb2e1-0166-4525-83ea-22a604636412",
+      "name": "Kabupaten Kepulauan Talaud",
+      "aliases": [
+        "Talaud Islands",
+        "Kepulauan Talaud"
+      ],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-426949_12681355",
+      "center": {
+        "lat": 4.26949,
+        "lng": 126.81355
+      }
+    },
+    {
+      "id": "cc6fb65e-752b-4813-b305-1a2ba39e8b73",
+      "name": "Kabupaten Labuhanbatu Utara",
+      "aliases": [
+        "North Labuhanbatu",
+        "Labuhanbatu Utara"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-242593_9976784",
+      "center": {
+        "lat": 2.42593,
+        "lng": 99.76784
+      }
+    },
+    {
+      "id": "fd1cecff-da16-4cc6-a10b-df4ac528a88e",
+      "name": "Kabupaten Langkat",
+      "aliases": [
+        "Langkat"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-376173_9817693",
+      "center": {
+        "lat": 3.76173,
+        "lng": 98.17693
+      }
+    },
+    {
+      "id": "469e9f9b-8359-4fae-9981-cb2c5e13e3fb",
+      "name": "Kabupaten Malang",
+      "aliases": [
+        "Malang"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--810480_11268798",
+      "center": {
+        "lat": -8.1048,
+        "lng": 112.68798
+      }
+    },
+    {
+      "id": "f11ef726-cbe3-4cd3-8179-580c54d275a3",
+      "name": "Kabupaten Nabire",
+      "aliases": [
+        "Nabire"
+      ],
+      "subtype": "county",
+      "regionName": "Papua Tengah",
+      "destinationId": "osm--334680_13595028",
+      "center": {
+        "lat": -3.3468,
+        "lng": 135.95028
+      }
+    },
+    {
+      "id": "0284513b-1e2d-4df2-8015-4453559df702",
+      "name": "Kabupaten Padang Lawas Utara",
+      "aliases": [
+        "Northern Padang Lawas",
+        "Padang Lawas Utara"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-162923_9969260",
+      "center": {
+        "lat": 1.62923,
+        "lng": 99.6926
+      }
+    },
+    {
+      "id": "ffbccfed-d223-42c0-a364-cc842423f38f",
+      "name": "Kabupaten Pakpak Bharat",
+      "aliases": [
+        "Pakpak Bharat"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-252436_9825546",
+      "center": {
+        "lat": 2.52436,
+        "lng": 98.25546
+      }
+    },
+    {
+      "id": "84021445-9c16-4da9-92dc-431ad2096a9d",
+      "name": "Kabupaten Semarang",
+      "aliases": [
+        "Semarang"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--728766_11040195",
+      "center": {
+        "lat": -7.28766,
+        "lng": 110.40195
+      }
+    },
+    {
+      "id": "4880c475-c6e1-4da6-8ea1-a26e421cf7f4",
+      "name": "Kabupaten Serdang Bedagai",
+      "aliases": [
+        "Serdang Bedagai"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-334855_9900008",
+      "center": {
+        "lat": 3.34855,
+        "lng": 99.00008
+      }
+    },
+    {
+      "id": "57992184-aa2f-41c3-9cb5-7640f1fab900",
+      "name": "Kabupaten Tangerang",
+      "aliases": [
+        "Tangerang Regency",
+        "Tangerang"
+      ],
+      "subtype": "county",
+      "regionName": "Banten",
+      "destinationId": "osm--616440_10646793",
+      "center": {
+        "lat": -6.1644,
+        "lng": 106.46793
+      }
+    },
+    {
+      "id": "3914b8f6-0ee5-4cd6-bc7c-ef6ad77f04a0",
+      "name": "Kabupaten Tapanuli Selatan",
+      "aliases": [
+        "South Tapanuli",
+        "Tapanuli Selatan"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-155063_9921038",
+      "center": {
+        "lat": 1.55063,
+        "lng": 99.21038
+      }
+    },
+    {
+      "id": "6d4ca894-5dc1-487a-b257-8a6fce5f5ea7",
+      "name": "Kabupaten Tapanuli Tengah",
+      "aliases": [
+        "Central Tapanuli",
+        "Tapanuli Tengah"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-182407_9827676",
+      "center": {
+        "lat": 1.82407,
+        "lng": 98.27676
+      }
+    },
+    {
+      "id": "9b680fb4-52bb-4351-a8a3-2e344ade7a0f",
+      "name": "Kabupaten Tapanuli Utara",
+      "aliases": [
+        "North Tapanuli",
+        "Tapanuli Utara"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-199833_9906054",
+      "center": {
+        "lat": 1.99833,
+        "lng": 99.06054
+      }
+    },
+    {
+      "id": "757326e0-ca2b-4643-9a64-b0d0370f814c",
+      "name": "Kabupaten Toba",
+      "aliases": [
+        "Toba"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-238218_9932869",
+      "center": {
+        "lat": 2.38218,
+        "lng": 99.32869
+      }
+    },
+    {
+      "id": "8074dfe9-7e4d-4d2a-99c0-10e7c2caf816",
+      "name": "Kaimana",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Barat",
+      "destinationId": "osm--351584_13431658",
+      "center": {
+        "lat": -3.51584,
+        "lng": 134.31658
+      }
+    },
+    {
+      "id": "a4886d10-6734-4b0e-b20b-cf09b5b7387a",
+      "name": "Kampar",
+      "aliases": [
+        "Kampar Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Riau",
+      "destinationId": "osm-31997_10106171",
+      "center": {
+        "lat": 0.31997,
+        "lng": 101.06171
+      }
+    },
+    {
+      "id": "63821238-23d1-4739-bd05-4d555795de9e",
+      "name": "Kapuas",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--192288_11433636",
+      "center": {
+        "lat": -1.92288,
+        "lng": 114.33636
+      }
+    },
+    {
+      "id": "ca154aa4-bc33-4be8-b41f-582e13e91c7a",
+      "name": "Kapuas Hulu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm-82743_11279655",
+      "center": {
+        "lat": 0.82743,
+        "lng": 112.79655
+      }
+    },
+    {
+      "id": "b776ea79-4441-4d5a-b075-d4844cb24230",
+      "name": "Karanganyar",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--761970_11106979",
+      "center": {
+        "lat": -7.6197,
+        "lng": 111.06979
+      }
+    },
+    {
+      "id": "a0f7c9c8-e618-4479-b0f9-f70ee5f20b91",
+      "name": "Karangasem",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bali",
+      "destinationId": "osm--835881_11554733",
+      "center": {
+        "lat": -8.35881,
+        "lng": 115.54733
+      }
+    },
+    {
+      "id": "87c7a90c-6c3d-4f62-a1d3-7420d1d784fc",
+      "name": "Karawang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--630253_10730434",
+      "center": {
+        "lat": -6.30253,
+        "lng": 107.30434
+      }
+    },
+    {
+      "id": "b126b83b-adc4-419d-849b-b853f0d37f0e",
+      "name": "Karimun",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Riau",
+      "destinationId": "osm-76539_10342875",
+      "center": {
+        "lat": 0.76539,
+        "lng": 103.42875
+      }
+    },
+    {
+      "id": "389e41aa-c628-442a-b9ae-66f20b70ae65",
+      "name": "Katingan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--185956_11333690",
+      "center": {
+        "lat": -1.85956,
+        "lng": 113.3369
+      }
+    },
+    {
+      "id": "a271683c-08c1-40d8-aca6-ce9e0f712032",
+      "name": "Kaur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bengkulu",
+      "destinationId": "osm--459053_10336526",
+      "center": {
+        "lat": -4.59053,
+        "lng": 103.36526
+      }
+    },
+    {
+      "id": "8f49b2f0-1c17-47db-a8e9-6ba4cbc3ab68",
+      "name": "Kayong Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm--104351_11005894",
+      "center": {
+        "lat": -1.04351,
+        "lng": 110.05894
+      }
+    },
+    {
+      "id": "99eed5de-d2d2-4453-a2e2-097deba0afdf",
+      "name": "Kebumen",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--764397_10960779",
+      "center": {
+        "lat": -7.64397,
+        "lng": 109.60779
+      }
+    },
+    {
+      "id": "92ed897b-8bc0-4365-87a9-7a4cff0d2b54",
+      "name": "Keerom",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua",
+      "destinationId": "osm--333359_14067266",
+      "center": {
+        "lat": -3.33359,
+        "lng": 140.67266
+      }
+    },
+    {
+      "id": "edf4777c-90b4-4fbe-ae25-8ab8c5cce9b9",
+      "name": "Kendal",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--701910_11013748",
+      "center": {
+        "lat": -7.0191,
+        "lng": 110.13748
+      }
+    },
+    {
+      "id": "4ecf4b61-2950-4fc3-b648-7eb862194c00",
+      "name": "Kendari",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--399181_12251801",
+      "center": {
+        "lat": -3.99181,
+        "lng": 122.51801
+      }
+    },
+    {
+      "id": "a3d3fa10-d408-4b28-8839-962a72306acb",
+      "name": "Kepahiang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bengkulu",
+      "destinationId": "osm--364794_10266615",
+      "center": {
+        "lat": -3.64794,
+        "lng": 102.66615
+      }
+    },
+    {
+      "id": "dcdd9dfe-3417-4719-8927-85ddff049b8c",
+      "name": "Kepulauan Anambas",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Riau",
+      "destinationId": "osm-293890_10576025",
+      "center": {
+        "lat": 2.9389,
+        "lng": 105.76025
+      }
+    },
+    {
+      "id": "6cb9962f-29dd-4b87-b2a3-37045c27a54a",
+      "name": "Kepulauan Aru",
+      "aliases": [
+        "Aru Islands"
+      ],
+      "subtype": "county",
+      "regionName": "Maluku",
+      "destinationId": "osm--622794_13449784",
+      "center": {
+        "lat": -6.22794,
+        "lng": 134.49784
+      }
+    },
+    {
+      "id": "3d217b18-def6-42b9-ab00-a50ab2b0183c",
+      "name": "Kepulauan Mentawai",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--135878_9889501",
+      "center": {
+        "lat": -1.35878,
+        "lng": 98.89501
+      }
+    },
+    {
+      "id": "f17fae28-738e-4479-b9d4-7d361cc0b72e",
+      "name": "Kepulauan Meranti",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Riau",
+      "destinationId": "osm-106130_10270189",
+      "center": {
+        "lat": 1.0613,
+        "lng": 102.70189
+      }
+    },
+    {
+      "id": "ca2c5e6e-d603-4f3b-9514-f18ab07a9d52",
+      "name": "Kepulauan Sangihe",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-355271_12554657",
+      "center": {
+        "lat": 3.55271,
+        "lng": 125.54657
+      }
+    },
+    {
+      "id": "b5768ed8-4ea2-4a95-a981-baf7bb5e9047",
+      "name": "Kepulauan Selayar",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--729582_12095049",
+      "center": {
+        "lat": -7.29582,
+        "lng": 120.95049
+      }
+    },
+    {
+      "id": "ec845593-e6b0-4e05-9440-023d199a31cd",
+      "name": "Kepulauan Seribu",
+      "aliases": [
+        "Thousand Islands"
+      ],
+      "subtype": "county",
+      "regionName": "Daerah Khusus Ibukota Jakarta",
+      "destinationId": "osm--563505_10658036",
+      "center": {
+        "lat": -5.63505,
+        "lng": 106.58036
+      }
+    },
+    {
+      "id": "dcb57d9b-2592-4f17-a5c4-8a97d55a28e4",
+      "name": "Kepulauan Siau Tagulandang Biaro",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-234952_12542027",
+      "center": {
+        "lat": 2.34952,
+        "lng": 125.42027
+      }
+    },
+    {
+      "id": "bb67f027-3a28-44b1-9719-d1149cbf3751",
+      "name": "Kepulauan Sula",
+      "aliases": [
+        "Sula Islands"
+      ],
+      "subtype": "county",
+      "regionName": "Maluku Utara",
+      "destinationId": "osm--186254_12583064",
+      "center": {
+        "lat": -1.86254,
+        "lng": 125.83064
+      }
+    },
+    {
+      "id": "1fcbeee5-d1c5-4e99-9378-9b0098822d2f",
+      "name": "Kepulauan Tanimbar",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku",
+      "destinationId": "osm--757405_13142240",
+      "center": {
+        "lat": -7.57405,
+        "lng": 131.4224
+      }
+    },
+    {
+      "id": "cedf3c32-ddbf-4a00-9902-adbc46491712",
+      "name": "Kepulauan Yapen",
+      "aliases": [
+        "Yapen Islands Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Papua",
+      "destinationId": "osm--175584_13636645",
+      "center": {
+        "lat": -1.75584,
+        "lng": 136.36645
+      }
+    },
+    {
+      "id": "a754cd3e-c9dc-430d-81b3-a945c5e1d331",
+      "name": "Kerinci",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jambi",
+      "destinationId": "osm--206334_10160010",
+      "center": {
+        "lat": -2.06334,
+        "lng": 101.6001
+      }
+    },
+    {
+      "id": "658ad264-2496-4e62-ae1e-7a784f09196d",
+      "name": "Ketapang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm--184467_10997840",
+      "center": {
+        "lat": -1.84467,
+        "lng": 109.9784
+      }
+    },
+    {
+      "id": "be7ddb61-fe0a-4610-9fc6-35e16f98adab",
+      "name": "Klaten",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--767324_11062847",
+      "center": {
+        "lat": -7.67324,
+        "lng": 110.62847
+      }
+    },
+    {
+      "id": "48b28a35-f173-4721-8772-b9349870ea50",
+      "name": "Klungkung",
+      "aliases": [
+        "Kabupaten Klungkung",
+        "Klungkung Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Bali",
+      "destinationId": "osm--874551_11553479",
+      "center": {
+        "lat": -8.74551,
+        "lng": 115.53479
+      }
+    },
+    {
+      "id": "cd302f33-97ae-44c1-ba47-47347d048265",
+      "name": "Kolaka",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--412135_12169294",
+      "center": {
+        "lat": -4.12135,
+        "lng": 121.69294
+      }
+    },
+    {
+      "id": "180bb6a6-55ad-457b-b0b5-b99fabd7c645",
+      "name": "Kolaka Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--382073_12175420",
+      "center": {
+        "lat": -3.82073,
+        "lng": 121.7542
+      }
+    },
+    {
+      "id": "202ce626-9d77-4434-8860-8311dc0ee082",
+      "name": "Kolaka Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--326050_12109339",
+      "center": {
+        "lat": -3.2605,
+        "lng": 121.09339
+      }
+    },
+    {
+      "id": "a6153e8f-67df-45f3-8000-2a1b1fa9e98b",
+      "name": "Konawe",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--351167_12165234",
+      "center": {
+        "lat": -3.51167,
+        "lng": 121.65234
+      }
+    },
+    {
+      "id": "de928812-a0a4-42d7-964a-cd24dc81a52d",
+      "name": "Konawe Kepulauan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--411948_12309856",
+      "center": {
+        "lat": -4.11948,
+        "lng": 123.09856
+      }
+    },
+    {
+      "id": "fe958126-f037-49eb-8953-33278de4a215",
+      "name": "Konawe Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--425992_12244986",
+      "center": {
+        "lat": -4.25992,
+        "lng": 122.44986
+      }
+    },
+    {
+      "id": "f31180fc-eef0-4489-9224-bb7d5d750b3c",
+      "name": "Konawe Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--345496_12197625",
+      "center": {
+        "lat": -3.45496,
+        "lng": 121.97625
+      }
+    },
+    {
+      "id": "46302094-682c-4e9f-8c0e-bbb4d64e0d1a",
+      "name": "Kota Bandung",
+      "aliases": [
+        "Bandung City",
+        "Bandung"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--692185_10760708",
+      "center": {
+        "lat": -6.92185,
+        "lng": 107.60708
+      }
+    },
+    {
+      "id": "cfe538de-cf70-4ee8-a74b-230f449764f3",
+      "name": "Kota Batu",
+      "aliases": [
+        "Batu"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--783257_11253278",
+      "center": {
+        "lat": -7.83257,
+        "lng": 112.53278
+      }
+    },
+    {
+      "id": "824b8bf7-b1f2-4e43-9074-84465c8f73ae",
+      "name": "Kota Binjai",
+      "aliases": [
+        "City of Binjai",
+        "Binjai"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-360003_9848944",
+      "center": {
+        "lat": 3.60003,
+        "lng": 98.48944
+      }
+    },
+    {
+      "id": "7027d6f9-80ce-462e-9cd8-bc3599c9946a",
+      "name": "Kota Cirebon",
+      "aliases": [
+        "Cirebon",
+        "Cirebon"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--671370_10856084",
+      "center": {
+        "lat": -6.7137,
+        "lng": 108.56084
+      }
+    },
+    {
+      "id": "09eec7d8-3218-4b1c-b2b2-c09ba86b49a9",
+      "name": "Kota Gunungsitoli",
+      "aliases": [
+        "City of Gunungsitoli",
+        "Gunungsitoli"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-138380_9771400",
+      "center": {
+        "lat": 1.3838,
+        "lng": 97.714
+      }
+    },
+    {
+      "id": "0ad7b7ee-e473-4931-a64a-11112da43810",
+      "name": "Kota Kediri",
+      "aliases": [
+        "Kediri City",
+        "Kediri"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--781111_11200460",
+      "center": {
+        "lat": -7.81111,
+        "lng": 112.0046
+      }
+    },
+    {
+      "id": "4180a04b-9b2c-42a2-a62a-665820edae5b",
+      "name": "Kota Madiun",
+      "aliases": [
+        "Madiun",
+        "Madiun"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--762908_11151688",
+      "center": {
+        "lat": -7.62908,
+        "lng": 111.51688
+      }
+    },
+    {
+      "id": "64b3abb9-40aa-4de4-badc-3f8764c64836",
+      "name": "Kota Magelang",
+      "aliases": [
+        "Magelang"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--747258_11021921",
+      "center": {
+        "lat": -7.47258,
+        "lng": 110.21921
+      }
+    },
+    {
+      "id": "39d05243-4b5f-435d-ba72-a9442128f190",
+      "name": "Kota Malang",
+      "aliases": [
+        "Malang"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--798124_11264545",
+      "center": {
+        "lat": -7.98124,
+        "lng": 112.64545
+      }
+    },
+    {
+      "id": "b6335a21-74b5-4ebd-bf28-110b8d8cef5d",
+      "name": "Kota Medan",
+      "aliases": [
+        "Medan",
+        "City of Medan"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-358946_9867416",
+      "center": {
+        "lat": 3.58946,
+        "lng": 98.67416
+      }
+    },
+    {
+      "id": "af9860c3-7050-4a92-974f-f8a9ecb9795e",
+      "name": "Kota Mojokerto",
+      "aliases": [
+        "Mojokerto"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--747114_11243851",
+      "center": {
+        "lat": -7.47114,
+        "lng": 112.43851
+      }
+    },
+    {
+      "id": "37567ca0-66ca-4769-9825-df017b262c1e",
+      "name": "Kota Pasuruan",
+      "aliases": [
+        "Pasuruan",
+        "Pasuruan"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--763996_11290706",
+      "center": {
+        "lat": -7.63996,
+        "lng": 112.90706
+      }
+    },
+    {
+      "id": "ca863b65-0854-4caf-899a-1548d13cdfa6",
+      "name": "Kota Pematangsiantar",
+      "aliases": [
+        "City of Pematang Siantar",
+        "Pematangsiantar"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-295352_9905878",
+      "center": {
+        "lat": 2.95352,
+        "lng": 99.05878
+      }
+    },
+    {
+      "id": "971cf649-febb-4af1-8139-8477e263e35b",
+      "name": "Kota Probolinggo",
+      "aliases": [
+        "Probolinggo"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--777396_11320100",
+      "center": {
+        "lat": -7.77396,
+        "lng": 113.201
+      }
+    },
+    {
+      "id": "506e7eaf-cd9c-43a8-b38d-f0f62c5a38fc",
+      "name": "Kota Semarang",
+      "aliases": [
+        "Semarang",
+        "Semarang"
+      ],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--699040_11042290",
+      "center": {
+        "lat": -6.9904,
+        "lng": 110.4229
+      }
+    },
+    {
+      "id": "2c4e21c5-10b9-48ba-b340-63d559c96e8e",
+      "name": "Kota Sibolga",
+      "aliases": [
+        "City of Sibolga",
+        "Sibolga"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-173862_9878992",
+      "center": {
+        "lat": 1.73862,
+        "lng": 98.78992
+      }
+    },
+    {
+      "id": "64e87cf3-9aab-4cba-bd82-752fb710b2a3",
+      "name": "Kota Tanjung Balai",
+      "aliases": [
+        "City of Tanjung Balai",
+        "Tanjung Balai"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-297302_9979568",
+      "center": {
+        "lat": 2.97302,
+        "lng": 99.79568
+      }
+    },
+    {
+      "id": "c8d20344-e564-47de-9682-5c5cd871d009",
+      "name": "Kota Tebing Tinggi",
+      "aliases": [
+        "City of Tebing Tinggi",
+        "Tebing Tinggi"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-332737_9916231",
+      "center": {
+        "lat": 3.32737,
+        "lng": 99.16231
+      }
+    },
+    {
+      "id": "6d5bd13c-7887-4920-8bc8-906630809662",
+      "name": "Kota Yogyakarta",
+      "aliases": [
+        "Yogyakarta"
+      ],
+      "subtype": "county",
+      "regionName": "Daerah Istimewa Yogyakarta",
+      "destinationId": "osm--780135_11036473",
+      "center": {
+        "lat": -7.80135,
+        "lng": 110.36473
+      }
+    },
+    {
+      "id": "466ed036-0d83-4ff7-8210-f5656bd288d0",
+      "name": "Kotabaru",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--279511_11597126",
+      "center": {
+        "lat": -2.79511,
+        "lng": 115.97126
+      }
+    },
+    {
+      "id": "29da76b1-cc99-45fd-a6de-77a8640f95c9",
+      "name": "Kotamobagu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-73522_12431540",
+      "center": {
+        "lat": 0.73522,
+        "lng": 124.3154
+      }
+    },
+    {
+      "id": "87bdd402-62a5-42cd-9596-fcfa9fc019b3",
+      "name": "Kotawaringin Barat",
+      "aliases": [
+        "West Kotawaringin"
+      ],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--250421_11164680",
+      "center": {
+        "lat": -2.50421,
+        "lng": 111.6468
+      }
+    },
+    {
+      "id": "3110ab94-cb16-4980-b7af-06f25d923d90",
+      "name": "Kotawaringin Timur",
+      "aliases": [
+        "East Kotawaringin"
+      ],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--225147_11278547",
+      "center": {
+        "lat": -2.25147,
+        "lng": 112.78547
+      }
+    },
+    {
+      "id": "d3c8ee4b-f38e-44a5-a467-6b47f75dd9c5",
+      "name": "Kuantan Singingi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Riau",
+      "destinationId": "osm--49380_10148973",
+      "center": {
+        "lat": -0.4938,
+        "lng": 101.48973
+      }
+    },
+    {
+      "id": "a7d66ca4-e70c-4bc6-8179-047d5ab28dad",
+      "name": "Kubu Raya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm--36948_10951236",
+      "center": {
+        "lat": -0.36948,
+        "lng": 109.51236
+      }
+    },
+    {
+      "id": "1cccac72-ded5-422c-81d0-87011d722cbc",
+      "name": "Kudus",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--679785_11086790",
+      "center": {
+        "lat": -6.79785,
+        "lng": 110.8679
+      }
+    },
+    {
+      "id": "ab857e66-ed16-4920-b876-e8b12e3ec10d",
+      "name": "Kulonprogo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Daerah Istimewa Yogyakarta",
+      "destinationId": "osm--781231_11014799",
+      "center": {
+        "lat": -7.81231,
+        "lng": 110.14799
+      }
+    },
+    {
+      "id": "55d53964-19c3-4598-9893-8c286ae07e39",
+      "name": "Kuningan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--698698_10855381",
+      "center": {
+        "lat": -6.98698,
+        "lng": 108.55381
+      }
+    },
+    {
+      "id": "a42613ae-0990-4f86-a912-30623c4eca0c",
+      "name": "Kupang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--1016322_12360177",
+      "center": {
+        "lat": -10.16322,
+        "lng": 123.60177
+      }
+    },
+    {
+      "id": "ea1af972-2f22-45b9-997a-870d8470e50f",
+      "name": "Kutai Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Timur",
+      "destinationId": "osm--42092_11576515",
+      "center": {
+        "lat": -0.42092,
+        "lng": 115.76515
+      }
+    },
+    {
+      "id": "db8da44d-483d-4c93-9b57-9ae8561c0cae",
+      "name": "Kutai Kartanegara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Timur",
+      "destinationId": "osm-19563_11620042",
+      "center": {
+        "lat": 0.19563,
+        "lng": 116.20042
+      }
+    },
+    {
+      "id": "1de86fa3-8462-42b7-b140-f61eec8a90ae",
+      "name": "Kutai Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Timur",
+      "destinationId": "osm-94536_11701109",
+      "center": {
+        "lat": 0.94536,
+        "lng": 117.01109
+      }
+    },
+    {
+      "id": "df6b8865-4202-4db8-8dfd-16684febf98f",
+      "name": "Labuhanbatu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-226965_10017644",
+      "center": {
+        "lat": 2.26965,
+        "lng": 100.17644
+      }
+    },
+    {
+      "id": "b126f477-cc6d-4f69-9fa0-9e0e2bcc7153",
+      "name": "Labuhanbatu Selatan",
+      "aliases": [
+        "South Labuhanbatu"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-183082_10006812",
+      "center": {
+        "lat": 1.83082,
+        "lng": 100.06812
+      }
+    },
+    {
+      "id": "5ce3d93f-1e0b-422d-b4e8-51936ee4e995",
+      "name": "Lahat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--378539_10353922",
+      "center": {
+        "lat": -3.78539,
+        "lng": 103.53922
+      }
+    },
+    {
+      "id": "e1f44125-f709-4f4d-9e1a-ef4e55c4da32",
+      "name": "Lamandau",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--177887_11141731",
+      "center": {
+        "lat": -1.77887,
+        "lng": 111.41731
+      }
+    },
+    {
+      "id": "a7501d56-6e5b-4463-9eb4-1a3998b25412",
+      "name": "Lamongan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--712293_11232819",
+      "center": {
+        "lat": -7.12293,
+        "lng": 112.32819
+      }
+    },
+    {
+      "id": "8347ffe2-92f1-472d-aed2-0f01a2cfdadf",
+      "name": "Lampung Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--511170_10430579",
+      "center": {
+        "lat": -5.1117,
+        "lng": 104.30579
+      }
+    },
+    {
+      "id": "6fecf6a6-b794-4440-b83a-789aeebc0141",
+      "name": "Lampung Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--554149_10551099",
+      "center": {
+        "lat": -5.54149,
+        "lng": 105.51099
+      }
+    },
+    {
+      "id": "2f9f23ea-ac3e-418c-9441-17e2740b457d",
+      "name": "Lampung Tengah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--487285_10532602",
+      "center": {
+        "lat": -4.87285,
+        "lng": 105.32602
+      }
+    },
+    {
+      "id": "8bb4e323-6609-4efc-9a99-045f8f64a50b",
+      "name": "Lampung Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--511971_10559515",
+      "center": {
+        "lat": -5.11971,
+        "lng": 105.59515
+      }
+    },
+    {
+      "id": "3218fd0a-baaf-4b5e-a4da-4954eaac3257",
+      "name": "Lampung Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--480861_10486288",
+      "center": {
+        "lat": -4.80861,
+        "lng": 104.86288
+      }
+    },
+    {
+      "id": "877cfd52-fb5e-4ba3-8225-24180a64ff7d",
+      "name": "Landak",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm-50464_10970703",
+      "center": {
+        "lat": 0.50464,
+        "lng": 109.70703
+      }
+    },
+    {
+      "id": "7dae44dc-c6c8-4b54-bb90-addf81f01ed1",
+      "name": "Langsa",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-447309_9796818",
+      "center": {
+        "lat": 4.47309,
+        "lng": 97.96818
+      }
+    },
+    {
+      "id": "0ea9afb7-86cc-4467-91be-7f835703ea6f",
+      "name": "Lanny Jaya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Pegunungan",
+      "destinationId": "osm--399774_13837311",
+      "center": {
+        "lat": -3.99774,
+        "lng": 138.37311
+      }
+    },
+    {
+      "id": "2f3bbc8e-49eb-4168-b577-19f10aed569d",
+      "name": "Lebak",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Banten",
+      "destinationId": "osm--664325_10618689",
+      "center": {
+        "lat": -6.64325,
+        "lng": 106.18689
+      }
+    },
+    {
+      "id": "64daf00c-6cd0-4237-930e-75f96c33b0b4",
+      "name": "Lebong",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bengkulu",
+      "destinationId": "osm--305341_10220896",
+      "center": {
+        "lat": -3.05341,
+        "lng": 102.20896
+      }
+    },
+    {
+      "id": "3bdd7a2d-3298-473b-bb15-e16016afbea6",
+      "name": "Lembata",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--837814_12354463",
+      "center": {
+        "lat": -8.37814,
+        "lng": 123.54463
+      }
+    },
+    {
+      "id": "d42e6603-edf4-4919-b3d2-1ee169f34fea",
+      "name": "Lhokseumawe",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-517897_9714805",
+      "center": {
+        "lat": 5.17897,
+        "lng": 97.14805
+      }
+    },
+    {
+      "id": "2e06ac5b-fd37-42e0-83cd-dd843225d085",
+      "name": "Lima Puluh Kota",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm-2785_10059130",
+      "center": {
+        "lat": 0.02785,
+        "lng": 100.5913
+      }
+    },
+    {
+      "id": "3247bb1e-ae1b-4764-bff6-ffcb7d588a94",
+      "name": "Lingga",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Riau",
+      "destinationId": "osm--50950_10441415",
+      "center": {
+        "lat": -0.5095,
+        "lng": 104.41415
+      }
+    },
+    {
+      "id": "d53105f8-ab12-4a74-b37a-9d25dd64fb90",
+      "name": "Lombok Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Barat",
+      "destinationId": "osm--865753_11613027",
+      "center": {
+        "lat": -8.65753,
+        "lng": 116.13027
+      }
+    },
+    {
+      "id": "5b3048ce-7325-4758-89d1-396042e9887f",
+      "name": "Lombok Tengah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Barat",
+      "destinationId": "osm--868240_11628172",
+      "center": {
+        "lat": -8.6824,
+        "lng": 116.28172
+      }
+    },
+    {
+      "id": "5603149c-f473-41a7-955b-4bbf5c002313",
+      "name": "Lombok Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Barat",
+      "destinationId": "osm--858344_11651193",
+      "center": {
+        "lat": -8.58344,
+        "lng": 116.51193
+      }
+    },
+    {
+      "id": "4212ce7d-62cd-4b1f-b0bb-1e89d4d67a9b",
+      "name": "Lombok Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Barat",
+      "destinationId": "osm--834537_11630917",
+      "center": {
+        "lat": -8.34537,
+        "lng": 116.30917
+      }
+    },
+    {
+      "id": "2fe633e0-7cf5-4813-8561-84420e78d0ea",
+      "name": "Lubuklinggau",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--325343_10286433",
+      "center": {
+        "lat": -3.25343,
+        "lng": 102.86433
+      }
+    },
+    {
+      "id": "7fecd338-13df-47bb-8af0-f2b8dc6e927a",
+      "name": "Lumajang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--812378_11314367",
+      "center": {
+        "lat": -8.12378,
+        "lng": 113.14367
+      }
+    },
+    {
+      "id": "5934ba51-b8ed-410e-8666-b9f49342ec7e",
+      "name": "Luwu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--334796_12022144",
+      "center": {
+        "lat": -3.34796,
+        "lng": 120.22144
+      }
+    },
+    {
+      "id": "1bfd75ce-b91f-4702-bf97-448eaac20f64",
+      "name": "Luwu Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--253048_12112241",
+      "center": {
+        "lat": -2.53048,
+        "lng": 121.12241
+      }
+    },
+    {
+      "id": "43dbff5b-9e30-4e61-82e2-1e0ff88a41f0",
+      "name": "Luwu Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--240379_12013014",
+      "center": {
+        "lat": -2.40379,
+        "lng": 120.13014
+      }
+    },
+    {
+      "id": "882c3a28-5b7b-4438-841c-a418050859f9",
+      "name": "Madiun",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--761189_11167319",
+      "center": {
+        "lat": -7.61189,
+        "lng": 111.67319
+      }
+    },
+    {
+      "id": "786b1913-1f1c-43b4-bcdf-903123a04165",
+      "name": "Magelang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--751361_11021451",
+      "center": {
+        "lat": -7.51361,
+        "lng": 110.21451
+      }
+    },
+    {
+      "id": "abc447d8-2a31-43a0-9893-0de791003692",
+      "name": "Magetan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--765425_11133605",
+      "center": {
+        "lat": -7.65425,
+        "lng": 111.33605
+      }
+    },
+    {
+      "id": "3ff09379-69dd-4dc3-a53c-b81195436da7",
+      "name": "Mahakam Ulu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Timur",
+      "destinationId": "osm-62260_11531314",
+      "center": {
+        "lat": 0.6226,
+        "lng": 115.31314
+      }
+    },
+    {
+      "id": "77675cb4-1198-427f-a332-9b556740ee92",
+      "name": "Majalengka",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--680736_10827879",
+      "center": {
+        "lat": -6.80736,
+        "lng": 108.27879
+      }
+    },
+    {
+      "id": "5a9e6e83-3524-4a13-bd7c-bac9f7243e20",
+      "name": "Majene",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Barat",
+      "destinationId": "osm--324300_11887335",
+      "center": {
+        "lat": -3.243,
+        "lng": 118.87335
+      }
+    },
+    {
+      "id": "71405e87-735e-4efd-a786-bff7df188699",
+      "name": "Makassar",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--513430_11941242",
+      "center": {
+        "lat": -5.1343,
+        "lng": 119.41242
+      }
+    },
+    {
+      "id": "6abc8818-32da-46a2-9ec5-68e03b8d03be",
+      "name": "Malaka",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--954602_12487636",
+      "center": {
+        "lat": -9.54602,
+        "lng": 124.87636
+      }
+    },
+    {
+      "id": "1b512554-a37a-4ea0-b814-c3ce37160998",
+      "name": "Malinau",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Utara",
+      "destinationId": "osm-261855_11569049",
+      "center": {
+        "lat": 2.61855,
+        "lng": 115.69049
+      }
+    },
+    {
+      "id": "566b98b1-7393-416a-9150-0c8698dd1440",
+      "name": "Maluku Barat Daya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku",
+      "destinationId": "osm--778672_12624279",
+      "center": {
+        "lat": -7.78672,
+        "lng": 126.24279
+      }
+    },
+    {
+      "id": "63bcf54f-2ad7-4e21-8d61-40957fbd1009",
+      "name": "Maluku Tengah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku",
+      "destinationId": "osm--312145_12946000",
+      "center": {
+        "lat": -3.12145,
+        "lng": 129.46
+      }
+    },
+    {
+      "id": "35505774-9eb7-4a9b-9682-b5b25a9cc8a1",
+      "name": "Maluku Tenggara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku",
+      "destinationId": "osm--577149_13273775",
+      "center": {
+        "lat": -5.77149,
+        "lng": 132.73775
+      }
+    },
+    {
+      "id": "f3a36217-cb40-43fc-a0e7-6a02a5ce3782",
+      "name": "Mamasa",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Barat",
+      "destinationId": "osm--300037_11932092",
+      "center": {
+        "lat": -3.00037,
+        "lng": 119.32092
+      }
+    },
+    {
+      "id": "66afb6c5-cb5b-4fec-b985-3e7c00da06ab",
+      "name": "Mamberamo Raya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua",
+      "destinationId": "osm--239570_13781689",
+      "center": {
+        "lat": -2.3957,
+        "lng": 137.81689
+      }
+    },
+    {
+      "id": "31d3690f-dcae-4ac4-98ae-e0d8b87e5bec",
+      "name": "Mamberamo Tengah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Pegunungan",
+      "destinationId": "osm--353355_13901774",
+      "center": {
+        "lat": -3.53355,
+        "lng": 139.01774
+      }
+    },
+    {
+      "id": "dd689bcc-296a-4d36-85b8-c0aee2151216",
+      "name": "Mamuju",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Barat",
+      "destinationId": "osm--253942_11938894",
+      "center": {
+        "lat": -2.53942,
+        "lng": 119.38894
+      }
+    },
+    {
+      "id": "3b28a612-4b9b-4873-b2e0-7a6968390fe8",
+      "name": "Mamuju Tengah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Barat",
+      "destinationId": "osm--202144_11954055",
+      "center": {
+        "lat": -2.02144,
+        "lng": 119.54055
+      }
+    },
+    {
+      "id": "6b9f62b8-5d14-4e2a-b620-81d88040f594",
+      "name": "Manado",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-149004_12484077",
+      "center": {
+        "lat": 1.49004,
+        "lng": 124.84077
+      }
+    },
+    {
+      "id": "f89bdc43-151c-4c63-bdf2-d5c70229a7a0",
+      "name": "Mandailing Natal",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-75365_9921645",
+      "center": {
+        "lat": 0.75365,
+        "lng": 99.21645
+      }
+    },
+    {
+      "id": "091cb5bd-f59a-4b37-bb89-ad81be4d1ccb",
+      "name": "Manggarai",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--854801_12043898",
+      "center": {
+        "lat": -8.54801,
+        "lng": 120.43898
+      }
+    },
+    {
+      "id": "2c05c93d-0008-4096-a5cc-78faf9b91f82",
+      "name": "Manggarai Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--857413_12006112",
+      "center": {
+        "lat": -8.57413,
+        "lng": 120.06112
+      }
+    },
+    {
+      "id": "716c906d-cdf9-4734-a295-518e4ababe04",
+      "name": "Manggarai Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--857383_12068636",
+      "center": {
+        "lat": -8.57383,
+        "lng": 120.68636
+      }
+    },
+    {
+      "id": "af2113a5-ed3d-43d3-963f-cd8fd3c2fbc8",
+      "name": "Manokwari",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Barat",
+      "destinationId": "osm--97768_13375381",
+      "center": {
+        "lat": -0.97768,
+        "lng": 133.75381
+      }
+    },
+    {
+      "id": "c425a6e7-d700-4e68-97d6-53a26f9f2e40",
+      "name": "Manokwari Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Barat",
+      "destinationId": "osm--152502_13407102",
+      "center": {
+        "lat": -1.52502,
+        "lng": 134.07102
+      }
+    },
+    {
+      "id": "1ece4493-5f04-46b8-b8c5-90765f0cfea3",
+      "name": "Mappi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Selatan",
+      "destinationId": "osm--632955_13928773",
+      "center": {
+        "lat": -6.32955,
+        "lng": 139.28773
+      }
+    },
+    {
+      "id": "4076519b-86d7-4eaf-9276-36e483f4fec8",
+      "name": "Maros",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--496550_11969285",
+      "center": {
+        "lat": -4.9655,
+        "lng": 119.69285
+      }
+    },
+    {
+      "id": "9719f91f-d71c-4301-bd68-826611de39fc",
+      "name": "Mataram",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Barat",
+      "destinationId": "osm--858377_11610686",
+      "center": {
+        "lat": -8.58377,
+        "lng": 116.10686
+      }
+    },
+    {
+      "id": "fecbc280-0e93-4540-8e51-f150e4a461f7",
+      "name": "Maybrat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Barat Daya",
+      "destinationId": "osm--140394_13258715",
+      "center": {
+        "lat": -1.40394,
+        "lng": 132.58715
+      }
+    },
+    {
+      "id": "c9632a42-546f-4c01-b430-5563328ed0d7",
+      "name": "Melawi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm--72394_11165596",
+      "center": {
+        "lat": -0.72394,
+        "lng": 111.65596
+      }
+    },
+    {
+      "id": "663353f4-1d8a-4df4-b830-85f108488ecf",
+      "name": "Mempawah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm-34402_10910198",
+      "center": {
+        "lat": 0.34402,
+        "lng": 109.10198
+      }
+    },
+    {
+      "id": "04602572-2494-4b26-b2d6-48c629547009",
+      "name": "Merangin",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jambi",
+      "destinationId": "osm--220845_10211711",
+      "center": {
+        "lat": -2.20845,
+        "lng": 102.11711
+      }
+    },
+    {
+      "id": "477e0d37-6dee-4832-95ed-9b240e8dd4a3",
+      "name": "Merauke",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Selatan",
+      "destinationId": "osm--849028_14039558",
+      "center": {
+        "lat": -8.49028,
+        "lng": 140.39558
+      }
+    },
+    {
+      "id": "25785f10-6a76-41f8-a5b3-f570001390fd",
+      "name": "Mesuji",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--397542_10537494",
+      "center": {
+        "lat": -3.97542,
+        "lng": 105.37494
+      }
+    },
+    {
+      "id": "98caeb76-fc1c-4821-b76e-d22f95a97afc",
+      "name": "Metro",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--511470_10530816",
+      "center": {
+        "lat": -5.1147,
+        "lng": 105.30816
+      }
+    },
+    {
+      "id": "fb307d4f-c8c2-4bcc-a18e-b7f1d60640e5",
+      "name": "Mimika",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Tengah",
+      "destinationId": "osm--458753_13694779",
+      "center": {
+        "lat": -4.58753,
+        "lng": 136.94779
+      }
+    },
+    {
+      "id": "a20cef15-bcc4-427b-96a8-ba88540a177d",
+      "name": "Minahasa",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-124232_12490434",
+      "center": {
+        "lat": 1.24232,
+        "lng": 124.90434
+      }
+    },
+    {
+      "id": "cfebdee3-de79-4135-b7b9-0088e4f978ac",
+      "name": "Minahasa Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-107031_12443616",
+      "center": {
+        "lat": 1.07031,
+        "lng": 124.43616
+      }
+    },
+    {
+      "id": "664dfd99-76bb-48bc-9155-74aec868d704",
+      "name": "Minahasa Tenggara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-98827_12473064",
+      "center": {
+        "lat": 0.98827,
+        "lng": 124.73064
+      }
+    },
+    {
+      "id": "7fdf6dc6-8b60-4ec4-82ea-2ea5c0f061e2",
+      "name": "Minahasa Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-153330_12499995",
+      "center": {
+        "lat": 1.5333,
+        "lng": 124.99995
+      }
+    },
+    {
+      "id": "b18b64ef-df35-4d4a-82a1-2c818fae7c59",
+      "name": "Mojokerto",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--754134_11250949",
+      "center": {
+        "lat": -7.54134,
+        "lng": 112.50949
+      }
+    },
+    {
+      "id": "784361ee-d17b-446f-890c-f1c385711eb7",
+      "name": "Morowali",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm--271515_12188242",
+      "center": {
+        "lat": -2.71515,
+        "lng": 121.88242
+      }
+    },
+    {
+      "id": "b3dcc00c-73b8-4bfe-898d-f07883f9155b",
+      "name": "Morowali Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm--184188_12107716",
+      "center": {
+        "lat": -1.84188,
+        "lng": 121.07716
+      }
+    },
+    {
+      "id": "d866611e-12eb-47fc-b757-31be75815b9a",
+      "name": "Muara Enim",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--384671_10396158",
+      "center": {
+        "lat": -3.84671,
+        "lng": 103.96158
+      }
+    },
+    {
+      "id": "1a78d81b-ce22-43c6-ae14-917396c5db67",
+      "name": "Muaro Jambi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jambi",
+      "destinationId": "osm--170704_10378752",
+      "center": {
+        "lat": -1.70704,
+        "lng": 103.78752
+      }
+    },
+    {
+      "id": "2182b771-eaef-4bc5-8e39-d908236c4f91",
+      "name": "Mukomuko",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bengkulu",
+      "destinationId": "osm--270837_10155475",
+      "center": {
+        "lat": -2.70837,
+        "lng": 101.55475
+      }
+    },
+    {
+      "id": "b0b7e2ad-74c7-4d66-a8ef-2c2526b6cf61",
+      "name": "Muna",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--491915_12269184",
+      "center": {
+        "lat": -4.91915,
+        "lng": 122.69184
+      }
+    },
+    {
+      "id": "061e5f45-0594-4dd6-af72-ef95c1f06573",
+      "name": "Muna Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--480367_12245146",
+      "center": {
+        "lat": -4.80367,
+        "lng": 122.45146
+      }
+    },
+    {
+      "id": "60c8e756-c165-450f-b93a-9aff1aeb6102",
+      "name": "Murung Raya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--6845_11417319",
+      "center": {
+        "lat": -0.06845,
+        "lng": 114.17319
+      }
+    },
+    {
+      "id": "9430296e-7e83-4334-98e8-481617217713",
+      "name": "Musi Banyuasin",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--249093_10370481",
+      "center": {
+        "lat": -2.49093,
+        "lng": 103.70481
+      }
+    },
+    {
+      "id": "53e7e561-9e70-4d99-9125-7afe5ea8441e",
+      "name": "Musi Rawas",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--317576_10325002",
+      "center": {
+        "lat": -3.17576,
+        "lng": 103.25002
+      }
+    },
+    {
+      "id": "ffec39eb-28b3-463e-aaec-d86424986f78",
+      "name": "Musi Rawas Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--271287_10274562",
+      "center": {
+        "lat": -2.71287,
+        "lng": 102.74562
+      }
+    },
+    {
+      "id": "8261e41a-dd7a-4dbe-ae2f-84f1b95b4985",
+      "name": "Nagan Raya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-418124_9652578",
+      "center": {
+        "lat": 4.18124,
+        "lng": 96.52578
+      }
+    },
+    {
+      "id": "9a35f3be-8027-4d8f-b570-67d004114f61",
+      "name": "Nagekeo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--867589_12127080",
+      "center": {
+        "lat": -8.67589,
+        "lng": 121.2708
+      }
+    },
+    {
+      "id": "9a3b3c6f-e436-4006-9aa6-b17a11e8e684",
+      "name": "Natuna",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Riau",
+      "destinationId": "osm-393052_10819016",
+      "center": {
+        "lat": 3.93052,
+        "lng": 108.19016
+      }
+    },
+    {
+      "id": "fd6cfc45-557a-4b66-9a1d-8726c7638562",
+      "name": "Nduga",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Pegunungan",
+      "destinationId": "osm--444312_13822483",
+      "center": {
+        "lat": -4.44312,
+        "lng": 138.22483
+      }
+    },
+    {
+      "id": "970488d9-3170-4880-8567-e66abf6b7b9a",
+      "name": "Ngada",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--864995_12098670",
+      "center": {
+        "lat": -8.64995,
+        "lng": 120.9867
+      }
+    },
+    {
+      "id": "967c3696-7e24-4330-bf5b-8d4dafcf60ad",
+      "name": "Nganjuk",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--761502_11194650",
+      "center": {
+        "lat": -7.61502,
+        "lng": 111.9465
+      }
+    },
+    {
+      "id": "7bb17a8e-9f21-4316-b629-4b05293aec93",
+      "name": "Ngawi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--743253_11139070",
+      "center": {
+        "lat": -7.43253,
+        "lng": 111.3907
+      }
+    },
+    {
+      "id": "c02faa0d-5324-4bad-9581-30c64fd68f38",
+      "name": "Nias Barat",
+      "aliases": [
+        "West Nias"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-89649_9734332",
+      "center": {
+        "lat": 0.89649,
+        "lng": 97.34332
+      }
+    },
+    {
+      "id": "9e97180c-8684-459c-bce9-efe7a23a258f",
+      "name": "Nias Regency",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-116668_9797084",
+      "center": {
+        "lat": 1.16668,
+        "lng": 97.97084
+      }
+    },
+    {
+      "id": "d0bc22a1-fa73-4064-96e4-43999c1c67a5",
+      "name": "Nias Selatan",
+      "aliases": [
+        "South Nias"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-6806_9826225",
+      "center": {
+        "lat": 0.06806,
+        "lng": 98.26225
+      }
+    },
+    {
+      "id": "ebe87b03-ad1c-4d80-8f1e-7ce21bc69c9a",
+      "name": "Nias Utara",
+      "aliases": [
+        "North Nias"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-137476_9714456",
+      "center": {
+        "lat": 1.37476,
+        "lng": 97.14456
+      }
+    },
+    {
+      "id": "1e334f3d-5f19-4340-a257-6e02117106c9",
+      "name": "Nunukan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Utara",
+      "destinationId": "osm-390746_11704234",
+      "center": {
+        "lat": 3.90746,
+        "lng": 117.04234
+      }
+    },
+    {
+      "id": "762cc867-143c-4290-b6da-27c6f39ace8a",
+      "name": "Ogan Ilir",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--340772_10465085",
+      "center": {
+        "lat": -3.40772,
+        "lng": 104.65085
+      }
+    },
+    {
+      "id": "e5b2d337-0329-448d-b042-eeca37ba9d06",
+      "name": "Ogan Komering Ilir",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--332885_10539978",
+      "center": {
+        "lat": -3.32885,
+        "lng": 105.39978
+      }
+    },
+    {
+      "id": "04fa0a8e-8196-41dd-b156-6b7f8b0bc42d",
+      "name": "Ogan Komering Ulu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--411010_10400828",
+      "center": {
+        "lat": -4.1101,
+        "lng": 104.00828
+      }
+    },
+    {
+      "id": "4b06dde0-681d-4cb6-ac53-eefea7af4a32",
+      "name": "Ogan Komering Ulu Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--457023_10392495",
+      "center": {
+        "lat": -4.57023,
+        "lng": 103.92495
+      }
+    },
+    {
+      "id": "2f6774a3-5a50-4c99-83a8-468a2e5e5e0c",
+      "name": "Ogan Komering Ulu Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--411601_10455849",
+      "center": {
+        "lat": -4.11601,
+        "lng": 104.55849
+      }
+    },
+    {
+      "id": "1de770a2-f6e8-47bb-872b-cc12b57c7218",
+      "name": "Pacitan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--810172_11114468",
+      "center": {
+        "lat": -8.10172,
+        "lng": 111.14468
+      }
+    },
+    {
+      "id": "36a6a5b8-1b80-458e-9532-a8209e7fb178",
+      "name": "Padang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--92476_10036325",
+      "center": {
+        "lat": -0.92476,
+        "lng": 100.36325
+      }
+    },
+    {
+      "id": "db1ba704-f4bf-4ea5-a3c7-0e5b9537ac03",
+      "name": "Padang Lawas",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-115280_9981721",
+      "center": {
+        "lat": 1.1528,
+        "lng": 99.81721
+      }
+    },
+    {
+      "id": "573cfd18-b467-420c-8b2b-deed84ced130",
+      "name": "Padang Panjang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--46546_10039325",
+      "center": {
+        "lat": -0.46546,
+        "lng": 100.39325
+      }
+    },
+    {
+      "id": "0f8557fe-732d-4d9f-a73b-42d5f0345d5e",
+      "name": "Padang Pariaman",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--56909_10027703",
+      "center": {
+        "lat": -0.56909,
+        "lng": 100.27703
+      }
+    },
+    {
+      "id": "e75b9232-8d51-4720-9ed3-67a4baaaa9d6",
+      "name": "Padangsidimpuan",
+      "aliases": [
+        "City of Padang Sidimpuan"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-138940_9928461",
+      "center": {
+        "lat": 1.3894,
+        "lng": 99.28461
+      }
+    },
+    {
+      "id": "b27554a9-6234-452f-b7a8-ff550e5af201",
+      "name": "Pagar Alam",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--412589_10326240",
+      "center": {
+        "lat": -4.12589,
+        "lng": 103.2624
+      }
+    },
+    {
+      "id": "a821b3ba-91e9-4bbf-873c-0a85a33bec8a",
+      "name": "Palangka Raya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--220729_11391644",
+      "center": {
+        "lat": -2.20729,
+        "lng": 113.91644
+      }
+    },
+    {
+      "id": "28740671-67dd-4c0b-970a-bea01482de77",
+      "name": "Palembang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--298882_10475684",
+      "center": {
+        "lat": -2.98882,
+        "lng": 104.75684
+      }
+    },
+    {
+      "id": "7a854797-cc9d-478d-b2b8-afa0e14db91c",
+      "name": "Palopo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--299963_12019206",
+      "center": {
+        "lat": -2.99963,
+        "lng": 120.19206
+      }
+    },
+    {
+      "id": "0d089289-a61d-4085-bf86-6372c944f309",
+      "name": "Palu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm--90515_11987223",
+      "center": {
+        "lat": -0.90515,
+        "lng": 119.87223
+      }
+    },
+    {
+      "id": "dd118814-37fc-43e7-aa54-38ba59014c09",
+      "name": "Pamekasan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--707081_11350039",
+      "center": {
+        "lat": -7.07081,
+        "lng": 113.50039
+      }
+    },
+    {
+      "id": "2e6c3be7-8b12-4262-ab50-91e5b12a6edc",
+      "name": "Pandeglang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Banten",
+      "destinationId": "osm--654738_10579949",
+      "center": {
+        "lat": -6.54738,
+        "lng": 105.79949
+      }
+    },
+    {
+      "id": "411701e7-cffc-4375-851b-d2809d4eadec",
+      "name": "Pangandaran",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--764080_10855672",
+      "center": {
+        "lat": -7.6408,
+        "lng": 108.55672
+      }
+    },
+    {
+      "id": "d55f9f1d-53ea-4cff-b305-a05284e4dc0d",
+      "name": "Pangkajene dan Kepulauan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--483468_11954518",
+      "center": {
+        "lat": -4.83468,
+        "lng": 119.54518
+      }
+    },
+    {
+      "id": "9b085f9c-6a08-4698-afda-8fe20a9a7f7b",
+      "name": "Pangkalpinang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kepulauan Bangka Belitung",
+      "destinationId": "osm--212067_10611346",
+      "center": {
+        "lat": -2.12067,
+        "lng": 106.11346
+      }
+    },
+    {
+      "id": "ef8a5b86-e831-4278-bd8c-41447bda470e",
+      "name": "Paniai",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Tengah",
+      "destinationId": "osm--374264_13637780",
+      "center": {
+        "lat": -3.74264,
+        "lng": 136.3778
+      }
+    },
+    {
+      "id": "7b174a3c-c583-4275-8546-b41beb47134a",
+      "name": "Parepare",
+      "aliases": [
+        "Pare-Pare"
+      ],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--400571_11962360",
+      "center": {
+        "lat": -4.00571,
+        "lng": 119.6236
+      }
+    },
+    {
+      "id": "6d8733c5-b73b-49d6-8287-de29e248793e",
+      "name": "Pariaman",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--62639_10011778",
+      "center": {
+        "lat": -0.62639,
+        "lng": 100.11778
+      }
+    },
+    {
+      "id": "9e3e296a-8939-4cfe-a73f-506908cbabc9",
+      "name": "Parigi Moutong",
+      "aliases": [
+        "Parigi Moutong Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm--23836_11995994",
+      "center": {
+        "lat": -0.23836,
+        "lng": 119.95994
+      }
+    },
+    {
+      "id": "ef9b3bab-85b5-4b8c-9cd0-51cff4c3c2a3",
+      "name": "Pasaman",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm-39740_10002499",
+      "center": {
+        "lat": 0.3974,
+        "lng": 100.02499
+      }
+    },
+    {
+      "id": "911cc46c-585f-4de4-88a2-15d6201d0fef",
+      "name": "Pasaman Barat",
+      "aliases": [
+        "West Pasaman"
+      ],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm-18754_9969352",
+      "center": {
+        "lat": 0.18754,
+        "lng": 99.69352
+      }
+    },
+    {
+      "id": "50c39dbc-6754-4c52-b877-99d409b4ffc8",
+      "name": "Pasangkayu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Barat",
+      "destinationId": "osm--134474_11937952",
+      "center": {
+        "lat": -1.34474,
+        "lng": 119.37952
+      }
+    },
+    {
+      "id": "a5999035-670b-44a0-bbf7-09149c0bf305",
+      "name": "Paser",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Timur",
+      "destinationId": "osm--168967_11601582",
+      "center": {
+        "lat": -1.68967,
+        "lng": 116.01582
+      }
+    },
+    {
+      "id": "57dce06a-5299-4d8f-94b5-4129551446e0",
+      "name": "Pasuruan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--775081_11281849",
+      "center": {
+        "lat": -7.75081,
+        "lng": 112.81849
+      }
+    },
+    {
+      "id": "2dd2d4dc-8903-43f7-9df6-55d9a1f5e3c7",
+      "name": "Pati",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--675341_11103999",
+      "center": {
+        "lat": -6.75341,
+        "lng": 111.03999
+      }
+    },
+    {
+      "id": "55ecba8f-b2c5-4c96-801e-c9f4e725df61",
+      "name": "Payakumbuh",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--22427_10063194",
+      "center": {
+        "lat": -0.22427,
+        "lng": 100.63194
+      }
+    },
+    {
+      "id": "116ed055-1412-447b-a247-39ef89a10c05",
+      "name": "Pegunungan Arfak",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Barat",
+      "destinationId": "osm--126119_13364921",
+      "center": {
+        "lat": -1.26119,
+        "lng": 133.64921
+      }
+    },
+    {
+      "id": "2f288984-a0b1-44b4-85d0-54a6c20bb2d2",
+      "name": "Pegunungan Bintang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Pegunungan",
+      "destinationId": "osm--447549_14055767",
+      "center": {
+        "lat": -4.47549,
+        "lng": 140.55767
+      }
+    },
+    {
+      "id": "0bbc1e02-6740-46e1-afa0-b8e161c7f4fd",
+      "name": "Pekalongan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--704185_10961988",
+      "center": {
+        "lat": -7.04185,
+        "lng": 109.61988
+      }
+    },
+    {
+      "id": "595b3d01-1bfd-4000-b899-958c435ebcc3",
+      "name": "Pekanbaru",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Riau",
+      "destinationId": "osm-52625_10145157",
+      "center": {
+        "lat": 0.52625,
+        "lng": 101.45157
+      }
+    },
+    {
+      "id": "48fc8ae4-662d-47da-89d7-dc79451c6e04",
+      "name": "Pelalawan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Riau",
+      "destinationId": "osm-23840_10226192",
+      "center": {
+        "lat": 0.2384,
+        "lng": 102.26192
+      }
+    },
+    {
+      "id": "235af83f-6692-4b9a-8d6e-858661770d2e",
+      "name": "Pemalang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--701108_10939141",
+      "center": {
+        "lat": -7.01108,
+        "lng": 109.39141
+      }
+    },
+    {
+      "id": "ea0ac9b1-4ceb-4e3c-8809-6f278dc4aaf2",
+      "name": "Penajam Paser Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Timur",
+      "destinationId": "osm--119739_11656730",
+      "center": {
+        "lat": -1.19739,
+        "lng": 116.5673
+      }
+    },
+    {
+      "id": "80dcb44a-d551-4859-9b4e-9fefbb612636",
+      "name": "Penukal Abab Lematang Ilir",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--321400_10400770",
+      "center": {
+        "lat": -3.214,
+        "lng": 104.0077
+      }
+    },
+    {
+      "id": "5b618862-967d-4b91-bd03-6cab2d2c7a70",
+      "name": "Pesawaran",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--545596_10508469",
+      "center": {
+        "lat": -5.45596,
+        "lng": 105.08469
+      }
+    },
+    {
+      "id": "0087c2d8-31e3-4f07-8d81-2ea505f96648",
+      "name": "Pesisir Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--536694_10418664",
+      "center": {
+        "lat": -5.36694,
+        "lng": 104.18664
+      }
+    },
+    {
+      "id": "6106b794-03bb-473e-bc67-b639aac772a7",
+      "name": "Pesisir Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--171858_10092703",
+      "center": {
+        "lat": -1.71858,
+        "lng": 100.92703
+      }
+    },
+    {
+      "id": "d69cb169-9596-4c71-ab80-962aecd372fc",
+      "name": "Pidie",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-511430_9594128",
+      "center": {
+        "lat": 5.1143,
+        "lng": 95.94128
+      }
+    },
+    {
+      "id": "b8b5ac16-1a47-47e1-8751-98b60b3f2a43",
+      "name": "Pidie Jaya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-510477_9621166",
+      "center": {
+        "lat": 5.10477,
+        "lng": 96.21166
+      }
+    },
+    {
+      "id": "9207d8fe-5d48-4ad9-8fe4-a43865fc135b",
+      "name": "Pinrang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--365712_11960379",
+      "center": {
+        "lat": -3.65712,
+        "lng": 119.60379
+      }
+    },
+    {
+      "id": "00b731b6-28d8-422b-aa54-ab173392d2a7",
+      "name": "Pohuwato",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Gorontalo",
+      "destinationId": "osm-70182_12164708",
+      "center": {
+        "lat": 0.70182,
+        "lng": 121.64708
+      }
+    },
+    {
+      "id": "6d223dfa-39f9-4fb9-98ed-f2a4091d20b9",
+      "name": "Polewali Mandar",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Barat",
+      "destinationId": "osm--330319_11914506",
+      "center": {
+        "lat": -3.30319,
+        "lng": 119.14506
+      }
+    },
+    {
+      "id": "8a314fa0-0bc5-48cb-a02c-7037e357f3a4",
+      "name": "Ponorogo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--797123_11149889",
+      "center": {
+        "lat": -7.97123,
+        "lng": 111.49889
+      }
+    },
+    {
+      "id": "06051f1f-74b2-4e1b-b497-99b1570a076a",
+      "name": "Pontianak",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm--2269_10934474",
+      "center": {
+        "lat": -0.02269,
+        "lng": 109.34474
+      }
+    },
+    {
+      "id": "c60102e3-e8b3-421c-9509-2d4767d28407",
+      "name": "Poso",
+      "aliases": [
+        "Poso Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm--165685_12054215",
+      "center": {
+        "lat": -1.65685,
+        "lng": 120.54215
+      }
+    },
+    {
+      "id": "e97ab0e0-7e20-4f64-9f59-35aa681e4b55",
+      "name": "Prabumulih",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--343827_10423103",
+      "center": {
+        "lat": -3.43827,
+        "lng": 104.23103
+      }
+    },
+    {
+      "id": "cf7a8209-b248-44a7-a23f-4773669f9ab2",
+      "name": "Pringsewu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--536669_10497221",
+      "center": {
+        "lat": -5.36669,
+        "lng": 104.97221
+      }
+    },
+    {
+      "id": "e434ee64-8ee8-4799-9f27-0d30a628831d",
+      "name": "Probolinggo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--786316_11330510",
+      "center": {
+        "lat": -7.86316,
+        "lng": 113.3051
+      }
+    },
+    {
+      "id": "ccfb3203-43bf-45f1-927e-160fa65bc82f",
+      "name": "Pulang Pisau",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--249317_11404047",
+      "center": {
+        "lat": -2.49317,
+        "lng": 114.04047
+      }
+    },
+    {
+      "id": "19060f5d-aff2-4d4c-9562-b5c6c6aa43ec",
+      "name": "Pulau Morotai",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku Utara",
+      "destinationId": "osm-231292_12844186",
+      "center": {
+        "lat": 2.31292,
+        "lng": 128.44186
+      }
+    },
+    {
+      "id": "32018fe9-4e53-4f76-851e-db28c261c27c",
+      "name": "Pulau Taliabu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku Utara",
+      "destinationId": "osm--183148_12482999",
+      "center": {
+        "lat": -1.83148,
+        "lng": 124.82999
+      }
+    },
+    {
+      "id": "b547a652-84cc-4206-8605-ad6185cf2773",
+      "name": "Puncak",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Tengah",
+      "destinationId": "osm--362565_13748925",
+      "center": {
+        "lat": -3.62565,
+        "lng": 137.48925
+      }
+    },
+    {
+      "id": "b16a3df7-f67f-4bfc-b766-c5b7df748011",
+      "name": "Puncak Jaya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Tengah",
+      "destinationId": "osm--342829_13777219",
+      "center": {
+        "lat": -3.42829,
+        "lng": 137.77219
+      }
+    },
+    {
+      "id": "478a61eb-7991-4560-af33-a84173fb685f",
+      "name": "Purbalingga",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--732733_10939989",
+      "center": {
+        "lat": -7.32733,
+        "lng": 109.39989
+      }
+    },
+    {
+      "id": "b7070f73-eec9-4b64-965c-2c48cc56dd7a",
+      "name": "Purwakarta",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--655567_10744213",
+      "center": {
+        "lat": -6.55567,
+        "lng": 107.44213
+      }
+    },
+    {
+      "id": "7997b735-78c2-4c88-9ece-065ce9a7cff9",
+      "name": "Purworejo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--770752_10996648",
+      "center": {
+        "lat": -7.70752,
+        "lng": 109.96648
+      }
+    },
+    {
+      "id": "d5241566-04f0-42b7-9eb0-d5be383c7874",
+      "name": "Raja Ampat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Barat Daya",
+      "destinationId": "osm--71256_13030344",
+      "center": {
+        "lat": -0.71256,
+        "lng": 130.30344
+      }
+    },
+    {
+      "id": "2d5fb9da-fd6f-40c6-ab5e-077ec47c3d87",
+      "name": "Rejang Lebong",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bengkulu",
+      "destinationId": "osm--343890_10269848",
+      "center": {
+        "lat": -3.4389,
+        "lng": 102.69848
+      }
+    },
+    {
+      "id": "1d82a057-a1d7-4c6c-adef-d56852be1bd3",
+      "name": "Rembang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--676986_11145567",
+      "center": {
+        "lat": -6.76986,
+        "lng": 111.45567
+      }
+    },
+    {
+      "id": "5910eded-3bc6-4202-bf70-67cf21f4efe0",
+      "name": "Rokan Hilir",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Riau",
+      "destinationId": "osm-222434_10069682",
+      "center": {
+        "lat": 2.22434,
+        "lng": 100.69682
+      }
+    },
+    {
+      "id": "a717fe3c-8ab6-41fc-84d0-3baa53a45760",
+      "name": "Rokan Hulu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Riau",
+      "destinationId": "osm-90431_10045737",
+      "center": {
+        "lat": 0.90431,
+        "lng": 100.45737
+      }
+    },
+    {
+      "id": "7afbc521-08e4-44b2-98bf-eee75ff850e5",
+      "name": "Rote Ndao",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--1068703_12320843",
+      "center": {
+        "lat": -10.68703,
+        "lng": 123.20843
+      }
+    },
+    {
+      "id": "9123da8c-caa1-408d-8fff-5219e3272489",
+      "name": "Sabang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-583944_9533748",
+      "center": {
+        "lat": 5.83944,
+        "lng": 95.33748
+      }
+    },
+    {
+      "id": "2fbd76f8-0811-466b-82c9-b0e5b1e9911c",
+      "name": "Sabu Raijua",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--1052223_12188847",
+      "center": {
+        "lat": -10.52223,
+        "lng": 121.88847
+      }
+    },
+    {
+      "id": "3c77de65-ae5d-4cda-83d2-409d7d365fec",
+      "name": "Salatiga",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--733737_11049877",
+      "center": {
+        "lat": -7.33737,
+        "lng": 110.49877
+      }
+    },
+    {
+      "id": "0acb2cbf-ae8b-4013-ab4e-822591c2272b",
+      "name": "Samarinda",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Timur",
+      "destinationId": "osm--50178_11713931",
+      "center": {
+        "lat": -0.50178,
+        "lng": 117.13931
+      }
+    },
+    {
+      "id": "4174062e-99b0-4f26-8a69-c75704f53b5d",
+      "name": "Sambas",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm-152191_10941380",
+      "center": {
+        "lat": 1.52191,
+        "lng": 109.4138
+      }
+    },
+    {
+      "id": "394e2b12-1dfa-483c-a517-5e8eb3896da7",
+      "name": "Samosir",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-259363_9880109",
+      "center": {
+        "lat": 2.59363,
+        "lng": 98.80109
+      }
+    },
+    {
+      "id": "986b1110-1307-4ed0-aec0-85917cf64adb",
+      "name": "Sampang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--705782_11325406",
+      "center": {
+        "lat": -7.05782,
+        "lng": 113.25406
+      }
+    },
+    {
+      "id": "ed75b8a7-b6b9-454c-8588-0b5f629088ef",
+      "name": "Sanggau",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm-35023_11054704",
+      "center": {
+        "lat": 0.35023,
+        "lng": 110.54704
+      }
+    },
+    {
+      "id": "d2b113f6-6fbb-4904-b856-8208593a95fa",
+      "name": "Sarmi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua",
+      "destinationId": "osm--255629_13910773",
+      "center": {
+        "lat": -2.55629,
+        "lng": 139.10773
+      }
+    },
+    {
+      "id": "51fddae1-bf52-406a-b66c-71f10936fc84",
+      "name": "Sarolangun",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jambi",
+      "destinationId": "osm--233125_10262480",
+      "center": {
+        "lat": -2.33125,
+        "lng": 102.6248
+      }
+    },
+    {
+      "id": "2689b143-61b0-45ba-b402-dc4750847afb",
+      "name": "Sawahlunto",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--68181_10077856",
+      "center": {
+        "lat": -0.68181,
+        "lng": 100.77856
+      }
+    },
+    {
+      "id": "d5ce6d42-c526-4e5e-ba46-285839c8f16b",
+      "name": "Sekadau",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm-2191_11088834",
+      "center": {
+        "lat": 0.02191,
+        "lng": 110.88834
+      }
+    },
+    {
+      "id": "7b34c4c0-69d7-41ca-b8bf-8a3dfe093f66",
+      "name": "Seluma",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bengkulu",
+      "destinationId": "osm--407683_10267179",
+      "center": {
+        "lat": -4.07683,
+        "lng": 102.67179
+      }
+    },
+    {
+      "id": "d9d60005-d959-4e57-801d-1eba2b94da25",
+      "name": "Seram Bagian Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku",
+      "destinationId": "osm--316421_12848365",
+      "center": {
+        "lat": -3.16421,
+        "lng": 128.48365
+      }
+    },
+    {
+      "id": "769c32ec-c40b-4895-aed5-598434353dba",
+      "name": "Seram Bagian Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku",
+      "destinationId": "osm--342316_13039109",
+      "center": {
+        "lat": -3.42316,
+        "lng": 130.39109
+      }
+    },
+    {
+      "id": "c3fb13a1-c557-4ac0-9d3a-71f5fcc03bc7",
+      "name": "Serang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Banten",
+      "destinationId": "osm--611697_10615180",
+      "center": {
+        "lat": -6.11697,
+        "lng": 106.1518
+      }
+    },
+    {
+      "id": "6b269fcc-b3e9-4d5d-a6b4-90d68a08c422",
+      "name": "Seruyan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--212018_11216503",
+      "center": {
+        "lat": -2.12018,
+        "lng": 112.16503
+      }
+    },
+    {
+      "id": "5c295bad-07ac-4ae2-906c-cb7cf9aa89d4",
+      "name": "Siak",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Riau",
+      "destinationId": "osm-82753_10184620",
+      "center": {
+        "lat": 0.82753,
+        "lng": 101.8462
+      }
+    },
+    {
+      "id": "546c0de4-a1fd-4160-979a-8d4da948081f",
+      "name": "Sidenreng Rappang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--380786_12004501",
+      "center": {
+        "lat": -3.80786,
+        "lng": 120.04501
+      }
+    },
+    {
+      "id": "d15fc05b-753c-4b41-bc6e-4c8e7ef04fa9",
+      "name": "Sidoarjo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--745398_11265939",
+      "center": {
+        "lat": -7.45398,
+        "lng": 112.65939
+      }
+    },
+    {
+      "id": "e96788f7-50c5-4cf5-a908-f5f9c863b6ba",
+      "name": "Sigi",
+      "aliases": [
+        "Sigi Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm--132116_11999873",
+      "center": {
+        "lat": -1.32116,
+        "lng": 119.99873
+      }
+    },
+    {
+      "id": "9c53db58-59c4-44a0-b5b3-ee29bf844114",
+      "name": "Sijunjung",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--65131_10107076",
+      "center": {
+        "lat": -0.65131,
+        "lng": 101.07076
+      }
+    },
+    {
+      "id": "445a98fb-70e4-4c83-b330-d92ff89b8fa8",
+      "name": "Sikka",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--859464_12208955",
+      "center": {
+        "lat": -8.59464,
+        "lng": 122.08955
+      }
+    },
+    {
+      "id": "2b8edad4-675f-4291-a56e-19c3772a07e4",
+      "name": "Simalungun",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-295071_9878431",
+      "center": {
+        "lat": 2.95071,
+        "lng": 98.78431
+      }
+    },
+    {
+      "id": "da0feea5-d001-4984-a6bf-db012b0ab2b1",
+      "name": "Simeulue",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-262903_9602207",
+      "center": {
+        "lat": 2.62903,
+        "lng": 96.02207
+      }
+    },
+    {
+      "id": "d6d5b3f0-f275-478f-af30-b7465bdb7d30",
+      "name": "Singkawang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm-90699_10898896",
+      "center": {
+        "lat": 0.90699,
+        "lng": 108.98896
+      }
+    },
+    {
+      "id": "08b054cc-e50e-4de4-8c28-5d2fb85e37e4",
+      "name": "Sinjai",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--520067_12014418",
+      "center": {
+        "lat": -5.20067,
+        "lng": 120.14418
+      }
+    },
+    {
+      "id": "f9bac6ae-ab74-478c-8186-3a4624eff07e",
+      "name": "Sintang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm-6360_11148663",
+      "center": {
+        "lat": 0.0636,
+        "lng": 111.48663
+      }
+    },
+    {
+      "id": "5a19b020-8fcc-45f9-b5f2-13c23faecb08",
+      "name": "Situbondo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--779861_11426475",
+      "center": {
+        "lat": -7.79861,
+        "lng": 114.26475
+      }
+    },
+    {
+      "id": "a1dff8b8-758b-49d0-8f0f-9a86c7068d62",
+      "name": "Sleman",
+      "aliases": [
+        "Sleman Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Daerah Istimewa Yogyakarta",
+      "destinationId": "osm--768942_11038129",
+      "center": {
+        "lat": -7.68942,
+        "lng": 110.38129
+      }
+    },
+    {
+      "id": "8f9ca74d-4fb6-4147-bb91-66b17cb9940c",
+      "name": "Solok",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--93103_10080432",
+      "center": {
+        "lat": -0.93103,
+        "lng": 100.80432
+      }
+    },
+    {
+      "id": "e5db8e8f-9712-4d10-bfce-e363b58f1c63",
+      "name": "Solok Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--136485_10126855",
+      "center": {
+        "lat": -1.36485,
+        "lng": 101.26855
+      }
+    },
+    {
+      "id": "13d28bea-1be5-4060-99d3-24d78eb9e459",
+      "name": "Soppeng",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--431887_11991851",
+      "center": {
+        "lat": -4.31887,
+        "lng": 119.91851
+      }
+    },
+    {
+      "id": "fadd4da8-36c0-41d2-a183-7c41ff1c320b",
+      "name": "Sorong",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Barat Daya",
+      "destinationId": "osm--115476_13153361",
+      "center": {
+        "lat": -1.15476,
+        "lng": 131.53361
+      }
+    },
+    {
+      "id": "37fd9fa8-aa38-47c0-b14e-7c5373672e00",
+      "name": "Sorong Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Barat Daya",
+      "destinationId": "osm--164305_13225495",
+      "center": {
+        "lat": -1.64305,
+        "lng": 132.25495
+      }
+    },
+    {
+      "id": "14ea7411-52d4-43f6-ba75-07d699b2693c",
+      "name": "Sragen",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--739246_11095302",
+      "center": {
+        "lat": -7.39246,
+        "lng": 110.95302
+      }
+    },
+    {
+      "id": "85a937b0-0890-45aa-97b5-2177a82580ca",
+      "name": "Subang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--656898_10775874",
+      "center": {
+        "lat": -6.56898,
+        "lng": 107.75874
+      }
+    },
+    {
+      "id": "e8c40e0d-ed60-4025-8442-d315fea01ee4",
+      "name": "Subulussalam",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Aceh",
+      "destinationId": "osm-275371_9792816",
+      "center": {
+        "lat": 2.75371,
+        "lng": 97.92816
+      }
+    },
+    {
+      "id": "a1bc8e86-e97c-481f-939c-27e890a788b3",
+      "name": "Sukabumi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--691993_10692651",
+      "center": {
+        "lat": -6.91993,
+        "lng": 106.92651
+      }
+    },
+    {
+      "id": "c1a993e6-3455-4528-9399-7e76eeef218d",
+      "name": "Sukamara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--256025_11118378",
+      "center": {
+        "lat": -2.56025,
+        "lng": 111.18378
+      }
+    },
+    {
+      "id": "6d02db62-a153-4c2f-aca4-6dd97964cf05",
+      "name": "Sukoharjo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--768150_11087003",
+      "center": {
+        "lat": -7.6815,
+        "lng": 110.87003
+      }
+    },
+    {
+      "id": "56f8c1de-9a08-44d8-b2a9-05c9ce68d43d",
+      "name": "Sumba Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--958571_11944395",
+      "center": {
+        "lat": -9.58571,
+        "lng": 119.44395
+      }
+    },
+    {
+      "id": "93ab8d65-527f-4bea-a7ae-a8eb297b917c",
+      "name": "Sumba Barat Daya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--953782_11916231",
+      "center": {
+        "lat": -9.53782,
+        "lng": 119.16231
+      }
+    },
+    {
+      "id": "828bbd7d-c8aa-44ee-b1d9-1d3c0b626371",
+      "name": "Sumba Tengah",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--959358_11966628",
+      "center": {
+        "lat": -9.59358,
+        "lng": 119.66628
+      }
+    },
+    {
+      "id": "92f522da-0b88-4206-9813-dc2fcdc802bc",
+      "name": "Sumba Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--979460_12018064",
+      "center": {
+        "lat": -9.7946,
+        "lng": 120.18064
+      }
+    },
+    {
+      "id": "20be0c7d-8d70-4afd-adfe-c253f579ee2c",
+      "name": "Sumbawa",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Barat",
+      "destinationId": "osm--873413_11749599",
+      "center": {
+        "lat": -8.73413,
+        "lng": 117.49599
+      }
+    },
+    {
+      "id": "390ccda0-0432-44a2-86d3-a9817965aed8",
+      "name": "Sumbawa Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Barat",
+      "destinationId": "osm--881239_11694230",
+      "center": {
+        "lat": -8.81239,
+        "lng": 116.9423
+      }
+    },
+    {
+      "id": "c7499a94-a46c-4b98-ad45-cb6253d5b39b",
+      "name": "Sumedang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--685972_10792070",
+      "center": {
+        "lat": -6.85972,
+        "lng": 107.9207
+      }
+    },
+    {
+      "id": "9b9a34ac-8739-4e43-8b88-6e3128d30031",
+      "name": "Sumenep",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--699918_11383768",
+      "center": {
+        "lat": -6.99918,
+        "lng": 113.83768
+      }
+    },
+    {
+      "id": "ff3589f5-1958-410d-b497-f622fb46a4a8",
+      "name": "Sungai Penuh",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jambi",
+      "destinationId": "osm--207068_10139611",
+      "center": {
+        "lat": -2.07068,
+        "lng": 101.39611
+      }
+    },
+    {
+      "id": "2e11dba3-b109-46dd-bab8-095fafb82924",
+      "name": "Supiori",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua",
+      "destinationId": "osm--75360_13563497",
+      "center": {
+        "lat": -0.7536,
+        "lng": 135.63497
+      }
+    },
+    {
+      "id": "42a29029-5187-4fed-88c3-b13d90989b94",
+      "name": "Surabaya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--724628_11273776",
+      "center": {
+        "lat": -7.24628,
+        "lng": 112.73776
+      }
+    },
+    {
+      "id": "2a527636-153b-4cd5-b256-35de553aa4e7",
+      "name": "Surakarta",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--756925_11082845",
+      "center": {
+        "lat": -7.56925,
+        "lng": 110.82845
+      }
+    },
+    {
+      "id": "e2c011e5-d7a6-42ae-bc1d-10e94045713d",
+      "name": "Tabalong",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--183632_11551554",
+      "center": {
+        "lat": -1.83632,
+        "lng": 115.51554
+      }
+    },
+    {
+      "id": "cbf35b61-5ec7-4cd8-a71b-4192a1a3253e",
+      "name": "Tabanan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Bali",
+      "destinationId": "osm--844026_11507158",
+      "center": {
+        "lat": -8.44026,
+        "lng": 115.07158
+      }
+    },
+    {
+      "id": "c0eba447-a196-47e1-aad2-dc8a941d3298",
+      "name": "Takalar",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--540665_11953754",
+      "center": {
+        "lat": -5.40665,
+        "lng": 119.53754
+      }
+    },
+    {
+      "id": "b3f7bf85-c4e3-4d2d-aba0-4aa965fdf34f",
+      "name": "Tambrauw",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Barat Daya",
+      "destinationId": "osm--85013_13272435",
+      "center": {
+        "lat": -0.85013,
+        "lng": 132.72435
+      }
+    },
+    {
+      "id": "f78b5ef3-c859-4cf7-9140-810a115160ac",
+      "name": "Tana Tidung",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Utara",
+      "destinationId": "osm-360790_11690330",
+      "center": {
+        "lat": 3.6079,
+        "lng": 116.9033
+      }
+    },
+    {
+      "id": "6614d10e-3400-4ff8-9bdd-2a0245ca7ef4",
+      "name": "Tana Toraja",
+      "aliases": [
+        "Tana Toraja Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--311694_11969377",
+      "center": {
+        "lat": -3.11694,
+        "lng": 119.69377
+      }
+    },
+    {
+      "id": "ecfc8428-4060-44e1-bd8d-77b0827a945e",
+      "name": "Tanah Bumbu",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--344733_11570640",
+      "center": {
+        "lat": -3.44733,
+        "lng": 115.7064
+      }
+    },
+    {
+      "id": "4e722263-b7aa-425b-9fd6-f90f525c9904",
+      "name": "Tanah Datar",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--46900_10063615",
+      "center": {
+        "lat": -0.469,
+        "lng": 100.63615
+      }
+    },
+    {
+      "id": "a3ff7e1f-a119-48cf-8cb8-46e122304a7a",
+      "name": "Tanah Laut",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--384404_11498885",
+      "center": {
+        "lat": -3.84404,
+        "lng": 114.98885
+      }
+    },
+    {
+      "id": "222e0d9d-37ac-49c9-839d-69727f2c896a",
+      "name": "Tangerang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Banten",
+      "destinationId": "osm--617619_10663822",
+      "center": {
+        "lat": -6.17619,
+        "lng": 106.63822
+      }
+    },
+    {
+      "id": "2ee993cc-f6fc-4ba5-b9cf-ad7754f038f4",
+      "name": "Tangerang Selatan",
+      "aliases": [
+        "South Tangerang"
+      ],
+      "subtype": "county",
+      "regionName": "Banten",
+      "destinationId": "osm--632270_10670858",
+      "center": {
+        "lat": -6.3227,
+        "lng": 106.70858
+      }
+    },
+    {
+      "id": "b6bd094d-6ab3-4332-852e-be94608fe7e3",
+      "name": "Tanggamus",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--551405_10477714",
+      "center": {
+        "lat": -5.51405,
+        "lng": 104.77714
+      }
+    },
+    {
+      "id": "2ea34d95-c625-4779-a075-824803a2e90d",
+      "name": "Tanjung Jabung Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jambi",
+      "destinationId": "osm--104907_10310972",
+      "center": {
+        "lat": -1.04907,
+        "lng": 103.10972
+      }
+    },
+    {
+      "id": "473d0cdd-6c24-41dd-89d1-43dcb0131df2",
+      "name": "Tanjung Jabung Timur",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jambi",
+      "destinationId": "osm--120969_10421986",
+      "center": {
+        "lat": -1.20969,
+        "lng": 104.21986
+      }
+    },
+    {
+      "id": "0e3dc6e9-b4d9-4053-b052-0f0adf76852a",
+      "name": "Tanjungpinang",
+      "aliases": [
+        "Tanjung Pinang"
+      ],
+      "subtype": "county",
+      "regionName": "Kepulauan Riau",
+      "destinationId": "osm-92369_10444610",
+      "center": {
+        "lat": 0.92369,
+        "lng": 104.4461
+      }
+    },
+    {
+      "id": "59c93cd8-caac-48c8-a7e2-2fe1601d0e18",
+      "name": "Tapin",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--286227_11501097",
+      "center": {
+        "lat": -2.86227,
+        "lng": 115.01097
+      }
+    },
+    {
+      "id": "496ac247-ca68-4561-9a1a-3aa7187f2110",
+      "name": "Tarakan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Kalimantan Utara",
+      "destinationId": "osm-330002_11763301",
+      "center": {
+        "lat": 3.30002,
+        "lng": 117.63301
+      }
+    },
+    {
+      "id": "b49844f5-637e-4d64-9dbf-a8687d6c7b3b",
+      "name": "Tasikmalaya",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--742717_10806843",
+      "center": {
+        "lat": -7.42717,
+        "lng": 108.06843
+      }
+    },
+    {
+      "id": "c5a79cb2-e449-4cc0-a56a-d693c305dad7",
+      "name": "Tebo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jambi",
+      "destinationId": "osm--138784_10241741",
+      "center": {
+        "lat": -1.38784,
+        "lng": 102.41741
+      }
+    },
+    {
+      "id": "e1a88369-17b7-41df-bb9c-a42a6d92330a",
+      "name": "Tegal",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--686981_10911506",
+      "center": {
+        "lat": -6.86981,
+        "lng": 109.11506
+      }
+    },
+    {
+      "id": "85a9d271-2d77-4ff7-9373-6e0c269aefd9",
+      "name": "Teluk Bintuni",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Barat",
+      "destinationId": "osm--218453_13334336",
+      "center": {
+        "lat": -2.18453,
+        "lng": 133.34336
+      }
+    },
+    {
+      "id": "5ff36190-95d4-4fb8-9830-e58f6623445d",
+      "name": "Teluk Wondama",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Barat",
+      "destinationId": "osm--263253_13456614",
+      "center": {
+        "lat": -2.63253,
+        "lng": 134.56614
+      }
+    },
+    {
+      "id": "ff6d5ed3-b4d8-4444-bd6f-281c90e1eb55",
+      "name": "Temanggung",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--723976_11012166",
+      "center": {
+        "lat": -7.23976,
+        "lng": 110.12166
+      }
+    },
+    {
+      "id": "f1f9eccb-c143-46c8-b3dd-5bb4087abf71",
+      "name": "Ternate",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku Utara",
+      "destinationId": "osm-81040_12734097",
+      "center": {
+        "lat": 0.8104,
+        "lng": 127.34097
+      }
+    },
+    {
+      "id": "47fcea56-f597-4644-a464-50615326b8ef",
+      "name": "Tidore Kepulauan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku Utara",
+      "destinationId": "osm-38943_12770601",
+      "center": {
+        "lat": 0.38943,
+        "lng": 127.70601
+      }
+    },
+    {
+      "id": "b4137bfb-e17f-4a1e-ad51-d705095d2d79",
+      "name": "Timor Tengah Selatan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--982305_12443560",
+      "center": {
+        "lat": -9.82305,
+        "lng": 124.4356
+      }
+    },
+    {
+      "id": "e3e0a148-8d29-412e-8f4d-6183f0675582",
+      "name": "Timor Tengah Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--934062_12461028",
+      "center": {
+        "lat": -9.34062,
+        "lng": 124.61028
+      }
+    },
+    {
+      "id": "62fbad7e-17b3-49cb-b2d6-56e1ff28d7b2",
+      "name": "Tojo Una-Una",
+      "aliases": [
+        "Tojo Una-Una Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm--121314_12161961",
+      "center": {
+        "lat": -1.21314,
+        "lng": 121.61961
+      }
+    },
+    {
+      "id": "5db390dc-0887-4a84-bbc9-44b77152e78d",
+      "name": "Tolikara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Pegunungan",
+      "destinationId": "osm--344966_13834912",
+      "center": {
+        "lat": -3.44966,
+        "lng": 138.34912
+      }
+    },
+    {
+      "id": "44060f73-473c-4bb5-8d39-fa7ab81272dc",
+      "name": "Tolitoli",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm-97025_12088032",
+      "center": {
+        "lat": 0.97025,
+        "lng": 120.88032
+      }
+    },
+    {
+      "id": "808bfcac-8cd1-4bed-971a-7a996e984721",
+      "name": "Tomohon",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-132559_12483860",
+      "center": {
+        "lat": 1.32559,
+        "lng": 124.8386
+      }
+    },
+    {
+      "id": "86317809-0ed4-4330-92cc-af0a5d2f1923",
+      "name": "Toraja Utara",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--286124_11984202",
+      "center": {
+        "lat": -2.86124,
+        "lng": 119.84202
+      }
+    },
+    {
+      "id": "fba8ecc4-f773-41e6-bf54-671fdf2f2052",
+      "name": "Trenggalek",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--813593_11164021",
+      "center": {
+        "lat": -8.13593,
+        "lng": 111.64021
+      }
+    },
+    {
+      "id": "f25ab440-0b6c-40cf-a1f9-fb50b3eb8e2a",
+      "name": "Tual",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Maluku",
+      "destinationId": "osm--554114_13271879",
+      "center": {
+        "lat": -5.54114,
+        "lng": 132.71879
+      }
+    },
+    {
+      "id": "8d7a8fe6-c0a5-4c91-8132-9f678c7a3bbd",
+      "name": "Tuban",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--695964_11189322",
+      "center": {
+        "lat": -6.95964,
+        "lng": 111.89322
+      }
+    },
+    {
+      "id": "335c6a47-f90d-4f63-a945-24a537a2b038",
+      "name": "Tulang Bawang",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--439803_10555428",
+      "center": {
+        "lat": -4.39803,
+        "lng": 105.55428
+      }
+    },
+    {
+      "id": "a8d98779-df7a-4427-9b82-4b0625753a1b",
+      "name": "Tulang Bawang Barat",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--443230_10514248",
+      "center": {
+        "lat": -4.4323,
+        "lng": 105.14248
+      }
+    },
+    {
+      "id": "43ba2e48-e625-4cb9-9658-5a0d082f0aa6",
+      "name": "Tulungagung",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--807290_11189964",
+      "center": {
+        "lat": -8.0729,
+        "lng": 111.89964
+      }
+    },
+    {
+      "id": "52ead111-ed2b-4ec2-a625-3166c5c72778",
+      "name": "Wajo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--396558_12012794",
+      "center": {
+        "lat": -3.96558,
+        "lng": 120.12794
+      }
+    },
+    {
+      "id": "65b91816-9a3b-4236-95e6-bc5bdad28590",
+      "name": "Wakatobi",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--531567_12358504",
+      "center": {
+        "lat": -5.31567,
+        "lng": 123.58504
+      }
+    },
+    {
+      "id": "5e378352-1fab-4e06-b761-bd9cb66af723",
+      "name": "Waropen",
+      "aliases": [
+        "Waropen Regency"
+      ],
+      "subtype": "county",
+      "regionName": "Papua",
+      "destinationId": "osm--271880_13665041",
+      "center": {
+        "lat": -2.7188,
+        "lng": 136.65041
+      }
+    },
+    {
+      "id": "1dcd1aa8-8fb7-4d64-8853-f3bbe6bd09e3",
+      "name": "Way Kanan",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Lampung",
+      "destinationId": "osm--456694_10451617",
+      "center": {
+        "lat": -4.56694,
+        "lng": 104.51617
+      }
+    },
+    {
+      "id": "7d318eab-3abf-48a9-83b1-d9fdbf4874e2",
+      "name": "Wonogiri",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--796205_11095758",
+      "center": {
+        "lat": -7.96205,
+        "lng": 110.95758
+      }
+    },
+    {
+      "id": "77cf66a5-a98f-454b-a979-df32cba18713",
+      "name": "Wonosobo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--739980_10992096",
+      "center": {
+        "lat": -7.3998,
+        "lng": 109.92096
+      }
+    },
+    {
+      "id": "6f2b7e6c-5648-40bf-b0d7-409a32e3f148",
+      "name": "Yahukimo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Pegunungan",
+      "destinationId": "osm--437395_13946482",
+      "center": {
+        "lat": -4.37395,
+        "lng": 139.46482
+      }
+    },
+    {
+      "id": "84e9272a-4edc-41bf-b95e-8f75dc7c4018",
+      "name": "Yalimo",
+      "aliases": [],
+      "subtype": "county",
+      "regionName": "Papua Pegunungan",
+      "destinationId": "osm--373533_13955058",
+      "center": {
+        "lat": -3.73533,
+        "lng": 139.55058
+      }
+    },
+    {
+      "id": "a2483c42-b52e-45b7-a15b-14a985614a3c",
+      "name": "Aceh",
+      "aliases": [],
+      "subtype": "region",
+      "regionName": "Aceh",
+      "destinationId": "osm-436855_9702531",
+      "center": {
+        "lat": 4.36855,
+        "lng": 97.02531
+      }
+    },
+    {
+      "id": "24c4c805-6d28-4492-b0ca-c5b85940764e",
+      "name": "Bali",
+      "aliases": [],
+      "subtype": "region",
+      "regionName": "Bali",
+      "destinationId": "osm--822713_11519193",
+      "center": {
+        "lat": -8.22713,
+        "lng": 115.19193
+      }
+    },
+    {
+      "id": "ada67ae6-2c74-4169-a06b-b166037b96ff",
+      "name": "Banten",
+      "aliases": [],
+      "subtype": "region",
+      "regionName": "Banten",
+      "destinationId": "osm--644538_10613757",
+      "center": {
+        "lat": -6.44538,
+        "lng": 106.13757
+      }
+    },
+    {
+      "id": "570e89b8-d91e-4fbc-a2d4-e37714192d29",
+      "name": "Bengkulu",
+      "aliases": [],
+      "subtype": "region",
+      "regionName": "Bengkulu",
+      "destinationId": "osm--400352_10183934",
+      "center": {
+        "lat": -4.00352,
+        "lng": 101.83934
+      }
+    },
+    {
+      "id": "bbb87819-700a-4f6a-b566-4cf49e44051d",
+      "name": "Daerah Istimewa Yogyakarta",
+      "aliases": [
+        "Special Region of Yogyakarta"
+      ],
+      "subtype": "region",
+      "regionName": "Daerah Istimewa Yogyakarta",
+      "destinationId": "osm--797784_11036723",
+      "center": {
+        "lat": -7.97784,
+        "lng": 110.36723
+      }
+    },
+    {
+      "id": "89dd6d40-79a8-4c79-82f9-ef041b2958c7",
+      "name": "Daerah Khusus Ibukota Jakarta",
+      "aliases": [
+        "Special Capital Region of Jakarta"
+      ],
+      "subtype": "region",
+      "regionName": "Daerah Khusus Ibukota Jakarta",
+      "destinationId": "osm--562479_10663982",
+      "center": {
+        "lat": -5.62479,
+        "lng": 106.63982
+      }
+    },
+    {
+      "id": "3788f024-6ffc-413f-bd5e-19ea34572975",
+      "name": "Gorontalo",
+      "aliases": [],
+      "subtype": "region",
+      "regionName": "Gorontalo",
+      "destinationId": "osm-71862_12245560",
+      "center": {
+        "lat": 0.71862,
+        "lng": 122.4556
+      }
+    },
+    {
+      "id": "f6254cb8-7b58-4f1a-8fef-e0f424162cf6",
+      "name": "Jambi",
+      "aliases": [],
+      "subtype": "region",
+      "regionName": "Jambi",
+      "destinationId": "osm--170700_10271400",
+      "center": {
+        "lat": -1.707,
+        "lng": 102.714
+      }
+    },
+    {
+      "id": "819926eb-e9e4-418f-bce5-6c2bc78d012d",
+      "name": "Jawa Barat",
+      "aliases": [
+        "West Java"
+      ],
+      "subtype": "region",
+      "regionName": "Jawa Barat",
+      "destinationId": "osm--688919_10764046",
+      "center": {
+        "lat": -6.88919,
+        "lng": 107.64046
+      }
+    },
+    {
+      "id": "80603d16-cfc6-4cf6-a00c-6a5744ab8230",
+      "name": "Jawa Tengah",
+      "aliases": [
+        "Central Java"
+      ],
+      "subtype": "region",
+      "regionName": "Jawa Tengah",
+      "destinationId": "osm--730324_11000441",
+      "center": {
+        "lat": -7.30324,
+        "lng": 110.00441
+      }
+    },
+    {
+      "id": "7d33adc6-1b24-474a-b586-d9d682e3f412",
+      "name": "Jawa Timur",
+      "aliases": [
+        "East Java"
+      ],
+      "subtype": "region",
+      "regionName": "Jawa Timur",
+      "destinationId": "osm--769774_11249142",
+      "center": {
+        "lat": -7.69774,
+        "lng": 112.49142
+      }
+    },
+    {
+      "id": "669fc4a3-2efd-4e88-a760-f9c46c6c70f4",
+      "name": "Kalimantan Barat",
+      "aliases": [
+        "West Kalimantan"
+      ],
+      "subtype": "region",
+      "regionName": "Kalimantan Barat",
+      "destinationId": "osm--13224_11109689",
+      "center": {
+        "lat": -0.13224,
+        "lng": 111.09689
+      }
+    },
+    {
+      "id": "4189a62b-386f-4eeb-a2bb-d81fb54ae3ea",
+      "name": "Kalimantan Selatan",
+      "aliases": [
+        "South Kalimantan"
+      ],
+      "subtype": "region",
+      "regionName": "Kalimantan Selatan",
+      "destinationId": "osm--292857_11537008",
+      "center": {
+        "lat": -2.92857,
+        "lng": 115.37008
+      }
+    },
+    {
+      "id": "5a2931f1-cbd1-480b-a952-a14d5c464555",
+      "name": "Kalimantan Tengah",
+      "aliases": [
+        "Central Kalimantan"
+      ],
+      "subtype": "region",
+      "regionName": "Kalimantan Tengah",
+      "destinationId": "osm--149958_11329034",
+      "center": {
+        "lat": -1.49958,
+        "lng": 113.29034
+      }
+    },
+    {
+      "id": "b637aaf4-f4ba-4c39-86f8-74335f145b20",
+      "name": "Kalimantan Timur",
+      "aliases": [
+        "East Kalimantan"
+      ],
+      "subtype": "region",
+      "regionName": "Kalimantan Timur",
+      "destinationId": "osm-78844_11624200",
+      "center": {
+        "lat": 0.78844,
+        "lng": 116.242
+      }
+    },
+    {
+      "id": "0f280341-5e06-4aae-a7f6-6a9672b93409",
+      "name": "Kalimantan Utara",
+      "aliases": [
+        "North Kalimantan"
+      ],
+      "subtype": "region",
+      "regionName": "Kalimantan Utara",
+      "destinationId": "osm-302358_11620493",
+      "center": {
+        "lat": 3.02358,
+        "lng": 116.20493
+      }
+    },
+    {
+      "id": "22822210-4d96-4924-89eb-b2cdff373b9d",
+      "name": "Kepulauan Bangka Belitung",
+      "aliases": [
+        "Bangka-Belitung Islands"
+      ],
+      "subtype": "region",
+      "regionName": "Kepulauan Bangka Belitung",
+      "destinationId": "osm--270529_10635857",
+      "center": {
+        "lat": -2.70529,
+        "lng": 106.35857
+      }
+    },
+    {
+      "id": "a0dec9a6-baf5-4f76-827d-1ea763949c4c",
+      "name": "Kepulauan Riau",
+      "aliases": [
+        "Riau Islands"
+      ],
+      "subtype": "region",
+      "regionName": "Kepulauan Riau",
+      "destinationId": "osm--15478_10458037",
+      "center": {
+        "lat": -0.15478,
+        "lng": 104.58037
+      }
+    },
+    {
+      "id": "2147a94b-3b1e-476b-9d0c-b3641674f92a",
+      "name": "Lampung",
+      "aliases": [],
+      "subtype": "region",
+      "regionName": "Lampung",
+      "destinationId": "osm--485550_10502731",
+      "center": {
+        "lat": -4.8555,
+        "lng": 105.02731
+      }
+    },
+    {
+      "id": "8c7c7c47-56d0-4969-8579-295193ace44a",
+      "name": "Maluku",
+      "aliases": [],
+      "subtype": "region",
+      "regionName": "Maluku",
+      "destinationId": "osm--311884_12942077",
+      "center": {
+        "lat": -3.11884,
+        "lng": 129.42077
+      }
+    },
+    {
+      "id": "4e58b277-4a80-4417-b110-f54c3b5597ea",
+      "name": "Maluku Utara",
+      "aliases": [
+        "North Maluku"
+      ],
+      "subtype": "region",
+      "regionName": "Maluku Utara",
+      "destinationId": "osm-63012_12797202",
+      "center": {
+        "lat": 0.63012,
+        "lng": 127.97202
+      }
+    },
+    {
+      "id": "e74c2b8e-2a3b-4963-9a65-4699ed39d33c",
+      "name": "Nusa Tenggara Barat",
+      "aliases": [
+        "West Nusa Tenggara"
+      ],
+      "subtype": "region",
+      "regionName": "Nusa Tenggara Barat",
+      "destinationId": "osm--878929_11714616",
+      "center": {
+        "lat": -8.78929,
+        "lng": 117.14616
+      }
+    },
+    {
+      "id": "e741d242-2d8a-4f23-bc01-7594156cc390",
+      "name": "Nusa Tenggara Timur",
+      "aliases": [
+        "East Nusa Tenggara"
+      ],
+      "subtype": "region",
+      "regionName": "Nusa Tenggara Timur",
+      "destinationId": "osm--856568_12069785",
+      "center": {
+        "lat": -8.56568,
+        "lng": 120.69785
+      }
+    },
+    {
+      "id": "56863de1-7248-4331-a4f7-5e91306484e8",
+      "name": "Papua",
+      "aliases": [],
+      "subtype": "region",
+      "regionName": "Papua",
+      "destinationId": "osm--247492_13808485",
+      "center": {
+        "lat": -2.47492,
+        "lng": 138.08485
+      }
+    },
+    {
+      "id": "fd1ac30f-3351-462f-9702-1538e4cf5484",
+      "name": "Papua Barat",
+      "aliases": [
+        "West Papua"
+      ],
+      "subtype": "region",
+      "regionName": "Papua Barat",
+      "destinationId": "osm--285536_13347382",
+      "center": {
+        "lat": -2.85536,
+        "lng": 133.47382
+      }
+    },
+    {
+      "id": "1d155aa9-c373-4d7f-ba5c-aad5b9074382",
+      "name": "Papua Barat Daya",
+      "aliases": [
+        "Southwest Papua"
+      ],
+      "subtype": "region",
+      "regionName": "Papua Barat Daya",
+      "destinationId": "osm--109856_13135253",
+      "center": {
+        "lat": -1.09856,
+        "lng": 131.35253
+      }
+    },
+    {
+      "id": "438aae3e-01e3-4780-b1b6-363682fa247c",
+      "name": "Papua Pegunungan",
+      "aliases": [
+        "Highland Papua"
+      ],
+      "subtype": "region",
+      "regionName": "Papua Pegunungan",
+      "destinationId": "osm--424780_13937255",
+      "center": {
+        "lat": -4.2478,
+        "lng": 139.37255
+      }
+    },
+    {
+      "id": "54726d37-7acb-429f-b2e8-de5eb29f6788",
+      "name": "Papua Selatan",
+      "aliases": [
+        "South Papua"
+      ],
+      "subtype": "region",
+      "regionName": "Papua Selatan",
+      "destinationId": "osm--650089_13938354",
+      "center": {
+        "lat": -6.50089,
+        "lng": 139.38354
+      }
+    },
+    {
+      "id": "64f451dc-8c76-42b3-8db9-16260fd9d753",
+      "name": "Papua Tengah",
+      "aliases": [
+        "Central Papua"
+      ],
+      "subtype": "region",
+      "regionName": "Papua Tengah",
+      "destinationId": "osm--386424_13637328",
+      "center": {
+        "lat": -3.86424,
+        "lng": 136.37328
+      }
+    },
+    {
+      "id": "297efc75-3a02-420e-a2ad-7b6f18442e39",
+      "name": "Riau",
+      "aliases": [],
+      "subtype": "region",
+      "regionName": "Riau",
+      "destinationId": "osm-104981_10165484",
+      "center": {
+        "lat": 1.04981,
+        "lng": 101.65484
+      }
+    },
+    {
+      "id": "c98914b5-74f5-4c84-b5c5-652902f04d3a",
+      "name": "Sulawesi Barat",
+      "aliases": [
+        "West Sulawesi"
+      ],
+      "subtype": "region",
+      "regionName": "Sulawesi Barat",
+      "destinationId": "osm--249745_11939189",
+      "center": {
+        "lat": -2.49745,
+        "lng": 119.39189
+      }
+    },
+    {
+      "id": "90f319a0-fdc8-41e4-a62f-c2c8f5c37703",
+      "name": "Sulawesi Selatan",
+      "aliases": [
+        "South Sulawesi"
+      ],
+      "subtype": "region",
+      "regionName": "Sulawesi Selatan",
+      "destinationId": "osm--364467_11994720",
+      "center": {
+        "lat": -3.64467,
+        "lng": 119.9472
+      }
+    },
+    {
+      "id": "d401b708-02cb-4612-8efb-44cd2b585cf1",
+      "name": "Sulawesi Tengah",
+      "aliases": [
+        "Central Sulawesi"
+      ],
+      "subtype": "region",
+      "regionName": "Sulawesi Tengah",
+      "destinationId": "osm--169378_12080886",
+      "center": {
+        "lat": -1.69378,
+        "lng": 120.80886
+      }
+    },
+    {
+      "id": "9b9b0960-3e55-4c19-8bd7-65513f8d26e7",
+      "name": "Sulawesi Tenggara",
+      "aliases": [
+        "Southeast Sulawesi"
+      ],
+      "subtype": "region",
+      "regionName": "Sulawesi Tenggara",
+      "destinationId": "osm--354912_12172796",
+      "center": {
+        "lat": -3.54912,
+        "lng": 121.72796
+      }
+    },
+    {
+      "id": "ff2067f4-ee1c-4c82-9e15-9dd3f143e0e4",
+      "name": "Sulawesi Utara",
+      "aliases": [
+        "North Sulawesi"
+      ],
+      "subtype": "region",
+      "regionName": "Sulawesi Utara",
+      "destinationId": "osm-65557_12409016",
+      "center": {
+        "lat": 0.65557,
+        "lng": 124.09016
+      }
+    },
+    {
+      "id": "c41e6c97-4638-474a-bcfe-27584d19449d",
+      "name": "Sumatera Barat",
+      "aliases": [
+        "West Sumatra"
+      ],
+      "subtype": "region",
+      "regionName": "Sumatera Barat",
+      "destinationId": "osm--58275_10061334",
+      "center": {
+        "lat": -0.58275,
+        "lng": 100.61334
+      }
+    },
+    {
+      "id": "990c656e-9c2c-46cb-81e5-6f353c01ad54",
+      "name": "Sumatera Selatan",
+      "aliases": [
+        "South Sumatra"
+      ],
+      "subtype": "region",
+      "regionName": "Sumatera Selatan",
+      "destinationId": "osm--319314_10401812",
+      "center": {
+        "lat": -3.19314,
+        "lng": 104.01812
+      }
+    },
+    {
+      "id": "d10dcfbc-596c-4a53-a613-f907a071a538",
+      "name": "Sumatera Utara",
+      "aliases": [
+        "North Sumatra"
+      ],
+      "subtype": "region",
+      "regionName": "Sumatera Utara",
+      "destinationId": "osm-219235_9938123",
+      "center": {
+        "lat": 2.19235,
+        "lng": 99.38123
+      }
+    }
+  ]
+}

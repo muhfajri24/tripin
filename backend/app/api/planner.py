@@ -1,4 +1,8 @@
+from functools import lru_cache
+import json
+from pathlib import Path
 from typing import Literal
+import zlib
 from fastapi import APIRouter, Request, Query, HTTPException
 from pydantic import Field
 from app.models.contracts import (
@@ -45,7 +49,9 @@ class ParseResponse(Contract):
     draft: ParseDraft
     missingFields: list[str]
     ambiguities: list[str]
-    parserSource: Literal["deterministic-id-v2", "deterministic-id-v3"]
+    parserSource: Literal[
+        "deterministic-id-v2", "deterministic-id-v3", "deterministic-id-v3+nlu"
+    ]
 
 
 class PlanBody(Contract):
@@ -62,6 +68,59 @@ class PlacesResponse(Contract):
     places: list[Place]
     datasetVersion: str
     warnings: list[str]
+
+
+class DiscoveryPlacesResponse(Contract):
+    places: list[Place]
+    cityNames: dict[str, str]
+    imageUrls: dict[str, str] = Field(default_factory=dict)
+    datasetVersion: str
+
+
+@lru_cache(maxsize=1)
+def _load_discovery_images():
+    path = Path(__file__).resolve().parents[1] / "data" / "discovery-images.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return {}
+
+
+def _pick_image(entry, place_id):
+    if isinstance(entry, list):
+        if not entry:
+            return None
+        return entry[zlib.crc32(place_id.encode("utf-8")) % len(entry)]
+    return entry or None
+
+
+def _resolve_place_image(place, images_idx):
+    by_place = images_idx.get("byPlaceId") or {}
+    if place.id in by_place:
+        return by_place[place.id]
+    by_city_cat = images_idx.get("byCityCategory") or {}
+    by_cat = images_idx.get("byCategory") or {}
+    by_city = images_idx.get("byCity") or {}
+    if place.kind == "lodging":
+        cats = ["lodging"]
+    else:
+        cats = list(place.categories)
+        if place.kind not in cats:
+            cats.append(place.kind)
+    for cat in cats:
+        key = f"{place.destinationId}:{cat}"
+        if key in by_city_cat:
+            picked = _pick_image(by_city_cat[key], place.id)
+            if picked:
+                return picked
+    for cat in cats:
+        if cat in by_cat:
+            picked = _pick_image(by_cat[cat], place.id)
+            if picked:
+                return picked
+    return _pick_image(by_city.get(place.destinationId), place.id)
 
 
 class DestinationLookupResponse(Contract):
@@ -94,6 +153,28 @@ def search_destination_lodgings(
         warnings=[
             "Hotel dari OpenStreetMap; lokasi dan ketersediaan perlu dikonfirmasi."
         ],
+    )
+
+
+@router.get("/discovery/places", response_model=DiscoveryPlacesResponse)
+def discovery_places(request: Request):
+    repo = request.app.state.places
+    if hasattr(repo, "list_discovery_catalog"):
+        places_list, city_names = repo.list_discovery_catalog()
+    else:
+        places_list = repo.list_places("yogyakarta")
+        city_names = {"yogyakarta": "Yogyakarta"}
+    images_idx = _load_discovery_images()
+    image_urls = {}
+    for place in places_list:
+        url = _resolve_place_image(place, images_idx)
+        if url:
+            image_urls[place.id] = url
+    return DiscoveryPlacesResponse(
+        places=places_list,
+        cityNames=city_names,
+        imageUrls=image_urls,
+        datasetVersion="national-discovery-v1",
     )
 
 
@@ -135,8 +216,13 @@ def place(place_id: str, request: Request):
 @router.post(
     "/requests/parse", response_model=ParseResponse, response_model_exclude_none=True
 )
-def parse(body: ParseBody):
-    return parse_brief(body.text)
+def parse(body: ParseBody, request: Request):
+    settings = getattr(request.app.state, "settings", None)
+    return parse_brief(
+        body.text,
+        groq_api_key=getattr(settings, "groq_api_key", "") if settings else "",
+        gemini_api_key=getattr(settings, "gemini_api_key", "") if settings else "",
+    )
 
 
 @router.post("/itineraries/plan", response_model=PlanResponse)
@@ -145,7 +231,9 @@ def plan(body: PlanBody, request: Request):
     if body.request.lodging and hasattr(repo, "ensure_lodging"):
         repo.ensure_lodging(body.request.destinationId, body.request.lodging.placeId)
     repo = repo.snapshot() if hasattr(repo, "snapshot") else repo
-    itinerary, errors = generate(body.request, repo)
+    settings = getattr(request.app.state, "settings", None)
+    ors_key = getattr(settings, "ors_api_key", "") if settings else ""
+    itinerary, errors = generate(body.request, repo, ors_api_key=ors_key)
     return PlanResponse(
         itinerary=itinerary,
         conflicts=errors,
@@ -162,4 +250,6 @@ def repair(body: ReplanRequest, request: Request):
             body.itinerary.request.lodging.placeId,
         )
     repo = repo.snapshot() if hasattr(repo, "snapshot") else repo
-    return replan(body, repo)
+    settings = getattr(request.app.state, "settings", None)
+    ors_key = getattr(settings, "ors_api_key", "") if settings else ""
+    return replan(body, repo, ors_api_key=ors_key)

@@ -1,29 +1,51 @@
-import { api } from './plannerApi';
+import { api, listPlaces } from './plannerApi';
 
 // Discovery only displays records returned by the Tripin backend. Browser
 // bundles must never contain a Google Places key or invent place metadata.
 const categoryFor = (place) => {
   if (place.kind === 'food') return 'Culinary';
   if (place.kind === 'lodging') return 'Lodging';
-  if (place.categories?.includes('nature')) return 'Nature';
+  if (place.categories?.includes('craft')) return 'Craft';
+  if (place.categories?.includes('nature') || place.categories?.includes('beach')) return 'Nature';
   if (place.categories?.includes('culture') || place.categories?.includes('history')) return 'Heritage';
   return 'Wisata';
+};
+
+const inferRegion = (lat, lng) => {
+  if (lat == null || lng == null) return null;
+  if (lng < 105.6 && lat > -6.1) return 'sumatra';
+  if (lng >= 105.0 && lng <= 114.6 && lat <= -5.5 && lat >= -9.0) return 'jawa';
+  if (lng > 114.4 && lng <= 127.5 && lat <= -7.2) return 'bali-nusra';
+  if (lng >= 108.5 && lng <= 119.2 && lat > -4.5 && lat <= 4.5) return 'kalimantan';
+  if (lng >= 118.5 && lng <= 125.6 && lat > -6.5 && lat <= 2.2) return 'sulawesi';
+  if (lng > 125.6) return 'maluku-papua';
+  return null;
 };
 
 const money = (amount) => amount == null ? null :
   amount === 0 ? 'Gratis' : `Rp${amount.toLocaleString('id-ID')}`;
 const sourceUrl = (evidence) => /^https?:\/\//i.test(evidence?.sourceRef || '') ? evidence.sourceRef : null;
 
-export function mapPlanningPlace(place) {
+const formatOpenHour = (windows) => {
+  if (!Array.isArray(windows) || windows.length === 0) return null;
+  const weekday = (new Date().getDay() + 6) % 7;
+  const match = windows.find((w) => w.weekday === weekday) || windows[0];
+  return match?.opens && match?.closes ? `${match.opens}–${match.closes}` : null;
+};
+
+export function mapPlanningPlace(place, cityLabel = null, imageUrl = null) {
   const category = categoryFor(place);
   const price = place.prices?.find((item) => item.amountIdr != null);
   const identity = place.identityEvidence || {};
+  const lat = place.coordinates?.lat ?? null;
+  const lng = place.coordinates?.lng ?? null;
   return {
-    id: place.id, name: place.name, city: place.destinationId === 'yogyakarta' ? 'Yogyakarta' : place.destinationId,
-    category, kind: place.kind, lat: place.coordinates?.lat ?? null,
-    lng: place.coordinates?.lng ?? null, address: place.address || null,
-    description: place.address || null, tags: [category], region: place.destinationId === 'yogyakarta' ? 'jawa' : null,
-    image: null, rating: null, reviews: null, openHour: null,
+    id: place.id, name: place.name,
+    city: place.destinationId === 'yogyakarta' ? 'Yogyakarta' : (cityLabel || place.destinationId),
+    category, kind: place.kind, lat, lng, address: place.address || null,
+    description: place.address || null, tags: [category],
+    region: place.destinationId === 'yogyakarta' ? 'jawa' : inferRegion(lat, lng),
+    image: imageUrl || null, rating: null, reviews: null, openHour: formatOpenHour(place.openingWindows),
     priceLabel: price ? `${price.evidence?.status === 'estimated' ? 'Perkiraan ' : ''}${money(price.amountIdr)}` : null,
     isLocalBusiness: place.isLocalBusiness === true && place.localBusinessEvidence?.status === 'checked',
     isHiddenGem: false, isVerified: identity.status === 'checked',
@@ -45,6 +67,34 @@ export function mapDemoPlace(place) {
     isLocalBusiness: false, isHiddenGem: false, isVerified: false,
     sourceLabel: 'Sampel demo Jabodetabek', sourceUrl: place.source_url,
     checkedOn: place.checked_on || null, demo: true,
+  };
+}
+
+export async function listDiscoveryPlaces(signal) {
+  try {
+    const result = await api('/discovery/places', undefined, signal);
+    const cityNames = result?.cityNames || {};
+    const imageUrls = result?.imageUrls || {};
+    if (Array.isArray(result?.places) && result.places.length > 0) {
+      return result.places.map((place) =>
+        mapPlanningPlace(place, cityNames[place.destinationId] || null, imageUrls[place.id] || null),
+      );
+    }
+  } catch (err) {
+    if (err?.name === 'AbortError' || err?.status === 504) throw err;
+  }
+  const fallback = await listPlaces(signal);
+  return (fallback?.places || []).map((place) => mapPlanningPlace(place));
+}
+
+export async function lookupPlanningDestination(cityQuery, signal) {
+  const query = String(cityQuery || '').trim();
+  if (!query) return { name: 'Yogyakarta', places: [] };
+  const result = await api(`/destinations/lookup?q=${encodeURIComponent(query)}`, undefined, signal);
+  const cityLabel = result.name || query;
+  return {
+    name: cityLabel,
+    places: (result.places || []).map((place) => mapPlanningPlace(place, cityLabel)),
   };
 }
 
