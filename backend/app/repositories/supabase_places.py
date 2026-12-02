@@ -1,7 +1,7 @@
 """Read-only Supabase PostgREST adapter for a teammate-approved canonical view.
 
-The view must expose one JSON/JSONB column called 'place' per row. The
-contents of that column must match the existing Pydantic Place contract.
+The view must expose JSON/JSONB 'place' and stable text 'place_id' columns.
+The place contents must match the existing Pydantic Place contract.
 No database tables, schema, or RLS policies are created by this adapter.
 """
 
@@ -19,7 +19,8 @@ from pydantic import ValidationError
 from app.models import Place
 
 _VIEW_NAME = re.compile(r"^[a-z_][a-z0-9_]*$")
-_MAX_ROWS = 200
+_PAGE_ROWS = 500
+_MAX_ROWS = 5000
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -104,10 +105,6 @@ class SupabasePlaceRepository:
     def _fetch(self) -> list[Place]:
         # Only the team's approved view is queried, and only the 'place' field.
         # Never fetch tables containing user data or accept arbitrary SQL.
-        endpoint = (
-            f"{self.url}/rest/v1/{quote(self.view, safe='')}"
-            f"?select=place&limit={_MAX_ROWS}"
-        )
         headers = {
             "apikey": self.api_key,
             "Accept": "application/json",
@@ -116,39 +113,41 @@ class SupabasePlaceRepository:
         # Legacy anon keys are JWTs; new publishable keys are not.
         if self.api_key.count(".") == 2:
             headers["Authorization"] = f"Bearer {self.api_key}"
-        req = Request(endpoint, headers=headers)
         try:
-            with urlopen(req, timeout=self.timeout_seconds) as response:
-                raw = response.read(2_000_001)
-        except (HTTPError, URLError, TimeoutError, OSError) as exc:
-            raise PlaceSourceError("Supabase places source unavailable") from exc
-
-        if len(raw) > 2_000_000:
-            raise PlaceSourceError("Supabase response exceeded safety limit")
-        try:
-            rows = json.loads(raw)
-            if not isinstance(rows, list):
-                raise ValueError("Expected list")
-            if not rows:
-                # PilotDataset requires at least one place. A missing seed or RLS
-                # hiding every row must not look like a healthy configured source.
-                raise PlaceSourceError("Supabase canonical catalog is empty")
-            if len(rows) >= _MAX_ROWS:
-                raise PlaceSourceError(
-                    "Supabase result reached row limit; paging is required"
-                )
             places = []
             ids = set()
-            for row in rows:
-                if not isinstance(row, dict) or not isinstance(row.get("place"), dict):
-                    raise ValueError(
-                        "Expected each row to contain canonical JSON 'place'"
-                    )
-                place = Place.model_validate(row["place"])
-                if place.id in ids:
-                    raise ValueError("Duplicate place ID")
-                ids.add(place.id)
-                places.append(place)
+            for offset in range(0, _MAX_ROWS + 1, _PAGE_ROWS):
+                endpoint = (
+                    f"{self.url}/rest/v1/{quote(self.view, safe='')}"
+                    f"?select=place&order=place_id.asc&limit={_PAGE_ROWS}&offset={offset}"
+                )
+                req = Request(endpoint, headers=headers)
+                try:
+                    with urlopen(req, timeout=self.timeout_seconds) as response:
+                        raw = response.read(2_000_001)
+                except (HTTPError, URLError, TimeoutError, OSError) as exc:
+                    raise PlaceSourceError("Supabase places source unavailable") from exc
+                if len(raw) > 2_000_000:
+                    raise PlaceSourceError("Supabase response exceeded safety limit")
+                rows = json.loads(raw)
+                if not isinstance(rows, list):
+                    raise ValueError("Expected list")
+                if offset == 0 and not rows:
+                    raise PlaceSourceError("Supabase canonical catalog is empty")
+                if len(rows) > _PAGE_ROWS:
+                    raise ValueError("Page exceeded row limit")
+                for row in rows:
+                    if not isinstance(row, dict) or not isinstance(row.get("place"), dict):
+                        raise ValueError("Expected each row to contain canonical JSON 'place'")
+                    place = Place.model_validate(row["place"])
+                    if place.id in ids:
+                        raise ValueError("Duplicate place ID")
+                    ids.add(place.id)
+                    places.append(place)
+                if len(rows) < _PAGE_ROWS:
+                    break
+                if offset + _PAGE_ROWS >= _MAX_ROWS:
+                    raise PlaceSourceError("Supabase result reached row limit")
             return places
         except (ValueError, TypeError, ValidationError) as exc:
             raise PlaceSourceError(

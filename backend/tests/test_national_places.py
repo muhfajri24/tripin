@@ -9,9 +9,33 @@ from app.config import Settings
 from app.main import create_app
 from app.repositories import national_places
 from app.repositories.places import LocalPlaceRepository
+from app.repositories.supabase_places import PlaceSourceError
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_remote_national_seed_requires_exact_supabase_parity():
+    from app.models import Place
+
+    entry = json.loads(
+        (ROOT / "backend/app/data/national-osm-snapshot.json").read_text(encoding="utf-8")
+    )["destinations"][0]
+    source = LocalPlaceRepository()
+    expected = [Place.model_validate(p) for p in entry["places"]]
+    source.list_places = lambda destination_id, query="", kind=None: (
+        [p.model_copy(deep=True) for p in expected]
+        if destination_id == entry["destinationId"] else []
+    )
+    source.get_place = lambda place_id: next(
+        (p.model_copy(deep=True) for p in expected if p.id == place_id), None
+    )
+    repo = national_places.NationalPlaceRepository(source, remote_seed=True)
+    assert len(repo.lookup(entry["name"])["places"]) == len(expected)
+    assert repo.get_place(expected[0].id).id == expected[0].id
+    expected[0].name = "Changed in remote catalog"
+    with pytest.raises(PlaceSourceError, match="differs"):
+        repo.list_places(entry["destinationId"])
 
 
 def test_osm_explicit_free_admission_and_hours_keep_source_evidence():

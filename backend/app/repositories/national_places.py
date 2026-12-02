@@ -283,8 +283,9 @@ def _convert(element, destination_id):
 class NationalPlaceRepository:
     """Wraps the canonical catalog; never substitutes OSM for a failed canonical source."""
 
-    def __init__(self, base, use_seed=True):
+    def __init__(self, base, use_seed=True, remote_seed=False):
         self.base = base
+        self._remote_seed = remote_seed
         self.version = base.version
         self._cache = {}
         self._source_failures = {}
@@ -294,6 +295,7 @@ class NationalPlaceRepository:
         self._live_calls = []
         self._seed_names = {}
         self._seed_ids = set()
+        self._seed_places = {}
         self._seed_versions = {}
         self._extra_lodgings = {}
         self._lodging_search_cache = {}
@@ -305,8 +307,10 @@ class NationalPlaceRepository:
             for entry in snapshot.get("destinations", []):
                 destination_id = entry["destinationId"]
                 places = [Place.model_validate(p) for p in entry["places"]]
-                self._cache[destination_id] = (float("inf"), places)
+                if not remote_seed:
+                    self._cache[destination_id] = (float("inf"), places)
                 self._seed_ids.add(destination_id)
+                self._seed_places[destination_id] = places
                 self._seed_versions[destination_id] = snapshot_version(entry)
                 self._seed_names[entry["name"].casefold()] = {
                     "destinationId": destination_id,
@@ -346,7 +350,8 @@ class NationalPlaceRepository:
             }
         key = name.casefold()
         if key in self._seed_names:
-            return self._seed_names[key]
+            entry = self._seed_names[key]
+            return {**entry, "places": self.list_places(entry["destinationId"])}
         with self._lock:
             if key in self._geocode_cache:
                 result = self._geocode_cache[key]
@@ -408,6 +413,20 @@ class NationalPlaceRepository:
                 for p in extras
                 if (not kind or kind == "lodging")
                 and query.casefold() in p.name.casefold()
+            ]
+        if self._remote_seed and destination_id in self._seed_ids:
+            places = self.base.list_places(destination_id)
+            expected = self._seed_places[destination_id]
+            if {p.id: p.model_dump(mode="json") for p in places} != {
+                p.id: p.model_dump(mode="json") for p in expected
+            }:
+                from .supabase_places import PlaceSourceError
+                raise PlaceSourceError("Supabase national catalog differs from bundled snapshot")
+            words = query.casefold()
+            return [
+                p for p in places
+                if (not kind or p.kind == kind)
+                and words in (p.name + " " + (p.address or "") + " " + " ".join(p.categories)).casefold()
             ]
         lat, lng = _destination_center(destination_id)
         with self._lock:
@@ -482,6 +501,10 @@ class NationalPlaceRepository:
     def get_place(self, place_id):
         if not place_id.startswith("osm-"):
             return self.base.get_place(place_id)
+        if self._remote_seed:
+            place = self.base.get_place(place_id)
+            if place and place.destinationId in self._seed_ids:
+                return next((p for p in self.list_places(place.destinationId) if p.id == place_id), None)
         for extras in self._extra_lodgings.values():
             if place_id in extras:
                 return extras[place_id].model_copy(deep=True)
@@ -499,6 +522,8 @@ class NationalPlaceRepository:
         cached = (
             self.base.list_lodging(destination_id)
             if destination_id == "yogyakarta"
+            else self.list_places(destination_id, kind="lodging")
+            if self._remote_seed and destination_id in self._seed_ids
             else self._cache.get(destination_id, (0, []))[1]
         )
         if any(
@@ -550,6 +575,8 @@ class NationalPlaceRepository:
         cached = (
             self.base.list_places(destination_id, kind="lodging")
             if destination_id == "yogyakarta"
+            else self.list_places(destination_id, kind="lodging")
+            if self._remote_seed and destination_id in self._seed_ids
             else self._cache.get(destination_id, (0, []))[1]
         )
         known = [

@@ -28,7 +28,9 @@ def create_app(settings: Settings | None = None):
         )
     else:
         application.state.places = LocalPlaceRepository()
-    application.state.places = NationalPlaceRepository(application.state.places)
+    application.state.places = NationalPlaceRepository(
+        application.state.places, remote_seed=settings.place_source == "supabase"
+    )
     application.include_router(planner_router, prefix="/api/v1")
     application.include_router(demo_places_router, prefix="/api/v1")
     application.include_router(visit_progress_router, prefix="/api/v1")
